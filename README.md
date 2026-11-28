@@ -17,7 +17,9 @@
 4. **Gemiye dokun:** Filtre basınç farkı (mbar), doluluk göstergesi (%45 temizle, %60 motor yavaşlar) ve son 24 saatin grafiği.
 5. **"Neden?":** Her uyarıda model güveni ve hangi geminin normalinden ne kadar saptığı.
 6. **Rol seç:** Belediye, kaptan, balıkçı için tek öneri, tek buton.
-7. **Özet, etki ve maliyet:** 10 günün sonunda özet; sürdürülebilirlik zinciri ve gerçek parça fiyatlarıyla maliyet hesaplayıcı.
+7. **Sesli anlatım:** Tarayıcının Türkçe sesiyle her an anlatılır; anlatım bitince simülasyon kendiliğinden devam eder (eller serbest sunum). Uyarı, uydu ve bulut için kısa ses efektleri ve hafif deniz sesi var. "Ses" düğmesiyle kapatılır; boşluk tuşu oynat/devam.
+8. **Gerçekçi gemiler:** Gemi tipine göre silüet (hızlı feribot, Şehir Hatları vapuru, araba vapuru, konteyner gemisi), arkasında dümen suyu izi. Gemi kenarının rengi filtre durumunu gösterir: yeşil normal, mor normalinden hızlı tıkanıyor (atan halka), turuncu temizlik zamanı. Gece harita kararır, iskele ışıkları yanar; uyarı varken harita çerçevesi turuncuya döner.
+9. **Özet, etki ve maliyet:** 10 günün sonunda özet; sürdürülebilirlik zinciri ve gerçek parça fiyatlarıyla maliyet hesaplayıcı.
 
 ### Simülasyon ne kadar gerçekçi?
 
