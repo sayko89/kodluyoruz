@@ -58,6 +58,8 @@ button{font:inherit;color:inherit}
 .intro{position:absolute;inset:0;z-index:6;background:linear-gradient(180deg,rgba(6,24,34,.55),rgba(6,24,34,.92));display:grid;place-items:center;padding:20px;z-index:5}
 .intro .box{max-width:760px;text-align:center;color:#fff}
 .intro h1{font-size:clamp(22px,2.8vw,34px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.news{display:flex;gap:12px;align-items:center;margin:0 0 12px;background:#fff6ef;color:var(--ink);border:1px solid #f6c6a3;border-radius:14px;padding:10px 14px;font-size:14px;text-decoration:none}
+.news b{color:#b4501c;font-size:12px;white-space:nowrap}.news span{flex:1;font-weight:700}.news em{font-style:normal;font-size:12px;font-weight:800;color:var(--deep);white-space:nowrap}
 .intro .sub{color:#b9d3dd;font-size:16px;margin:0 0 20px}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px;text-align:left}
 @media(max-width:640px){.how{grid-template-columns:1fr}}
@@ -70,7 +72,7 @@ button{font:inherit;color:inherit}
 .ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px}
 .play{width:52px;height:52px;border-radius:50%;border:0;background:var(--warn);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(244,123,60,.35)}
 .play svg{width:22px;height:22px}
-.tl{position:relative;height:46px;cursor:pointer;margin-top:16px}
+.tl{position:relative;height:46px;cursor:pointer;margin-top:32px}
 .tl .track{position:absolute;left:0;right:0;top:26px;height:6px;border-radius:3px;background:var(--line)}
 .tl .fill{position:absolute;left:0;top:26px;height:6px;border-radius:3px;background:var(--deep)}
 .tl .knob{position:absolute;top:21px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--deep);transform:translateX(-50%)}
@@ -123,6 +125,9 @@ button.post{cursor:pointer}
 .sl{display:grid;gap:2px;margin-bottom:8px}
 .sl label{display:flex;justify-content:space-between;font-weight:700;font-size:13px}
 .sl input{width:100%;accent-color:var(--deep)}
+.cust{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.cust:last-child{border:0}
+.cust i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:18px}
+.cust b{display:block;font-size:14px}.cust .q{display:block;font-style:italic;font-size:13px;margin:2px 0}.cust .pill{display:inline-block;margin-top:4px}
 .row2{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:12px;padding:3px 0}
 .sdg{display:flex;gap:6px;flex-wrap:wrap}
 .sdg span{font-size:11px;font-weight:800;padding:5px 9px;border-radius:9px;color:#fff}
@@ -157,6 +162,7 @@ details{font-size:12px;color:var(--mute)}details a{color:var(--deep)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.caption,.sheet .box{animation:none}}
 @media(max-width:640px){
+ .news{font-size:12px;padding:8px 10px;flex-wrap:wrap;gap:4px}.news em{display:none}
  .top{padding:12px 0 8px}.logo{font-size:22px}.tagline{font-size:13px}
  .mtop{position:static;padding:8px;flex-wrap:wrap}
  .vseg{width:100%}.vseg button{flex:1;font-size:11px;padding:0 6px;height:32px;justify-content:center}.vseg svg{display:none}
@@ -181,6 +187,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-of
     <span class="badge">SENARYO SİMÜLASYONU · IBM × KODLUYORUZ</span>
   </header>
 
+  <a class="news" href="https://www.ntv.com.tr/gundem/denizdeki-tehlike-buyuyor-balikcilar-balik-yerine-musilaj-cekiyor-1751414" target="_blank" rel="noopener"><b>📰 18 Kasım 2026 · NTV</b><span>Gemlik Körfezi'nde müsilaj 5–30 metrede. Dalgıçlar buldu, uydu göremedi; balıkçı "ağ atamıyoruz" diyor.</span><em>Habere git ›</em></a>
   <div class="layout">
     <section>
       <div class="mapwrap">
@@ -193,17 +200,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-of
           </div>
           <div class="clock"><b id="clock">Gün 1 · 07:00</b><span id="clocks">10 günlük senaryo</span></div>
         </div>
-        <div class="viewnote" id="viewnote"></div>
+        <div class="viewnote" id="viewnote" hidden></div>
         <div class="legend"><span>temiz</span><i></i><span>müsilaj</span><span style="margin-left:8px;display:inline-flex;gap:6px;align-items:center"><b style="width:9px;height:9px;border-radius:50%;background:#3ee0a5;display:inline-block"></b>filtre normal <b style="width:9px;height:9px;border-radius:50%;background:#b49bff;display:inline-block"></b>anormal <b style="width:9px;height:9px;border-radius:50%;background:#ffb020;display:inline-block"></b>temizle</span></div>
         <div class="attrib">Kıyı: Natural Earth · Hatlar ve müsilaj: senaryo</div>
         <div class="intro" id="intro">
           <div class="box">
             <h1>Müsilaj suyun altında başlar.<br>Uydu onu ancak yüzeye çıkınca görür.</h1>
-            <p class="sub">Biz her gün Marmara'yı geçen vapurları sensöre çeviriyoruz.</p>
+            <p class="sub">Biz her gün denize çıkan vapurları ve balıkçı teknelerini sensöre çeviriyoruz.</p>
             <div class="how">
               <div><i style="background:#b0722e">1</i><span><b>Müsilaj filtreyi tıkar</b>Vapur deniz suyuyla motorunu soğutur.</span></div>
               <div><i style="background:#22b8c9;color:#06222c">2</i><span><b>Sensör basıncı ölçer</b>Filtre tıkandıkça basınç farkı artar.</span></div>
-              <div><i style="background:#6b5bd6">3</i><span><b>Yapay zekâ haritaya işler</b>Birçok gemi birlikte saparsa: müsilaj.</span></div>
+              <div><i style="background:#6b5bd6">3</i><span><b>Yapay zekâ haritaya işler</b>Birçok gemi birlikte saparsa ya da balıkçı bildirirse: müsilaj.</span></div>
             </div>
             <button class="btn start" id="startBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>10 günü izle</button>
             <p class="small" style="color:#8fb0be;margin-top:10px">🔊 Sesli anlatım · yaklaşık 2 dakika · kendi kendine ilerler</p>
@@ -237,7 +244,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-of
         <button class="tab on" data-p="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Olaylar</button>
         <button class="tab" data-p="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>Yapay zekâ</button>
         <button class="tab" data-p="impact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M8 11l3 3 5-6"/></svg>Etki</button>
-        <button class="tab" data-p="fin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9a3 3 0 0 0-3-1c-2 0-3 1-3 2s1 2 3 2 3 1 3 2-1 2-3 2a3 3 0 0 1-3-1M12 6v2M12 16v2"/></svg>Maliyet</button>
+        <button class="tab" data-p="fin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9a3 3 0 0 0-3-1c-2 0-3 1-3 2s1 2 3 2 3 1 3 2-1 2-3 2a3 3 0 0 1-3-1M12 6v2M12 16v2"/></svg>İş modeli</button>
       </nav>
 
       <section class="pane on" id="p-feed"><div id="feed" style="display:grid;gap:8px"></div></section>
@@ -276,6 +283,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-of
       </section>
 
       <section class="pane" id="p-fin">
+        <div class="card"><b>Kim alır? "Tam buna ihtiyacım var" diyenler</b>
+          <div class="cust"><i style="background:var(--deep)">⛴</i><div><b>Feribot ve vapur işletmeleri</b><span class="q">"Seferi iptal etmek ya da makineyi denizin ortasında durdurmak istemiyorum."</span><span class="small">İDO (~50 gemi) <sup>[15]</sup> · Şehir Hatları (28) <sup>[16]</sup> · BUDO (5) <sup>[17]</sup> · Kocaeli BB</span><span class="pill p-ok">Öder: Filtre Bekçisi aboneliği</span></div></div>
+          <div class="cust"><i style="background:var(--warn)">🏛</i><div><b>Belediyeler ve Bakanlık</b><span class="q">"Müsilajı basından duymadan önce bilmek, ekibi doğru yere göndermek istiyorum."</span><span class="small">Marmara Belediyeler Birliği · ÇŞİDB Marmara Eylem Planı (150 izleme istasyonu) <sup>[18]</sup></span><span class="pill p-ok">Öder: harita + uyarı aboneliği</span></div></div>
+          <div class="cust"><i style="background:#e09a00">🎣</i><div><b>Balıkçı kooperatifleri</b><span class="q">"Ağımı müsilajlı yere atıp mazotu boşa yakmayayım."</span><span class="small">İstanbul'da 48 kooperatif, 3.716 balıkçı, 2.698 tekne <sup>[19]</sup> · Gemlik Su Ürünleri Koop.</span><span class="pill p-mid">Ücretsiz · karşılığında bildirim verisi</span></div></div>
+          <div class="cust"><i style="background:var(--ai)">🔬</i><div><b>Araştırma ve sigorta</b><span class="q">"Sürekli, su altı verisine ve gemi risk verisine ihtiyacım var."</span><span class="small">ODTÜ DBE (MARMOD) · İTÜ (müsilaj–gemi makine projesi) <sup>[20]</sup> · denizcilik sigortaları</span><span class="pill p-ok">Öder: veri lisansı / proje ortaklığı</span></div></div>
+        </div>
+        <div class="card"><b>Fiyat hipotezi <span class="small">(müşteri görüşmeleriyle doğrulanacak)</span></b>
+          <div class="row2"><span>Filtre Bekçisi · kurulum</span><b>25.000 TL / gemi</b></div>
+          <div class="row2"><span>Filtre Bekçisi · abonelik</span><b>1.500 TL / gemi / ay</b></div>
+          <div class="row2"><span>Müsilaj haritası + uyarı API</span><b>25.000 TL / belediye / ay</b></div>
+          <div class="row2"><span>Balıkçı uygulaması</span><b>Ücretsiz</b></div>
+          <div class="res" style="margin-top:8px"><div class="card"><div class="small">Hedef: 83 gemi + 3 belediye</div><div class="big" style="font-size:20px">≈2,4 mn TL/yıl</div><div class="small">tekrar eden gelir</div></div><div class="card"><div class="small">Gemi başına brüt kâr</div><div class="big" style="font-size:20px">%83</div><div class="small">abonelik − veri/bakım</div></div></div>
+        </div>
+        <div class="card"><b>Pilot teklifi</b><div class="small" style="margin-top:4px">3 ay · 5 gemi · kurulum bizden. <b>Başarı ölçütü:</b> tek bir planlanmamış duruş ya da sefer iptali önlenirse işletme aboneliğe geçer. Aynı dönemde 1 kooperatifle balıkçı bildirimi pilotu.</div></div>
         <div class="card"><b>Maliyet hesaplayıcı</b>
           <div class="sl" style="margin-top:8px"><label>Gemi sayısı <span id="o-n"></span></label><input type="range" id="i-n" min="3" max="60" value="17"></div>
           <div class="sl"><label>Gemi başına sensör kutusu <span id="o-k"></span></label><input type="range" id="i-k" min="5000" max="40000" step="500" value="17500"></div>
@@ -292,11 +313,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-of
           <div class="row2"><span>Yıllık veri hattı, M2M 1 GB, 219 TL/ay <sup>[13]</sup></span><b>2.628 TL</b></div>
           <div class="row2"><span>Yıllık kalibrasyon ve bakım payı</span><b>~470 TL*</b></div>
           <div class="note">* Varsayım. Kasım 2026 perakende fiyatları, KDV dahil. Tek parça sıvı fark basınç sensörü ≈14.000 TL <sup>[14]</sup>.</div>
-        </div>
-        <div class="card"><b>Kim öder?</b>
-          <div class="row2"><span><b>Belediye</b> · deniz izleme aboneliği</span></div>
-          <div class="row2"><span><b>Vapur işletmesi</b> · daha az arıza, planlı bakım</span></div>
-          <div class="row2"><span><b>Üniversite</b> · sürekli deniz verisi</span></div>
         </div>
       </section>
 
@@ -315,8 +331,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-of
         <li><a href="https://www.robotistan.com/esp32-wroom-32d-gelistirme-karti">Robotistan: ESP32 WROOM 32D, 460,04 TL</a></li>
         <li><a href="https://www.turkcell.com.tr/kurumsal/paket-ve-tarifeler/m2m-paketleri">Turkcell: M2M-IOT paketleri</a></li>
         <li><a href="https://www.kontrolyum.com/liquid-for-analog-output-signal-differential-pressure-sensors-transmitters?pg=1">Kontrolyum: Belimo 22WDP, 14.068,52 TL</a></li>
+        <li><a href="https://www.dunya.com/sirketler/tam-yol-ileri-diyen-idoda-filo-buyuyor-haberi-773269">Dünya: İDO filosu yaklaşık 50 gemi</a></li>
+        <li><a href="https://www.feribotseferleri.com.tr/sirketler/sehir-hatlari">Şehir Hatları filosu 28 gemi</a></li>
+        <li><a href="https://www.feribotseferleri.com.tr/sirketler/budo">BUDO filosu 5 gemi</a></li>
+        <li><a href="https://www.aksiyon.com.tr/marmara-denizi-nde-musilajla-mucadelede-ileri-biyolojik-aritma-tesisi-suresi-sona-erdi-156455">Aksiyon: izleme istasyonları 91'den 150'ye</a></li>
+        <li><a href="https://dergipark.org.tr/en/pub/aquatres/issue/36543/413754">Aquatic Research: İstanbul su ürünleri kooperatifleri</a></li>
+        <li><a href="https://ituboa.itu.edu.tr/proje-yayin/i-t%C3%BC-ica-i-%C5%9Fbirli%C4%9Fi/tubitak-1001">İTÜ: müsilajın gemi makine sistemlerine etkisi (TÜBİTAK 1001)</a></li>
+        <li><a href="https://www.ntv.com.tr/gundem/denizdeki-tehlike-buyuyor-balikcilar-balik-yerine-musilaj-cekiyor-1751414">NTV, 18 Kasım 2026: Gemlik'te 5–30 m müsilaj</a></li>
       </ol>
-      <p><b>Senaryo varsayımları:</b> İki müsilaj olayı (Adalar–İzmit ağzı, Mudanya–Gemlik) su altında başlar, günde ~3 km güneybatıya sürüklenir ve yaklaşık 3 gün sonra yüzeyde görünür hale gelir. Uydu iki günde bir 11:00'de geçer; bazı geçişler bulutludur. Vapurlar 07:00–22:00 arası sefer yapar, gece limanda bekler; ölçüm yalnız seferdeyken alınır. Filtre doluluğu %45'te temizlik hatırlatması gider, gemi bir sonraki iskelede temizler. Karşılaştırma: sensörsüz, her gece temizlik. Kıyı şeridi Natural Earth (kamu malı) verisidir; iskele konumları yaklaşıktır.</p></details>
+      <p><b>Senaryo varsayımları:</b> İki müsilaj olayı (Adalar–İzmit ağzı, Mudanya–Gemlik) su altında başlar, günde ~3 km güneybatıya sürüklenir ve yaklaşık 3 gün sonra yüzeyde görünür hale gelir. Uydu iki günde bir 11:00'de geçer; bazı geçişler bulutludur. Vapurlar 07:00–22:00 arası sefer yapar, gece limanda bekler; ölçüm yalnız seferdeyken alınır. Filtre doluluğu %45'te temizlik hatırlatması gider, gemi bir sonraki iskelede temizler. Karşılaştırma: sensörsüz, her gece temizlik. Balıkçı tekneleri 05:00'te çıkar, ağ 10–20 m'ye iner; derin katman yüzeye yakın katmandan ~1,2 gün önce oluşur ve ağa müsilaj gelen balıkçı %80 olasılıkla bildirir. Kıyı şeridi Natural Earth (kamu malı) verisidir; iskele konumları yaklaşıktır.</p></details>
     </aside>
   </div>
 
@@ -445,6 +468,25 @@ SHIPS.forEach((sh,i)=>S[i].forEach(p=>{if(p.step&&!spikes.some(s=>s.i===i&&p.t-s
   const near=SHIPS.some((o,j)=>j!==i&&S[j].slice(Math.max(0,p.t-6),p.t+7).some(q=>q.z>3&&Math.hypot(q.x-p.x,q.y-p.y)<R20));
   if(!near)spikes.push({t:p.t,i,x:p.x,y:p.y,jump:p.dp-S[i][p.t-1].dp})}}));
 
+/* 5c. BALIKÇI TEKNELERİ: 05:00'te çıkar, ağ 10–20 m'ye iner, 10:00'da döner.
+   Derin katman yüzeye yakın katmandan ~1,2 gün önce oluşur (senaryo varsayımı).
+   Ağına müsilaj gelen balıkçı tek tuşla bildirir → yapay zekâ için doğrulanmış etiket. */
+const FISH=[['Ahmet Reis','Gemlik',[29.14,40.43],[28.95,40.43]],['Kemal Reis','Mudanya',[28.88,40.38],[28.8,40.44]],['Ali Reis','Çınarcık',[29.12,40.645],[29.1,40.75]],
+ ['Yusuf Reis','Büyükada',[29.12,40.87],[29.03,40.83]],['Mehmet Reis','Tekirdağ',[27.52,40.97],[27.7,40.92]],['Hasan Reis','Marmara Adası',[27.556,40.62],[27.75,40.66]]]
+ .map(([name,port,a,b])=>({name,port,a:[X(a[0]),Y(a[1])],b:[X(b[0]),Y(b[1])]}));
+const DEEP=1.2*144;const deepC=(x,y,t)=>field(x,y,t+DEEP,false);
+const FB=FISH.map(()=>[]),reports=[];
+FISH.forEach((f,j)=>{const L=Math.hypot(f.b[0]-f.a[0],f.b[1]-f.a[1]),leg=L/(15*KM)*6;let lastRep=-1e9;
+ for(let t=0;t<T;t++){const st=(t%144)-30,day=Math.floor(t/144),jx=Math.sin(day*7.3+j)*4*KM,jy=Math.cos(day*5.1+j)*3*KM;const bx=f.b[0]+jx,by=f.b[1]+jy;
+  let x=f.a[0],y=f.a[1],sea=false,fishing=false,h=Math.atan2(by-f.a[1],bx-f.a[0]);
+  if(st>=0&&st<leg){const q=st/leg;x=f.a[0]+(bx-f.a[0])*q;y=f.a[1]+(by-f.a[1])*q;sea=true}
+  else if(st>=leg&&st<30-leg){x=bx+Math.sin(t*0.4)*1.5;y=by+Math.cos(t*0.3)*1.5;sea=true;fishing=true;h=t*0.15}
+  else if(st>=30-leg&&st<30){const q=(st-(30-leg))/leg;x=bx+(f.a[0]-bx)*q;y=by+(f.a[1]-by)*q;sea=true;h+=Math.PI}
+  FB[j].push({x,y,h,sea,fishing});
+  if(fishing&&st>=leg+12&&t-lastRep>100){const c=deepC(x,y,t);if(c>0.35&&rnd()<0.8){lastRep=t;reports.push({t,j,x,y,c,depth:10+Math.round(rnd()*8)})}}}});
+alerts.forEach(a=>{a.reps=reports.filter(r=>r.t<=a.t&&a.t-r.t<=3*144&&Math.hypot(r.x-a.x,r.y-a.y)<35*KM);
+ if(a.reps.length)a.conf=Math.min(0.97,a.conf+0.08*Math.min(2,a.reps.length))});
+
 /* uydu geçişleri: iki günde bir 11:00 */
 const PASS=[[0,false],[2,false],[4,true],[6,false],[8,false]].map(([d,cloud])=>({t:d*144+66,cloud}));
 PASS.forEach(p=>{p.seen=BL.map((b,k)=>k).filter(k=>!p.cloud&&ampAt(BL[k],p.t,BL[k].surf)>0.35)});
@@ -456,17 +498,20 @@ const blobName=BL.map((b,k)=>{const a=alerts.find(a=>a.blob===k);return a?a.name
 /* ============================================================
    6. OLAYLAR ve ANLATIM
    ============================================================ */
-const IC={warn:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',ok:'<path d="M5 12l5 5 9-10"/>',sat:'<path d="M4 20l5-5M13 4l7 7-4 4-7-7zM9 11l4 4"/>',
+const IC={fish:'<path d="M3 12c3-5 9-6 13-2l5-3v10l-5-3c-4 4-10 3-13-2z"/><circle cx="8.5" cy="11" r=".6"/>',warn:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',ok:'<path d="M5 12l5 5 9-10"/>',sat:'<path d="M4 20l5-5M13 4l7 7-4 4-7-7zM9 11l4 4"/>',
  cloud:'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11 2 3 3 0 0 0 1 6z"/>',form:'<path d="M2 16c2 0 2-2 5-2s3 2 5 2 2-2 5-2 3 2 5 2"/><path d="M12 4v6M9 7l3 3 3-3"/>',
  start:'<path d="M3 16l2 4h14l2-4-9-3z"/><path d="M12 3v10M8 7h8"/>',end:'<path d="M5 12l5 5 9-10"/>',clean:'<path d="M4 20l16-16M14 4h6v6"/>'};
-const COL={warn:'var(--warn)',ok:'var(--ok)',sat:'var(--ai)',cloud:'#7a8d99',form:'var(--muc)',start:'var(--deep)',end:'var(--deep)'};
+const COL={fish:'#e09a00',warn:'var(--warn)',ok:'var(--ok)',sat:'var(--ai)',cloud:'#7a8d99',form:'var(--muc)',start:'var(--deep)',end:'var(--deep)'};
 const dayStr=t=>`Gün ${Math.floor(t/144)+1} · ${String(Math.floor((t%144)/6)).padStart(2,'0')}:${String((t%6)*10).padStart(2,'0')}`;
 const fmt=v=>v.toLocaleString('tr-TR',{maximumFractionDigits:1});
 const EV=[];
 EV.push({t:42,k:'start',stop:true,view:'ships',ttl:'17 gemi Marmara\'da seferde',txt:'Her biri soğutma filtresindeki basıncı 10 dakikada bir ölçüyor. Gece vapurlar limanda, ölçüm yok.'});
 BL.forEach((b,k)=>{if(formT[k]!=null)EV.push({t:formT[k],k:'form',stop:k===0,view:'truth',ttl:`Su altında müsilaj başladı: ${blobName[k]}`,txt:'Yüzeyde henüz yok, uydu göremez. "Gerçek durum" yalnız senaryoda bilinir.',log:'Senaryo: su altında müsilaj başladı'})});
+const firstRep=new Set(FISH.map((f,j)=>reports.findIndex(r=>r.j===j)).filter(k=>k>=0));const repOrder=[...firstRep].sort((x,y)=>reports[x].t-reports[y].t);
+reports.forEach((r,k)=>{if(!firstRep.has(k))return;const f=FISH[r.j],pl=place(r.x,r.y);EV.push({t:r.t,k:'fish',stop:repOrder.indexOf(k)<2,view:'ships',ref:k,ttl:`Balıkçı bildirimi: ${f.name} (${f.port})`,txt:`"Ağıma müsilaj geldi" · ${pl}, ~${r.depth} m. Tek tuş, konumlu. Yapay zekâ için doğrulanmış etiket.`,
+ say:`${f.port}'dan ${f.name}, telefonundan tek tuşla bildirdi: ağıma müsilaj geldi, yaklaşık ${r.depth} metrede. Vapurlar suyu daha sığdan alıyor. Balıkçının ağı ise tam müsilaj katmanına iniyor. Bu bildirim, yapay zekâ için doğrulanmış bir etiket.`})});
 spikes.forEach((s,k)=>EV.push({t:s.t,k:'ok',stop:k===0,view:'ships',ref:k,focus:[s.x,s.y],ttl:`${SHIPS[s.i].name}: ani sıçrama, alarm yok`,txt:'Tek gemi, tek an, komşu gemiler normal. Büyük ihtimalle poşet. Yapay zekâ bunu müsilaj saymadı.'}));
-alerts.forEach((a,k)=>EV.push({t:a.t,k:'warn',stop:true,view:'ships',ref:k,focus:[a.x,a.y],ttl:`Müsilaj uyarısı: ${a.name}`,txt:`${a.ships.map(s=>SHIPS[s.i].name).join(' ve ')} aynı bölgede, normallerinin üstünde tıkanıyor. Güven %${Math.round(a.conf*100)}.`}));
+alerts.forEach((a,k)=>EV.push({t:a.t,k:'warn',stop:true,view:'ships',ref:k,focus:[a.x,a.y],ttl:`Müsilaj uyarısı: ${a.name}`,txt:`${a.ships.map(s=>SHIPS[s.i].name).join(' ve ')} aynı bölgede, normallerinin üstünde tıkanıyor${a.reps.length?' · balıkçı bildirimiyle doğrulandı':''}. Güven %${Math.round(a.conf*100)}.`}));
 let firstCloudAfter=true;
 PASS.forEach(p=>{const afterAlert=alerts.some(a=>a.t<p.t);
  if(p.cloud)EV.push({t:p.t,k:'cloud',stop:afterAlert&&firstCloudAfter&&!(firstCloudAfter=false),view:'sat',ttl:'Uydu geçti: bulutlu',txt:'Görüntü alınamadı. Gemiler ise ölçmeye devam ediyor.'});
@@ -477,11 +522,11 @@ EV.push({t:T-1,k:'end',stop:true,view:'ships',ttl:'10 gün bitti',txt:''});
 EV.sort((a,b)=>a.t-b.t||(a.k==='form'?-1:0));
 /* sesli anlatım metinleri */
 const leadR=v=>Math.round(v);
-EV.forEach(e=>{
+EV.forEach(e=>{if(e.say)return;
  if(e.k==='start')e.say="Marmara Denizi'nde 17 gemi seferde. Her birinin motor soğutma filtresine küçük bir basınç sensörü taktık. Sensör, filtrenin ne kadar tıkandığını on dakikada bir ölçüyor. Gemilerin etrafındaki renkler, ölçülen tıkanma hızını gösteriyor. Yeşil normal, mor anormal.";
  if(e.k==='form')e.say=`${e.ttl.split(': ')[1]} bölgesinde, su altında müsilaj oluşmaya başladı. Yüzeyde henüz görünmüyor, bu yüzden uydu onu göremez. Bu kahverengi alanı yalnızca senaryoda biliyoruz.`;
  if(e.k==='ok'){const sp=spikes[e.ref];e.say=`${SHIPS[sp.i].name} adlı geminin filtresinde basınç bir anda yükseldi. Ama bu yalnızca tek bir gemide, tek bir anda oldu. Çevredeki gemiler normal. Yapay zekâ bunun bir poşet olduğuna karar verdi ve alarm vermedi.`}
- if(e.k==='warn'){const a=alerts[e.ref];e.say=`Dikkat. ${a.ships.length} gemi, ${a.name} bölgesinde, kendi normallerinden çok daha hızlı tıkanıyor. Aynı bölgede birden fazla gemi birlikte saptığı için, yapay zekâ müsilaj uyarısı verdi. Güven yüzde ${Math.round(a.conf*100)}. Belediye, toplama ekibini müsilaj yayılmadan gönderebilir.`}
+ if(e.k==='warn'){const a=alerts[e.ref];e.say=`Dikkat. ${a.ships.length} gemi, ${a.name} bölgesinde, kendi normallerinden çok daha hızlı tıkanıyor. Aynı bölgede birden fazla gemi birlikte saptığı için, yapay zekâ müsilaj uyarısı verdi.${a.reps.length?' Bölgedeki balıkçı bildirimi de bunu doğruluyor.':''} Güven yüzde ${Math.round(a.conf*100)}. Belediye, toplama ekibini müsilaj yayılmadan gönderebilir.`}
  if(e.k==='cloud')e.say='Uydu geçti, ama bölge bulutla kaplı. Uydu hiçbir şey göremedi. Gemiler ise her havada ölçmeye devam ediyor.';
  if(e.k==='sat'){const nw=PASS.find(p=>p.t===e.t).seen.filter(k=>satFirst[k]===e.t);const a=nw.map(k=>alerts.find(x=>x.blob===k)).filter(Boolean)[0];
   e.say=nw.length&&a?`Uydu, ${blobName[nw[0]]} bölgesindeki müsilajı ancak şimdi, yüzeye çıktığında görebildi. Gemiler bunu yaklaşık ${leadR(a.lead)} gün önce bildirmişti.`:'Uydu geçti. Su altında olanı göremez.'}
@@ -529,6 +574,12 @@ const shipEls=SHIPS.map((sh,i)=>{const r=ROUTES[sh.ri],sp=SHAPE[KIND[r.kind]];
   body.insertAdjacentHTML('beforeend',sp.deco);
   el('circle',{r:14,fill:'transparent'},g);
   return{g,hull,halo,selR,wake}});
+const fishEls=FISH.map((f,j)=>{const g=el('g',{class:'ship','aria-label':f.name},shipG);
+  el('path',{d:'M5 0L2.5 -2.2L-4 -2.2L-4.6 0L-4 2.2L2.5 2.2Z',fill:'#f2b134',stroke:'#7a4a00','stroke-width':.8},g);el('rect',{x:-2.5,y:-1.2,width:2.6,height:2.4,fill:'#fff'},g);return g});
+const pinG=el('g',{});
+function drawFish(tt,tf){FISH.forEach((f,j)=>{const p=FB[j][tt],q=FB[j][Math.min(T-1,tt+1)],fr=tf-Math.floor(tf);const x=p.x+(q.x-p.x)*fr,y=p.y+(q.y-p.y)*fr;
+  fishEls[j].setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(p.h*180/Math.PI).toFixed(0)}) scale(1.3)`);fishEls[j].style.opacity=p.sea?1:0.45});
+ pinG.innerHTML=reports.filter(r=>r.t<=tt&&tt-r.t<144).map(r=>`<g transform="translate(${r.x.toFixed(1)},${r.y.toFixed(1)})"><path d="M0 0 C-7 -9 -7 -17 0 -17 C7 -17 7 -9 0 0Z" fill="#e09a00" stroke="#fff" stroke-width="1.5"/><text y="-8" fill="#fff" font-size="8" font-weight="800" text-anchor="middle">${r.depth}m</text></g>`).join('')}
 function posAt(i,tf){const a=Math.floor(tf),b=Math.min(T-1,a+1),f=tf-a,p=S[i][a],q=S[i][b];
  if(!p.sail||!q.sail||Math.hypot(q.x-p.x,q.y-p.y)>60)return[p.x,p.y,p.h];let dh=q.h-p.h;dh=Math.atan2(Math.sin(dh),Math.cos(dh));return[p.x+(q.x-p.x)*f,p.y+(q.y-p.y)*f,p.h+dh*f]}
 const col=v=>{v=Math.max(0,Math.min(1,v));const st=[[31,143,160],[214,178,90],[176,114,46]];const k=v<.5?0:1,f=v<.5?v*2:(v-.5)*2;const a=st[k],b=st[k+1];return`rgb(${a.map((c,i)=>Math.round(c+(b[i]-c)*f)).join(',')})`};
@@ -573,6 +624,7 @@ function draw(){
   /* iz: son 1 saatin seyir noktaları */
   let pts=[];if(p.sail){for(let k=tt;k>=Math.max(0,tt-5);k--){const q=S[i][k];if(!q.sail)break;if(pts.length&&Math.hypot(q.x-pts[pts.length-1][0],q.y-pts[pts.length-1][1])>60)break;pts.push([q.x,q.y])}pts.unshift([x,y])}
   e.wake.setAttribute('points',pts.length>1?pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '):'')});
+ drawFish(tt,tf);
  document.querySelector('.mapwrap').classList.toggle('alarm',alerts.some(a=>a.t<=tt));
  /* uyarı halkaları */
  ringG.innerHTML=alerts.filter(a=>a.t<=tt).map(a=>`<circle cx="${a.x}" cy="${a.y}" r="${22*KM}" fill="none" stroke="#f47b3c" stroke-width="3" stroke-dasharray="8 6"/><text x="${a.x}" y="${a.y+22*KM+15}" fill="#ffd2b8" font-size="13" font-weight="800" text-anchor="middle" paint-order="stroke" stroke="#0a2433" stroke-width="3">${a.name}</text>`).join('')
@@ -609,7 +661,7 @@ function feed(tt){const ev=EV.filter(e=>e.t<=tt&&e.k!=='end'&&e.k!=='start').rev
 function pipe(tt){const n=SHIPS.reduce((s,sh,i)=>s+S[i].slice(0,tt+1).filter(p=>p.sail).length,0),an=SHIPS.filter((s,i)=>S[i][tt].z>3).length;
  const row=(k,c,a,b,v)=>`<div class="pstep"><div class="pnum" style="background:${c}">${k}</div><div><b style="font-size:13px">${a}</b><div class="small">${b}</div></div><div class="pval">${v}</div></div>`;
  $('#pipe').innerHTML=row(1,'var(--deep)','Ölçüm','10 dakikada bir, seferdeki her gemiden',n.toLocaleString('tr-TR'))+row(2,'var(--ai)','Normalinden sapan gemi','şu an',an)
-  +row(3,'var(--ai)','Tek gemi sıçraması','poşet/çöp sayıldı, alarm yok',spikes.filter(s=>s.t<=tt).length)+row(4,'var(--warn)','Müsilaj uyarısı','2+ gemi, 20 km, 12 saat',alerts.filter(a=>a.t<=tt).length)}
+  +row(3,'var(--ai)','Tek gemi sıçraması','poşet/çöp sayıldı, alarm yok',spikes.filter(s=>s.t<=tt).length)+row('B','#e09a00','Balıkçı bildirimi','derin katmandan doğrulanmış etiket',reports.filter(r=>r.t<=tt).length)+row(4,'var(--warn)','Müsilaj uyarısı','2+ gemi, 20 km, 12 saat',alerts.filter(a=>a.t<=tt).length)}
 /* rol */
 function roleCard(tt){if(!role){$('#act').hidden=true;return}$('#act').hidden=false;const al=alerts.filter(a=>a.t<=tt);let T_,S_,B,key;
  if(role==='bel'){const a=al[al.length-1];if(a){T_=`${a.name}: toplama ekibini gönder`;S_=`Müsilaj yüzeye çıkmadan · güven %${Math.round(a.conf*100)}`;B='Ekibi yönlendir';key='b'+alerts.indexOf(a)}else{T_='Ekip beklemede';S_='Gemiler normal ölçüyor'}}
@@ -621,14 +673,14 @@ function roleCard(tt){if(!role){$('#act').hidden=true;return}$('#act').hidden=fa
 /* zaman çizelgesi işaretleri */
 $('#days').innerHTML=[...Array(10)].map((_,d)=>`<span>G${d+1}</span>`).join('');
 let lastL=-9,lane=0;
-$('#marks').innerHTML=EV.filter(e=>['warn','ok','sat','cloud','form'].includes(e.k)).map(e=>{const L=e.t/(T-1)*100;lane=L-lastL<2.6?(lane+1)%2:0;lastL=L;return`<span class="mk" title="${e.ttl}" style="left:${L}%;top:${lane?-18:0}px;background:${COL[e.k]}" data-t="${e.t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">${IC[e.k]}</svg></span>`}).join('');
+$('#marks').innerHTML=EV.filter(e=>['warn','ok','sat','cloud','form','fish'].includes(e.k)).map(e=>{const L=e.t/(T-1)*100;lane=L-lastL<2.6?(lane+1)%3:0;lastL=L;return`<span class="mk" title="${e.ttl}" style="left:${L}%;top:${-18*lane}px;background:${COL[e.k]}" data-t="${e.t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">${IC[e.k]}</svg></span>`}).join('');
 
 /* ses: efektler + deniz sesi + sesli anlatım */
 const AU={on:true,ctx:null,amb:null};
 function actx(){if(!AU.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AU.ctx=new C()}if(AU.ctx.state==='suspended')AU.ctx.resume();return AU.ctx}
 function tone(fr,dur,type,vol,gap){if(!AU.on)return;const c=actx();if(!c)return;const t0=c.currentTime+0.02;
  fr.forEach((f,k)=>{const o=c.createOscillator(),g=c.createGain(),st=t0+k*gap;o.type=type;o.frequency.setValueAtTime(f,st);g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(vol,st+0.02);g.gain.exponentialRampToValueAtTime(0.0001,st+dur);o.connect(g);g.connect(c.destination);o.start(st);o.stop(st+dur+0.05)})}
-const SFX={warn:()=>tone([587,880,587,880],0.28,'triangle',0.12,0.2),ok:()=>tone([523,784],0.22,'sine',0.09,0.12),sat:()=>tone([1320,1760,1320],0.07,'square',0.03,0.08),
+const SFX={fish:()=>tone([700,560],0.18,'sine',0.08,0.12),warn:()=>tone([587,880,587,880],0.28,'triangle',0.12,0.2),ok:()=>tone([523,784],0.22,'sine',0.09,0.12),sat:()=>tone([1320,1760,1320],0.07,'square',0.03,0.08),
  cloud:()=>tone([392,330],0.3,'sine',0.06,0.18),form:()=>tone([196,147],0.7,'sine',0.1,0.35),start:()=>tone([440,660],0.25,'sine',0.08,0.15),end:()=>tone([523,659,784,1047],0.3,'triangle',0.09,0.14)};
 function ambient(on){const c=actx();if(!c)return;
  if(on&&!AU.amb&&AU.on){const len=c.sampleRate*4,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);let l=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;l=(l+0.02*w)/1.02;d[i]=l*3.5}
@@ -677,14 +729,14 @@ function loop(n){if(!playing)return;const dt=n-last;last=n;const prev=t;t=Math.m
 function play(force){if(playing&&!force){setPlay(false);cancelAnimationFrame(raf);return}clearTimeout(autoT);if(!force)stopSpeak();
  if(t>=T-1){t=42;passed.clear();EV.forEach(x=>{if(x.k==='start')passed.add(x)})}hideCaption();setPlay(true);last=performance.now();raf=requestAnimationFrame(loop)}
 $('#play').onclick=()=>play();
-$('#startBtn').onclick=()=>{actx();ambient(true);$('#intro').hidden=true;document.querySelector('.mtop').hidden=false;t=42;passed.clear();const e=EV[0];passed.add(e);paused=e;draw();showCaption(e)};
+$('#startBtn').onclick=()=>{actx();ambient(true);$('#intro').hidden=true;document.querySelector('.mtop').hidden=false;$('#viewnote').hidden=false;t=42;passed.clear();const e=EV[0];passed.add(e);paused=e;draw();showCaption(e)};
 $('#story').onclick=e=>{storyOn=!storyOn;e.currentTarget.classList.toggle('on',storyOn);e.currentTarget.setAttribute('aria-pressed',storyOn)};
 $('#speed').onclick=e=>{speed=speed===1?3:1;e.currentTarget.textContent=speed+'×'};
 $('#snd').onclick=e=>{AU.on=VO.on=!AU.on;const b=e.currentTarget;b.classList.toggle('on',AU.on);b.setAttribute('aria-pressed',AU.on);
  b.lastChild.textContent=AU.on?'Ses':'Sessiz';if(!AU.on){stopSpeak();ambient(false)}else{actx();ambient(true)}};
 document.addEventListener('keydown',e=>{if(e.key===' '&&!['INPUT','BUTTON'].includes(document.activeElement.tagName)&&!$('#sheet').classList.contains('on')){e.preventDefault();if(!$('#intro').hidden)$('#startBtn').click();else if(paused)resume();else play()}});
 $('#tl').addEventListener('click',e=>{clearTimeout(autoT);stopSpeak();const r=$('#tl').getBoundingClientRect(),mk=e.target.closest('.mk');t=mk?+mk.dataset.t:Math.max(0,Math.min(T-1,(e.clientX-r.left)/r.width*(T-1)));
- EV.forEach(x=>{if(x.t<t)passed.add(x);else passed.delete(x)});hideCaption();paused=null;$('#intro').hidden=true;document.querySelector('.mtop').hidden=false;
+ EV.forEach(x=>{if(x.t<t)passed.add(x);else passed.delete(x)});hideCaption();paused=null;$('#intro').hidden=true;document.querySelector('.mtop').hidden=false;$('#viewnote').hidden=false;
  if(mk){const ev=EV.find(x=>x.t===+mk.dataset.t);if(ev){passed.add(ev);if(ev.view)setView(ev.view);showCaption(ev);setPlay(false);cancelAnimationFrame(raf);paused=ev}}draw()});
 document.querySelectorAll('#vseg button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 shipG.addEventListener('click',e=>{const g=e.target.closest('.ship');if(g){sel=+g.dataset.i;draw()}});
@@ -702,7 +754,7 @@ function openWhy(k,ref){let h='';
   <div style="display:flex;align-items:baseline;gap:8px"><span class="big" style="color:var(--ai);font-size:40px">%${Math.round(a.conf*100)}</span><span class="small">model güveni</span></div>
   <div class="card" style="margin-top:10px"><b>Normalinden sapan gemiler</b><div class="small">Tıkanma hızı, geminin son 5 günlük normaline göre kaç kat (z-skoru). 3'ün üstü anormal.</div>
   ${a.ships.map(s=>`<div class="zrow"><b>${SHIPS[s.i].name}</b><span class="zbar"><b style="width:${Math.min(100,s.z*7)}%"></b></span><span style="text-align:right;font-weight:800">${fmt(Math.min(99,s.z))}</span></div>`).join('')}</div>
-  <div class="card" style="margin-top:10px"><b>Neden müsilaj, neden çöp değil?</b><div class="small" style="margin-top:4px">✓ ${a.ships.length} farklı gemi · ✓ 20 km içinde · ✓ 12 saat içinde · ✓ sapma saatlerce sürüyor</div></div>
+  <div class="card" style="margin-top:10px"><b>Neden müsilaj, neden çöp değil?</b><div class="small" style="margin-top:4px">✓ ${a.ships.length} farklı gemi · ✓ 20 km içinde · ✓ 12 saat içinde · ✓ sapma saatlerce sürüyor${a.reps.length?` · ✓ ${a.reps.length} balıkçı bildirimi (${a.reps.map(r=>FISH[r.j].name+', ~'+r.depth+' m').join('; ')})`:''}</div></div>
   ${a.lead!=null?`<div class="card" style="margin-top:10px"><b>Uydudan ${fmt(a.lead)} gün önce</b><div class="small">Senaryo varsayımı: müsilaj yaklaşık 3 gün sonra yüzeye çıkar, bazı uydu geçişleri bulutlu. Gerçek fark pilotla ölçülecek.</div></div>`:''}`}
  else{const s=spikes[ref];
   h=`<div class="small" style="font-weight:800">YAPAY ZEKÂ KARARI · ${dayStr(s.t)}</div><h2 style="margin:4px 0 6px">Alarm verilmedi</h2>
@@ -723,12 +775,13 @@ function summary(){
   <div class="card"><div class="big" style="color:var(--warn)">${alerts.length}</div><div class="small">müsilaj bölgesi bulundu</div></div>
   <div class="card"><div class="big" style="color:var(--ai)">${leads.length?fmt(Math.min(...leads))+'–'+fmt(Math.max(...leads)):'–'} gün</div><div class="small">uydudan önce</div></div>
   <div class="card"><div class="big" style="color:var(--ok)">${spikes.length}</div><div class="small">yanlış alarm engellendi</div></div>
+  <div class="card"><div class="big" style="color:#e09a00">${reports.length}</div><div class="small">balıkçı bildirimi ile doğrulama</div></div>
   <div class="card"><div class="big" style="color:var(--deep)">${Math.round(saved)} saat</div><div class="small">motor yavaşlaması önlendi*</div></div>
  </div>
  <div class="note">* Sensörsüz, her gece filtre temizliğine göre; 17 gemi, 10 gün. Uyarı süresi senaryo varsayımına bağlıdır, pilotla ölçülecek.</div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" data-go="impact">Etkiyi gör</button><button class="btn dark" data-go="fin">Maliyeti gör</button><button class="btn ghost" id="again">Tekrar izle</button></div>`;
  $('#sheet').classList.add('on');SFX.end();
- speak(`On gün tamamlandı. Gemiler ${alerts.length} müsilaj bölgesi buldu ve uydudan ${leads.length?leadR(Math.min(...leads))+' ila '+leadR(Math.max(...leads)):''} gün önce haber verdi. ${spikes.length} yanlış alarm engellendi. Filtre Haritası: her vapur, bir müsilaj sensörü.`)}
+ speak(`On gün tamamlandı. Gemiler ${alerts.length} müsilaj bölgesi buldu ve uydudan ${leads.length?leadR(Math.min(...leads))+' ila '+leadR(Math.max(...leads)):''} gün önce haber verdi. ${spikes.length} yanlış alarm engellendi. Balıkçılardan gelen ${reports.length} bildirim uyarıları doğruladı. Filtre Haritası: her vapur, bir müsilaj sensörü.`)}
 $('#simkpi').innerHTML=`<div class="card"><div class="small">Uydudan önce uyarı*</div><div class="big" style="color:var(--ai);font-size:22px">${leads.length?fmt(Math.min(...leads))+'–'+fmt(Math.max(...leads)):'–'} gün</div></div><div class="card"><div class="small">Motor yavaşlaması önlendi*</div><div class="big" style="color:var(--deep);font-size:22px">${Math.round(saved)} saat</div></div><div class="note" style="grid-column:1/-1">* Demo senaryosu, 17 gemi, 10 gün. Pilotla ölçülecek.</div>`;
 
 /* maliyet */
@@ -738,7 +791,7 @@ function fin(){const n=+$('#i-n').value,k=+$('#i-k').value,b=+$('#i-b').value;$(
 ['#i-n','#i-k','#i-b'].forEach(s=>$(s).addEventListener('input',fin));fin();
 
 t=7*6;draw();
-window.__G={alerts:alerts.map(a=>({name:a.name,t:a.t,day:dayStr(a.t),n:a.ships.map(s=>SHIPS[s.i].name),conf:+a.conf.toFixed(2),lead:a.lead,blob:a.blob})),spikes:spikes.map(s=>[SHIPS[s.i].name,dayStr(s.t)]),formT:formT.map(dayStr),satFirst:satFirst.map(v=>v==null?null:dayStr(v)),slowSys,slowBase,cleansSys,routesKm:ROUTES.map(r=>[r.name,+r.km.toFixed(1)])};
+window.__G={reports:reports.map(r=>[FISH[r.j].name,dayStr(r.t),place(r.x,r.y),r.depth]),alerts:alerts.map(a=>({name:a.name,t:a.t,day:dayStr(a.t),n:a.ships.map(s=>SHIPS[s.i].name),conf:+a.conf.toFixed(2),lead:a.lead,blob:a.blob})),spikes:spikes.map(s=>[SHIPS[s.i].name,dayStr(s.t)]),formT:formT.map(dayStr),satFirst:satFirst.map(v=>v==null?null:dayStr(v)),slowSys,slowBase,cleansSys,routesKm:ROUTES.map(r=>[r.name,+r.km.toFixed(1)])};
 }
 </script>
 </body>

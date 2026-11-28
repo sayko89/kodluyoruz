@@ -14,6 +14,9 @@
 
 ## Problem / Fırsat
 
+**Bugün:** 16–18 Kasım 2026'da Gemlik Körfezi'nde müsilaj 5–30 metre derinlikte görüntülendi. Onu uydu değil dalgıçlar buldu; Gemlik'teki balıkçılar "ağ atamıyoruz" diyor. Müsilaj sonbaharda derinde başlıyor, kış boyunca orada kalıyor ve ancak ilkbahar-yazda yüzeye çıkabiliyor. Yani en tehlikeli dönemde görünmüyor.
+
+
 2021'de Marmara'yı kaplayan müsilaj, denizi, balıkçıyı ve gemiyi birlikte vurdu:
 
 - **Ekosistem:** 2021 sonrasında Marmara'da balık türü çeşitliliği yaklaşık %25 azaldı; midyelerin yaklaşık %30'u zarar gördü.
@@ -23,6 +26,8 @@
 **Ölçüm boşluğu:** Uydular yalnız yüzeyi görüyor ve bulutta kör. Müsilaj ise yüzeye çıkmadan önce su içinde yoğunlaşıyor. Marmara'yı sürekli izlemek pahalı; oysa her gün aynı rotalardan geçen onlarca vapur var ve bu vapurların filtreleri müsilaja zaten tepki veriyor.
 
 **Neden önemli:** Müsilajın üç tetikleyicisi var: yüksek deniz sıcaklığı, durgun deniz ve azot-fosfor kirlilik yükü. Bunlardan kontrol edilebilen tek tetikleyici kirlilik yükü. Kirlilik yükünü azaltmak için de müsilajın nerede ve ne zaman başladığını bilmek gerekiyor.
+
+**Hedef müşteriler:** Feribot ve vapur işletmeleri (İDO ~50 gemi, Şehir Hatları 28, BUDO 5), belediyeler ve Bakanlık, balıkçı kooperatifleri (yalnız İstanbul'da 48 kooperatif, 2.698 tekne), araştırma kurumları. Ayrıntı: [is-modeli.md](is-modeli.md).
 
 ## Proje Özeti
 
@@ -45,6 +50,10 @@ Filtre Haritası, vapurların motor soğutma suyu filtresine takılan ucuz bir b
 
 ## Geliştirme Yöntemleri ve Uygulanabilirlik
 
+**Balıkçı bildirimi:** Vapurlar suyu birkaç metreden alır; müsilaj sonbaharda 8–18 m'de yoğunlaşır. Balıkçının ağı tam bu katmana iner. Balıkçılar tek tuşla "ağıma müsilaj geldi" der; bu konumlu bildirimler hem derin katmanı gösterir hem de yapay zekâ için doğrulanmış etiket olur. Karşılığında balıkçı "bugün nerede ağ atma" bilgisini alır.
+
+**İş modeli (özet):** Feribot işletmesine "Filtre Bekçisi" aboneliği (kurulum 25.000 TL/gemi + 1.500 TL/gemi/ay, hipotez), belediyelere müsilaj haritası + uyarı aboneliği (25.000 TL/ay, hipotez), balıkçıya ücretsiz uygulama. 83 gemi + 3 belediyeyle ≈2,4 milyon TL/yıl tekrar eden gelir; gemi başına brüt kâr ≈%83. Pilot: 3 ay, 5 gemi, kurulum bizden; tek bir plansız duruş önlenirse aboneliğe geçiş. Ayrıntı, müşteri görüşmesi soruları, kullanım senaryoları ve SWOT: [is-modeli.md](is-modeli.md).
+
 **Teknolojiler:** Tarayıcıda çalışan simülasyon ve arayüz (HTML, CSS, JavaScript, SVG), GitHub Pages. Pilotta: ESP32 + fark basınç sensörü + GSM/LoRa, AIS verisi, IBM Granite TSPulse (anomali tespiti) ve Granite TTM (risk tahmini).
 
 **Hackathon süresinde yapılanlar (MVP):**
@@ -54,6 +63,8 @@ Filtre Haritası, vapurların motor soğutma suyu filtresine takılan ucuz bir b
 - Anlatımlı oynatma: simülasyon önemli anlarda durur ve ne olduğunu açıklar.
 - Üç harita görünümü: gemilerin gördüğü, uydunun gördüğü, gerçek durum.
 - "Neden?" açıklama ekranı, rol bazlı öneriler (belediye, kaptan, balıkçı), gemi detay kartı.
+- Balıkçı tekneleri ve "ağıma müsilaj geldi" bildirimleri; yapay zekâ uyarısını doğruluyor (model güveni %69 → %85).
+- Sesli anlatım, gemi silüetleri, gece-gündüz; iş modeli sekmesi (müşteriler, fiyat hipotezi, pilot teklifi).
 - Sürdürülebilirlik paneli ve gerçek parça fiyatlarıyla maliyet hesaplayıcı.
 
 **Maliyet (gemi başına, Kasım 2026, KDV dahil):**
@@ -91,7 +102,8 @@ Filtre Haritası, vapurların motor soğutma suyu filtresine takılan ucuz bir b
 | Gösterge | Sonuç |
 |---|---|
 | Uydudan önce uyarı | Adalar açığı 4 gün, Mudanya–Gemlik 2,9 gün (yüzeye çıkma gecikmesi ve bulut senaryo varsayımı) |
-| Model güveni | %69 (her iki bölge, 2'şer vapur) |
+| Model güveni | %85 (her iki bölge, 2'şer vapur + balıkçı bildirimi; bildirim olmadan %69) |
+| Balıkçı bildirimi | Adalar'da ilk bildirim vapur uyarısından ~1 gün, Mudanya'da ~1,3 gün önce geldi |
 | Yanlış alarm | Poşet kaynaklı tek gemi sıçraması ayıklandı; başka yanlış uyarı yok |
 | Önlenen motor yavaşlaması | 91 saat (sensörsüz, her gece temizliğe göre; 17 gemi, 10 gün) |
 

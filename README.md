@@ -9,6 +9,8 @@
 
 <p align="center"><img src="docs/demo.png" alt="Demo: gemilerin ölçtüğü müsilaj haritası ve uyarı" width="95%"></p>
 
+> **Neden şimdi?** 16–18 Kasım 2026'da Gemlik Körfezi'nde müsilaj 5–30 metrede görüntülendi; uydu değil dalgıçlar buldu, balıkçılar "ağ atamıyoruz" diyor. İş modeli ve müşteriler: [docs/is-modeli.md](docs/is-modeli.md)
+
 ## Demoda neler var?
 
 1. **Giriş ekranı:** Üç adımda fikir: müsilaj filtreyi tıkar → sensör basıncı ölçer → yapay zekâ haritaya işler.
@@ -18,8 +20,10 @@
 5. **"Neden?":** Her uyarıda model güveni ve hangi geminin normalinden ne kadar saptığı.
 6. **Rol seç:** Belediye, kaptan, balıkçı için tek öneri, tek buton.
 7. **Sesli anlatım:** Tarayıcının Türkçe sesiyle her an anlatılır; anlatım bitince simülasyon kendiliğinden devam eder (eller serbest sunum). Uyarı, uydu ve bulut için kısa ses efektleri ve hafif deniz sesi var. "Ses" düğmesiyle kapatılır; boşluk tuşu oynat/devam.
-8. **Gerçekçi gemiler:** Gemi tipine göre silüet (hızlı feribot, Şehir Hatları vapuru, araba vapuru, konteyner gemisi), arkasında dümen suyu izi. Gemi kenarının rengi filtre durumunu gösterir: yeşil normal, mor normalinden hızlı tıkanıyor (atan halka), turuncu temizlik zamanı. Gece harita kararır, iskele ışıkları yanar; uyarı varken harita çerçevesi turuncuya döner.
-9. **Özet, etki ve maliyet:** 10 günün sonunda özet; sürdürülebilirlik zinciri ve gerçek parça fiyatlarıyla maliyet hesaplayıcı.
+8. **Balıkçı tekneleri:** Sabah çıkıp ağı 10–20 m'ye indirirler; ağa müsilaj gelince tek tuşla bildirirler. Bildirimler haritada iğne olarak görünür ve yapay zekânın uyarısını doğrular.
+9. **İş modeli sekmesi:** Müşteri segmentleri, "tam buna ihtiyacım var" cümleleri, fiyat hipotezi, pilot teklifi, maliyet hesaplayıcı.
+10. **Gerçekçi gemiler:** Gemi tipine göre silüet (hızlı feribot, Şehir Hatları vapuru, araba vapuru, konteyner gemisi), arkasında dümen suyu izi. Gemi kenarının rengi filtre durumunu gösterir: yeşil normal, mor normalinden hızlı tıkanıyor (atan halka), turuncu temizlik zamanı. Gece harita kararır, iskele ışıkları yanar; uyarı varken harita çerçevesi turuncuya döner.
+11. **Özet, etki ve maliyet:** 10 günün sonunda özet; sürdürülebilirlik zinciri ve gerçek parça fiyatlarıyla maliyet hesaplayıcı.
 
 ### Simülasyon ne kadar gerçekçi?
 
@@ -43,8 +47,8 @@
 
 | | Sonuç |
 |---|---|
-| Adalar açığı | Gün 3 10:30'da uyarı, 2 vapur, model güveni %69. Uydu ilk kez Gün 7'de gördü: **4 gün önce** |
-| Mudanya–Gemlik açıkları | Gün 6 14:30'da uyarı, 2 vapur, model güveni %69. Uydu ilk kez Gün 9'da gördü: **2,9 gün önce** |
+| Adalar açığı | Gün 3 10:30'da uyarı, 2 vapur + balıkçı bildirimleri, model güveni %85. Uydu ilk kez Gün 7'de gördü: **4 gün önce** |
+| Mudanya–Gemlik açıkları | Gün 6 14:30'da uyarı, 2 vapur + balıkçı bildirimleri, model güveni %85. Uydu ilk kez Gün 9'da gördü: **2,9 gün önce** |
 | Yanlış alarm | Vapur 3'e takılan poşet (tek gemi, ani sıçrama) ayıklandı, alarm verilmedi. Başka yanlış uyarı yok. |
 | Motor yavaşlaması | Sensörsüz her gece temizliğe göre 91 saat önlendi (17 gemi, 10 gün) |
 
@@ -68,6 +72,7 @@ tools/template.html             Demo kaynağı (simülasyon, yapay zekâ, arayü
 tools/build_coast.py            Natural Earth verisinden Marmara kıyı yolunu üretir
 tools/coast.txt                 Üretilmiş kıyı yolu
 docs/proje-sablonu.md           IBM x Kodluyoruz proje şablonu, doldurulmuş
+docs/is-modeli.md               İş modeli, müşteriler, fiyat hipotezi, görüşme soruları, SWOT
 docs/*.png                      Ekran görüntüleri
 .github/workflows/pages.yml     site/ klasörünü GitHub Pages'e yayınlar
 ```
