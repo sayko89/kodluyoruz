@@ -218,13 +218,24 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-of
             <div class="card">
               <h3>Maliyet hesaplayıcı</h3>
               <div class="sl"><label>Gemi sayısı <span id="o-n"></span></label><input type="range" id="i-n" min="3" max="60" value="17"></div>
-              <div class="sl"><label>Gemi başına sensör kutusu <span id="o-k"></span></label><input type="range" id="i-k" min="5000" max="40000" step="1000" value="15000"></div>
-              <div class="sl"><label>Gemi başına yıllık veri + bakım <span id="o-b"></span></label><input type="range" id="i-b" min="1000" max="10000" step="500" value="3000"></div>
+              <div class="sl"><label>Gemi başına sensör kutusu <span id="o-k"></span></label><input type="range" id="i-k" min="5000" max="40000" step="500" value="17500"></div>
+              <div class="sl"><label>Gemi başına yıllık veri + bakım <span id="o-b"></span></label><input type="range" id="i-b" min="500" max="10000" step="100" value="3100"></div>
               <div class="res">
                 <div class="card"><div class="small">Kurulum</div><div class="big" id="o-kur">–</div></div>
                 <div class="card"><div class="small">Yıllık işletme</div><div class="big" id="o-yil">–</div></div>
               </div>
-              <div class="note">Fiyatlar varsayım; pilot öncesi tedarikçi teklifiyle güncellenecek.</div>
+              <div class="note">Başlangıç değerleri Kasım 2026 Türkiye perakende fiyatlarından (KDV dahil). Ayrıntı aşağıda.</div>
+            </div>
+            <div class="card">
+              <h3>Gemi başına kutuda ne var?</h3>
+              <div class="zrow" style="grid-template-columns:1fr auto"><span>2 × basınç transmitteri (filtre girişi ve çıkışı, 4–20 mA) <sup>[10]</sup></span><b>6.669 TL</b></div>
+              <div class="zrow" style="grid-template-columns:1fr auto"><span>Endüstriyel 4G modem (SIM7600G-H DTU) <sup>[11]</sup></span><b>7.155 TL</b></div>
+              <div class="zrow" style="grid-template-columns:1fr auto"><span>ESP32 mikrodenetleyici <sup>[12]</sup></span><b>460 TL</b></div>
+              <div class="zrow" style="grid-template-columns:1fr auto"><span>Su geçirmez kutu, güç, kablo, montaj</span><b>~3.200 TL*</b></div>
+              <div class="zrow" style="grid-template-columns:1fr auto;border-top:1px solid var(--line);padding-top:6px"><b>Toplam</b><b>≈17.500 TL</b></div>
+              <div class="zrow" style="grid-template-columns:1fr auto;margin-top:10px"><span>Yıllık veri hattı: M2M-IOT 1 GB, 219 TL/ay <sup>[13]</sup></span><b>2.628 TL</b></div>
+              <div class="zrow" style="grid-template-columns:1fr auto"><span>Yıllık kalibrasyon ve bakım payı</span><b>~470 TL*</b></div>
+              <div class="note">* Varsayım. Daha hassas tek parça fark basınç sensörü ≈14.000 TL'ye çıkar <sup>[14]</sup>. Filo için havuz M2M tarifesi veri maliyetini düşürür.</div>
             </div>
             <div class="card">
               <h3>Neyle karşılaştırıyoruz?</h3>
@@ -251,6 +262,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-of
             <li><a href="https://www.forbes.com.tr/surdurulebilirlik/marmara-yi-musilaj-yeniden-sardi-balikcilar-sezon-sonu-500-milyon-lira-kayip-bekliyor">Forbes Türkiye: gelir kaybı %55, 500 milyon TL</a></li>
             <li><a href="https://www.cumhuriyet.com.tr/ekonomi/hamsi-istavrit-kolyoz-musilaj-sonrasi-balik-cesitliligi-yuzde-25-2214871">Cumhuriyet: tür çeşitliliği %25 azaldı</a></li>
             <li><a href="https://www.ibm.com/granite/docs/models/time-series">IBM Granite Time Series (TSPulse, TTM)</a></li>
+            <li><a href="https://www.emosmarketing.com/kategori/basinc-transmitterleri">EMOS: Atek BCT22-P basınç transmitteri 0–4 bar, 3.334,59 TL</a></li>
+            <li><a href="https://market.samm.com/en/sim7600g-h-4g-dtu-en">SAMM Market: SIM7600G-H 4G DTU, 7.154,54 TL</a></li>
+            <li><a href="https://www.robotistan.com/esp32-wroom-32d-gelistirme-karti">Robotistan: ESP32 WROOM 32D, 460,04 TL</a></li>
+            <li><a href="https://www.turkcell.com.tr/kurumsal/paket-ve-tarifeler/m2m-paketleri">Turkcell: M2M-IOT 1 GB, taahhütsüz 219 TL/ay</a></li>
+            <li><a href="https://www.kontrolyum.com/liquid-for-analog-output-signal-differential-pressure-sensors-transmitters?pg=1">Kontrolyum: Belimo 22WDP sıvı fark basınç sensörü, 14.068,52 TL</a></li>
           </ol><p>Harita temsilidir; gemi ölçümleri senaryo simülasyonudur.</p></details>
         </section>
       </div>
@@ -376,7 +392,7 @@ function drawSat(hi){if(!satOn){satG.innerHTML='';return}const lp=[...passes].re
 /* ================= GÖRÜNÜMLER ================= */
 const $=s=>document.querySelector(s);
 const fmt=v=>v.toLocaleString('tr-TR',{maximumFractionDigits:1});
-const tl=v=>v>=1e6?`${fmt(v/1e6)} mn TL`:`${Math.round(v/1000).toLocaleString('tr-TR')} bin TL`;
+const tl=v=>v>=1e6?`${fmt(v/1e6)} mn TL`:v>=1e5?`${fmt(v/1000)} bin TL`:`${Math.round(v).toLocaleString('tr-TR')} TL`;
 function feedHTML(hi){const ev=EV.filter(e=>e.t<=hi).reverse();
   if(!ev.length)return'<div class="empty">Henüz uyarı yok.<br>Oynat\'a bas.</div>';
   return ev.map(e=>{const click=e.k==='warn'||e.k==='ok';const tag=click?'button':'div';

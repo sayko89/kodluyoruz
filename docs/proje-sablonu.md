@@ -55,6 +55,21 @@ Filtre Haritası, vapurların motor soğutma suyu filtresine takılan ucuz bir b
 - Rol bazlı arayüz: belediye, kaptan, balıkçı için tek öneri ve tek buton.
 - Sürdürülebilirlik paneli ve maliyet hesaplayıcı.
 
+**Maliyet (gemi başına, Kasım 2026, KDV dahil):**
+
+| Kalem | Fiyat |
+|---|---|
+| 2 × basınç transmitteri, 0–4 bar, 4–20 mA (Atek BCT22-P, filtre girişi ve çıkışı) | 6.669 TL |
+| Endüstriyel 4G modem (SIM7600G-H DTU) | 7.155 TL |
+| ESP32 mikrodenetleyici | 460 TL |
+| Su geçirmez kutu, güç, kablo, montaj (varsayım) | ~3.200 TL |
+| **Kurulum toplamı** | **≈17.500 TL** |
+| Yıllık veri hattı (Turkcell M2M-IOT 1 GB, taahhütsüz 219 TL/ay) | 2.628 TL |
+| Yıllık kalibrasyon ve bakım payı (varsayım) | ~470 TL |
+| **Yıllık işletme** | **≈3.100 TL** |
+
+17 gemilik bir filo için kurulum ≈297.500 TL, yıllık işletme ≈52.700 TL. Kurulum, 2021'de balıkçılara ödenen tek seferlik 8,2 milyon TL desteğin yaklaşık %3,6'sı. Daha hassas tek parça sıvı fark basınç sensörü (ör. Belimo 22WDP, ≈14.068 TL) seçilirse kurulum gemi başına ≈25.000 TL'ye çıkar. Filo için havuz M2M tarifesi veri maliyetini düşürür.
+
 **Uygulanabilirlik:** Gemi, enerji ve rota zaten var; gemiye yalnız küçük bir sensör kutusu eklenir. Şehir Hatları gibi belediye iştiraki işletmelerle pilot kurmak kurumsal olarak kolaydır. İlk adım 3–5 vapurla pilot.
 
 ## Özgünlük ve Yenilikçilik
@@ -92,7 +107,7 @@ Filtre Haritası, vapurların motor soğutma suyu filtresine takılan ucuz bir b
 - **Derinlik sınırı:** Gemiler suyu birkaç metre derinlikten alır; müsilaj 20–30 m'de yoğunlaşabilir. Uyarı süresi iddiası pilotla ölçülmeden kesin sunulmaz.
 - **Armatör ve klas onayı:** Sensör, soğutma devresine müdahale etmeyen dış bağlantıyla takılır; pilot belediye iştiraki işletmeyle başlar.
 - **Veri iletimi kopması:** Sensör kutusu veriyi saklar, bağlantı gelince gönderir.
-- **Maliyet belirsizliği:** Kit fiyatları varsayım; pilot öncesi tedarikçi teklifi alınacak.
+- **Maliyet belirsizliği:** Parça fiyatları perakende; montaj ve bakım payı varsayım. Pilot öncesi toplu alım teklifi alınacak.
 
 ## Kaynaklar
 
@@ -105,6 +120,11 @@ Filtre Haritası, vapurların motor soğutma suyu filtresine takılan ucuz bir b
 - Bianet / The Atlantic, balık satışı %70 düştü: https://bianet.org/haber/iklim-degisikligi-mide-bulandirici-olacak-256162
 - Sentinel-2 ile müsilaj tespiti: https://dx.doi.org/10.30897/ijegeo.957284
 - IBM Granite Time Series (TSPulse, TTM): https://www.ibm.com/granite/docs/models/time-series
+- Atek BCT22-P basınç transmitteri (EMOS): https://www.emosmarketing.com/kategori/basinc-transmitterleri
+- SIM7600G-H 4G DTU (SAMM Market): https://market.samm.com/en/sim7600g-h-4g-dtu-en
+- ESP32 WROOM 32D (Robotistan): https://www.robotistan.com/esp32-wroom-32d-gelistirme-karti
+- Turkcell M2M paketleri: https://www.turkcell.com.tr/kurumsal/paket-ve-tarifeler/m2m-paketleri
+- Belimo 22WDP sıvı fark basınç sensörü (Kontrolyum): https://www.kontrolyum.com/liquid-for-analog-output-signal-differential-pressure-sensors-transmitters?pg=1
 - İlk demo: https://github.com/ugurfurkanyesil-rgb/filtre-haritasi
 
 ## Görsel / Prototip / Demo
