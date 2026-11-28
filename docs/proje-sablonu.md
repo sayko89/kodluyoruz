@@ -138,7 +138,6 @@ Filtre Haritası, vapurların motor soğutma suyu filtresine takılan ucuz bir b
 - ESP32 WROOM 32D (Robotistan): https://www.robotistan.com/esp32-wroom-32d-gelistirme-karti
 - Turkcell M2M paketleri: https://www.turkcell.com.tr/kurumsal/paket-ve-tarifeler/m2m-paketleri
 - Belimo 22WDP sıvı fark basınç sensörü (Kontrolyum): https://www.kontrolyum.com/liquid-for-analog-output-signal-differential-pressure-sensors-transmitters?pg=1
-- İlk demo: https://github.com/ugurfurkanyesil-rgb/filtre-haritasi
 
 ## Görsel / Prototip / Demo
 
