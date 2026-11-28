@@ -49,11 +49,12 @@ Filtre Haritası, vapurların motor soğutma suyu filtresine takılan ucuz bir b
 
 **Hackathon süresinde yapılanlar (MVP):**
 
-- 17 gemi, 7 hat, 10 günlük senaryo simülasyonu.
-- Yapay zekâ katmanı: gemi başına anomali tespiti (medyan/MAD tabanlı z-skoru) ve gemiler arası kümeleme.
-- "Neden uyarı?" açıklama ekranı: model güveni ve gemi bazında sapma.
-- Rol bazlı arayüz: belediye, kaptan, balıkçı için tek öneri ve tek buton.
-- Sürdürülebilirlik paneli ve maliyet hesaplayıcı.
+- Gerçekçi senaryo simülasyonu: gerçek Marmara kıyı şeridi, gerçek iskelelere yakın 7 hat, 17 gemi, sefer saatleri ve hızları, 10 dakikada bir gürültülü basınç farkı ölçümü, 10 gün.
+- Yapay zekâ katmanı: her gemi için tıkanma hızı (eğim) ve geminin kendi normaline göre anomali tespiti; gemiler arası mekânsal kümeleme; poşet gibi tekil sıçramaları ayıklama.
+- Anlatımlı oynatma: simülasyon önemli anlarda durur ve ne olduğunu açıklar.
+- Üç harita görünümü: gemilerin gördüğü, uydunun gördüğü, gerçek durum.
+- "Neden?" açıklama ekranı, rol bazlı öneriler (belediye, kaptan, balıkçı), gemi detay kartı.
+- Sürdürülebilirlik paneli ve gerçek parça fiyatlarıyla maliyet hesaplayıcı.
 
 **Maliyet (gemi başına, Kasım 2026, KDV dahil):**
 
@@ -89,10 +90,10 @@ Filtre Haritası, vapurların motor soğutma suyu filtresine takılan ucuz bir b
 
 | Gösterge | Sonuç |
 |---|---|
-| Uydudan önce uyarı | 3–5,1 gün (uydunun görme zamanı senaryo varsayımı) |
-| Model güveni | %74 (Adalar), %79 (Mudanya–Gemlik) |
-| Yanlış alarm | Tek gemideki çöp sıçraması ayıklandı, alarm verilmedi |
-| Önlenen motor yavaşlaması | 624 gemi·saat (günde bir temizliğe göre, 17 gemi, 10 gün) |
+| Uydudan önce uyarı | Adalar açığı 4 gün, Mudanya–Gemlik 2,9 gün (yüzeye çıkma gecikmesi ve bulut senaryo varsayımı) |
+| Model güveni | %69 (her iki bölge, 2'şer vapur) |
+| Yanlış alarm | Poşet kaynaklı tek gemi sıçraması ayıklandı; başka yanlış uyarı yok |
+| Önlenen motor yavaşlaması | 91 saat (sensörsüz, her gece temizliğe göre; 17 gemi, 10 gün) |
 
 **Pilotta izlenecek göstergeler:**
 
@@ -131,7 +132,7 @@ Filtre Haritası, vapurların motor soğutma suyu filtresine takılan ucuz bir b
 
 **Canlı demo:** https://sayko89.github.io/kodluyoruz/
 
-**Kullanıcı akışı:** Oynat → Haritada gemiler ölçer → Müsilaj uyarısı gelir → "Neden?" ile yapay zekânın gerekçesi → Rol seç (belediye / kaptan / balıkçı) → Tek öneri, tek buton → Etki ve maliyet.
+**Kullanıcı akışı:** "10 günü izle" → Vapurlar ölçer → Su altında müsilaj başlar (uydu göremez) → Yapay zekâ uyarı verir → "Neden?" ile gerekçe → Uydu bulut yüzünden göremez, günler sonra görür → Rol seç (belediye / kaptan / balıkçı) → 10 günün özeti → Etki ve maliyet.
 
-**Çalışan özellikler:** Senaryo simülasyonu, yapay zekâ ile müsilaj uyarısı ve yanlış alarm ayıklama, "Neden uyarı?" ekranı, rol bazlı öneriler, uydu katmanı, gemi bazında filtre grafiği, sürdürülebilirlik paneli, maliyet hesaplayıcı.
+**Çalışan özellikler:** Anlatımlı 10 günlük simülasyon, üç harita görünümü (gemiler / uydu / gerçek durum), yapay zekâ ile müsilaj uyarısı ve yanlış alarm ayıklama, "Neden?" ekranı, rol bazlı öneriler, gemi detay kartı (basınç farkı, doluluk, 24 saatlik grafik), 10 günün özeti, sürdürülebilirlik paneli, maliyet hesaplayıcı.
 **Henüz yalnız simülasyonda olanlar:** Gerçek gemi ölçümü, IBM Granite TSPulse/TTM entegrasyonu, risk tahmini.

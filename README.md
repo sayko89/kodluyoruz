@@ -7,24 +7,33 @@
 
 > Bu repo bir **proje fikri ve tarayıcı simülasyonudur**. Harita temsilidir. Gemi ölçümleri ve müsilaj bölgeleri senaryodan gelir, gerçek ölçüm değildir.
 
-<p align="center"><img src="docs/neden-uyari.png" alt="Demo: müsilaj uyarısı ve yapay zekânın gerekçesi" width="90%"></p>
+<p align="center"><img src="docs/demo.png" alt="Demo: gemilerin ölçtüğü müsilaj haritası ve uyarı" width="95%"></p>
 
 ## Demoda neler var?
 
-1. **Oynat:** 10 gün 20 saniyede geçer. Gemiler hareket eder, harita renklenir.
-2. **Uyarıya dokun → "Neden?":** Modelin güveni, hangi gemilerin normalinden ne kadar saptığı, neden çöp değil de müsilaj dediği.
-3. **Rolünü seç:** Belediye, kaptan ya da balıkçı. Her rol tek bir öneri ve tek bir buton görür.
-4. **Yapay zekâ sekmesi:** Ölçüm → gemi başına anomali → gemiler arası kümeleme → uyarı. Sayılar canlı.
-5. **Etki sekmesi:** Sürdürülebilirlik zinciri, kaynaklı toplumsal ve ekonomik rakamlar, maliyet hesaplayıcı.
+1. **Giriş ekranı:** Üç adımda fikir: müsilaj filtreyi tıkar → sensör basıncı ölçer → yapay zekâ haritaya işler.
+2. **Anlatımlı 10 gün:** Simülasyon önemli anlarda durur ve ne olduğunu anlatır: su altında müsilajın başlaması, poşet kaynaklı yanlış alarmın ayıklanması, müsilaj uyarısı, uydunun bulut yüzünden görememesi ve müsilajı ancak günler sonra görmesi.
+3. **Üç harita görünümü:** *Gemilerin gördüğü* (son 24 saatte vapurların ölçtüğü), *Uydunun gördüğü* (son uydu görüntüsü, bulut dahil), *Gerçek durum* (senaryodaki su altı müsilaj).
+4. **Gemiye dokun:** Filtre basınç farkı (mbar), doluluk göstergesi (%45 temizle, %60 motor yavaşlar) ve son 24 saatin grafiği.
+5. **"Neden?":** Her uyarıda model güveni ve hangi geminin normalinden ne kadar saptığı.
+6. **Rol seç:** Belediye, kaptan, balıkçı için tek öneri, tek buton.
+7. **Özet, etki ve maliyet:** 10 günün sonunda özet; sürdürülebilirlik zinciri ve gerçek parça fiyatlarıyla maliyet hesaplayıcı.
 
-Kurulum gerekmez: `site/index.html` herhangi bir tarayıcıda açılır.
+### Simülasyon ne kadar gerçekçi?
+
+- **Kıyı şeridi:** Natural Earth 10m verisi (kamu malı).
+- **Hatlar:** Gerçek iskele konumlarına yakın 7 hat: Yenikapı–Yalova, Yenikapı–Bandırma, Kadıköy–Adalar, Eskihisar–Topçular, Mudanya–Yenikapı, Tekirdağ–Marmara Adası ve Çanakkale–İstanbul transit hattı. Hat uzunlukları 6–214 km.
+- **Seferler:** Vapurlar 07:00–22:00 arası, gemi tipine göre 18–50 km/sa hızla sefer yapar; iskelede 20 dakika bekler, gece limandadır. Ölçüm yalnız seferdeyken alınır (motor çalışmıyorsa soğutma suyu akmaz).
+- **Sensör:** Filtre basınç farkı 10 dakikada bir, gürültülü (±2,5 mbar) ölçülür. Temiz filtre ≈ 40 mbar.
+- **Bakım:** Doluluk %45'e gelince kaptana hatırlatma gider, gemi bir sonraki iskelede temizler. Karşılaştırma: sensörsüz, her gece temizlik.
+- **Müsilaj:** İki olay su altında başlar, günde ~2 km sürüklenir ve yaklaşık 3 gün sonra yüzeyde görünür hale gelir (senaryo varsayımı). Uydu iki günde bir 11:00'de geçer; bazı geçişler bulutludur.
 
 ## Yapay zekâ nasıl çalışıyor?
 
 | Adım | Demoda | Pilotta |
 |---|---|---|
-| 1. Gemi başına anomali | Tıkanma hızı, geminin son 48 saatlik normaline göre z-skoru (medyan / MAD). z > 3 anormal. | IBM Granite TSPulse (zaman serisi anomali tespiti) |
-| 2. Gemiler arası kümeleme | 12 saat içinde, birbirine yakın, en az 2 saat sapan gemiler gruplanır. 2+ gemi → müsilaj. | Aynı yaklaşım + AIS konumu |
+| 1. Gemi başına anomali | Tıkanma hızı = son 9 seyir ölçümünde basınç farkının eğimi (en küçük kareler). Geminin son 5 günlük normaline göre z-skoru (medyan / MAD). z > 3 anormal. | IBM Granite TSPulse (zaman serisi anomali tespiti) |
+| 2. Gemiler arası kümeleme | Son 12 saatteki anormal ölçümler 10 km'lik hücrelerde kümelenir. Kümede 2+ farklı gemi ve 8+ ölçüm → müsilaj. | Aynı yaklaşım + AIS konumu |
 | 3. Tek gemi sıçraması | Tek gemi, tek saat, komşular normal → çöp/poşet, alarm yok | Aynı |
 | 4. Risk tahmini | Yok (yol haritası) | Deniz sıcaklığı + rüzgâr + geçmiş ölçüm, IBM Granite TTM |
 
@@ -32,13 +41,12 @@ Kurulum gerekmez: `site/index.html` herhangi bir tarayıcıda açılır.
 
 | | Sonuç |
 |---|---|
-| Adalar | Gün 3'te uyarı, 2 gemi, model güveni %74 |
-| Mudanya–Gemlik açıkları | Gün 7'de uyarı, 2 gemi, model güveni %79 |
-| Uydudan önce uyarı | 3–5,1 gün (uydunun müsilajı ne zaman göreceği senaryo varsayımı) |
-| Tek gemide ani sıçrama | Çöp olarak ayrıldı, alarm verilmedi |
-| Motor yavaşlaması | Günde bir temizliğe göre 624 gemi·saat yavaşlama önlendi (17 gemi, 10 gün) |
+| Adalar açığı | Gün 3 10:30'da uyarı, 2 vapur, model güveni %69. Uydu ilk kez Gün 7'de gördü: **4 gün önce** |
+| Mudanya–Gemlik açıkları | Gün 6 14:30'da uyarı, 2 vapur, model güveni %69. Uydu ilk kez Gün 9'da gördü: **2,9 gün önce** |
+| Yanlış alarm | Vapur 3'e takılan poşet (tek gemi, ani sıçrama) ayıklandı, alarm verilmedi. Başka yanlış uyarı yok. |
+| Motor yavaşlaması | Sensörsüz her gece temizliğe göre 91 saat önlendi (17 gemi, 10 gün) |
 
-Filtre %60 tıkandığında ana makine yavaşlama moduna geçiyor ([Usluer vd.](https://dergipark.org.tr/en/download/article-file/2389795)). Demoda kaptana %45'te temizlik hatırlatması gidiyor.
+Filtre %60 tıkandığında ana makine yavaşlama moduna geçiyor ([Usluer vd.](https://dergipark.org.tr/en/download/article-file/2389795)). Uyarı süreleri, müsilajın yüzeye çıkma gecikmesi ve bulut varsayımına bağlıdır; gerçek fark pilotla ölçülmelidir.
 
 ## Ne kadar gerçekçi?
 
@@ -53,7 +61,10 @@ Filtre %60 tıkandığında ana makine yavaşlama moduna geçiyor ([Usluer vd.](
 ## Proje yapısı
 
 ```
-site/index.html                 Tek dosyalık demo (HTML/CSS/JS)
+site/index.html                 Tek dosyalık demo (HTML/CSS/JS), tools/build.py ile üretilir
+tools/template.html             Demo kaynağı (simülasyon, yapay zekâ, arayüz)
+tools/build_coast.py            Natural Earth verisinden Marmara kıyı yolunu üretir
+tools/coast.txt                 Üretilmiş kıyı yolu
 docs/proje-sablonu.md           IBM x Kodluyoruz proje şablonu, doldurulmuş
 docs/*.png                      Ekran görüntüleri
 .github/workflows/pages.yml     site/ klasörünü GitHub Pages'e yayınlar
@@ -61,4 +72,7 @@ docs/*.png                      Ekran görüntüleri
 
 ## Katkı
 
-Fikir ve ilk demo: [ugurfurkanyesil-rgb/filtre-haritasi](https://github.com/ugurfurkanyesil-rgb/filtre-haritasi). Bu repo hackathon için geliştirilmiş sürümüdür: yapay zekâ katmanı, rol bazlı arayüz, "Neden uyarı?" açıklaması, maliyet hesaplayıcı ve sürdürülebilirlik paneli eklendi.
+Fikir ve ilk demo: [ugurfurkanyesil-rgb/filtre-haritasi](https://github.com/ugurfurkanyesil-rgb/filtre-haritasi). Bu repo hackathon için geliştirilmiş sürümüdür: gerçek kıyı şeridi ve hatlarla yeniden yazılmış simülasyon, anlatımlı mod, üç harita görünümü, yapay zekâ katmanı, rol bazlı arayüz, "Neden?" açıklaması, maliyet hesaplayıcı ve sürdürülebilirlik paneli eklendi.
+
+
+Kıyı şeridi: [Natural Earth](https://www.naturalearthdata.com/) (kamu malı).

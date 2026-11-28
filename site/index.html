@@ -3,528 +3,646 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Filtre Haritası</title>
+<title>Filtre Haritası · Vapurlar müsilajı uydudan önce görür</title>
 <meta name="description" content="Vapurların soğutma filtrelerinden yapay zekâ destekli müsilaj erken uyarı haritası. IBM x Kodluyoruz Sürdürülebilirlik Hackathonu demosu.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e8f0f3,#050d12);--app:light-dark(#f7fafb,#0b1922);--card:light-dark(#fff,#12293a);
- --ink:light-dark(#0b2030,#e6f0f4);--mute:light-dark(#5b7080,#93acb8);--line:light-dark(#dde7ec,#1f3a4c);
- --sea:#22b8c9;--deep:#0d6c84;--muc:#9a6a32;--warn:#fb8c4c;--ok:#2a8f5b;--ai:#6b5bd6;--night:#0a2433}
+:root{--app:#f3f7f9;--card:#fff;--ink:#0b2030;--mute:#5b7080;--line:#dde7ec;
+ --sea:#22b8c9;--deep:#0d6c84;--muc:#b0722e;--warn:#f47b3c;--ok:#2a8f5b;--ai:#6b5bd6;--night:#0a2433;--land:#1d4357}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--app);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif;overflow-x:clip}
-.app{max-width:1360px;margin:0 auto;padding:0 max(2vw,14px) 24px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px;align-items:start}
-@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
-.side{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;position:sticky;top:12px}
-.sidebody{height:calc(100vh - 330px);min-height:380px;overflow-y:auto;padding:14px;background:var(--app)}
-@media(max-width:980px){.side{position:static}.sidebody{height:auto}}
-.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0 4px}
-.logo{font-weight:800;font-size:28px;letter-spacing:-.01em}.logo span{color:var(--sea)}
-.tag{font-size:12px;color:var(--mute);font-weight:600}
-.iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;position:relative;cursor:pointer}
-.iconbtn svg{width:24px;height:24px}
-.badge{position:absolute;top:6px;right:6px;min-width:18px;height:18px;border-radius:9px;background:var(--warn);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
-.stories{display:flex;gap:18px;overflow-x:auto;padding:10px 0 16px;scrollbar-width:none}.stories::-webkit-scrollbar{display:none}
-.story{flex:none;border:0;background:none;color:var(--ink);font:600 12px Manrope,sans-serif;display:grid;justify-items:center;gap:5px;cursor:pointer;padding:0}
-.ring{width:70px;height:70px;border-radius:50%;padding:3px;background:conic-gradient(var(--sea),var(--warn),var(--sea))}
-.ring.seen{background:var(--line)}
-.ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--app);border:3px solid var(--app)}
-.ring svg{width:26px;height:26px;color:var(--deep)}
-.view{display:none}.view.on{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
-.map{background:var(--night);border-radius:20px;overflow:hidden;position:relative}
-.map svg{display:block;width:100%;height:auto}
-.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px Manrope,sans-serif;cursor:pointer}
+button{font:inherit;color:inherit}
+.app{max-width:1440px;margin:0 auto;padding:0 max(2vw,12px) 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0 12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:26px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}.logo span{color:var(--sea)}
+.logo svg{width:34px;height:34px}
+.tagline{font-size:15px;font-weight:700;color:var(--mute)}
+.badge{font-size:11px;font-weight:800;padding:5px 10px;border-radius:10px;background:#fff1e8;color:#b4501c;letter-spacing:.02em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;align-items:start}
+@media(max-width:1060px){.layout{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- harita ---------- */
+.mapwrap{position:relative;background:var(--night);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(10,36,51,.18)}
+#map{display:block;width:100%;height:auto;cursor:default}
+.ship{cursor:pointer}
+.mtop{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+.mtop>*{pointer-events:auto}
+.vseg{display:flex;background:rgba(6,24,34,.85);border-radius:14px;padding:4px;gap:2px;backdrop-filter:blur(4px)}
+.vseg button{border:0;background:none;color:#b6cdd7;font-weight:800;font-size:13px;height:34px;padding:0 12px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.vseg button.on{background:#fff;color:var(--night)}
+.vseg svg{width:16px;height:16px}
+.clock{background:rgba(6,24,34,.85);color:#fff;border-radius:14px;padding:6px 14px;text-align:right}
+.clock b{display:block;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.1}
+.clock span{font-size:11px;color:#9fbccb;font-weight:700}
+.viewnote{position:absolute;left:14px;top:60px;color:#cfe3ea;font-size:12px;font-weight:700;background:rgba(6,24,34,.7);padding:4px 10px;border-radius:8px}
+.legend{position:absolute;right:12px;bottom:12px;background:rgba(6,24,34,.85);color:#cfe3ea;font-size:11px;font-weight:700;border-radius:10px;padding:6px 10px;display:flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,#1f8fa0,#d6b25a,#b0722e)}
+.attrib{position:absolute;left:12px;bottom:10px;color:#6f97a8;font-size:10px}
+
+/* hikâye / altyazı */
+.caption{margin-top:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;min-height:72px}
+.caption.live{border-color:var(--warn);box-shadow:0 6px 20px rgba(244,123,60,.18);animation:pop .3s ease}
+@keyframes pop{from{transform:translateY(6px);opacity:.3}}
+.caption .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.caption .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.caption .ic svg{width:24px;height:24px}
+.caption b{display:block;font-size:16px;line-height:1.25}
+.caption p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.btn{height:40px;padding:0 16px;border-radius:20px;border:0;background:var(--warn);color:#fff;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn.dark{background:var(--deep)}.btn.ghost{background:var(--app);color:var(--ink)}
+.btn svg{width:16px;height:16px}
+
+/* giriş */
+.intro{position:absolute;inset:0;z-index:6;background:linear-gradient(180deg,rgba(6,24,34,.55),rgba(6,24,34,.92));display:grid;place-items:center;padding:20px;z-index:5}
+.intro .box{max-width:760px;text-align:center;color:#fff}
+.intro h1{font-size:clamp(22px,2.8vw,34px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.intro .sub{color:#b9d3dd;font-size:16px;margin:0 0 20px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px;text-align:left}
+@media(max-width:640px){.how{grid-template-columns:1fr}}
+.how div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px;display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center}
+.how i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800}
+.how b{display:block;font-size:14px}.how span{font-size:12px;color:#b9d3dd}
+.start{height:54px;padding:0 26px;font-size:17px;border-radius:27px}
+
+/* kontrol çubuğu */
+.ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px}
+.play{width:52px;height:52px;border-radius:50%;border:0;background:var(--warn);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(244,123,60,.35)}
+.play svg{width:22px;height:22px}
+.tl{position:relative;height:46px;cursor:pointer;margin-top:16px}
+.tl .track{position:absolute;left:0;right:0;top:26px;height:6px;border-radius:3px;background:var(--line)}
+.tl .fill{position:absolute;left:0;top:26px;height:6px;border-radius:3px;background:var(--deep)}
+.tl .knob{position:absolute;top:21px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--deep);transform:translateX(-50%)}
+.tl .days{position:absolute;left:0;right:0;top:36px;display:flex;justify-content:space-between;font-size:10px;color:var(--mute);font-weight:700}
+.mk{position:absolute;top:0;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.mk svg{width:11px;height:11px}
+.opts{display:flex;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:13px;cursor:pointer}
 .chip.on{background:var(--deep);border-color:var(--deep);color:#fff}
-.ctrl{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px}
-.play{width:64px;height:64px;border-radius:50%;border:0;background:var(--warn);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 6px 18px rgba(251,140,76,.4)}
-.play svg{width:24px;height:24px}
-.clock{font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+
+/* yan panel */
+.side{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.status{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}
+.status .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.status .ic svg{width:26px;height:26px}
+.status b{font-size:18px;display:block;line-height:1.2}
 .small{font-size:12px;color:var(--mute)}
-.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
-.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.step{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 6px;border-radius:17px;background:var(--card);border:1px solid var(--line);font:700 13px Manrope,sans-serif;color:var(--mute)}
-.step i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink);font-style:normal;font-size:12px}
-.step.done{color:var(--ink)}.step.done i{background:var(--ok);color:#fff}
-.feed{display:grid;gap:10px}
-.post{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;text-align:left;width:100%;font:inherit;color:inherit}
-button.post{cursor:pointer}
-.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}.av svg{width:20px;height:20px}
-.post b{display:block;font-size:14px}.post p{margin:2px 0 0;font-size:14px}
-.why{font-size:12px;font-weight:800;color:var(--ai);white-space:nowrap}
-.empty{text-align:center;color:var(--mute);padding:40px 10px}
-.ship{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;cursor:pointer;width:100%;background:var(--card);color:var(--ink);text-align:left;font:inherit;padding:12px 14px;border-radius:16px;border:1px solid var(--line);margin-bottom:8px}
-.pill{font-size:12px;font-weight:800;padding:4px 10px;border-radius:12px;white-space:nowrap}
-.p-ok{background:light-dark(#dff4f6,#0f3a40);color:light-dark(#0d6c84,#5fd6e3)}
-.p-mid{background:light-dark(#fbf0dc,#3a2c10);color:light-dark(#9a6a00,#f3c44c)}
-.p-bad{background:light-dark(#fde6da,#3e1f12);color:light-dark(#c2410c,#fb8c4c)}
-.p-ai{background:light-dark(#ece9ff,#2a2550);color:light-dark(#5140c4,#b3a8ff)}
-.spark{grid-column:1/-1;height:46px;width:100%}
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:4px;margin-bottom:12px}
-.seg button{flex:1;height:38px;border:0;border-radius:18px;background:none;color:var(--ink);font:700 14px Manrope,sans-serif;cursor:pointer}
-.seg button.on{background:var(--deep);color:#fff}
-.tile{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center}
-.ti{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff}.ti svg{width:24px;height:24px}
-.big{font-size:26px;font-weight:800;line-height:1.1}
-.sdg{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.sdg span{font-size:12px;font-weight:800;padding:6px 10px;border-radius:10px;color:#fff}
-h3{margin:0 0 4px;font-size:16px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);padding:4px}
-.tab{border:0;background:none;color:var(--mute);display:grid;justify-items:center;gap:2px;font:700 12px Manrope,sans-serif;min-height:56px;cursor:pointer;border-radius:14px;padding:6px 2px}
-.tab.on{background:light-dark(#e3f2f5,#16394a);color:light-dark(var(--deep),var(--sea))}
-.tab svg{width:22px;height:22px}
-.role{padding:12px 14px;border-bottom:1px solid var(--line)}
-.role .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.roles{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .act{margin-top:10px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--app);border-radius:14px;padding:10px 12px}
-.act b{display:block;font-size:15px}
-.btn{height:38px;padding:0 14px;border-radius:19px;border:0;background:var(--warn);color:#fff;font:800 13px Manrope,sans-serif;cursor:pointer;white-space:nowrap}
-.btn.done{background:var(--ok)}
-.pipe{display:grid;gap:8px}
-.pstep{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center}
-.pnum{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800}
-.pval{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.act b{display:block;font-size:14px}
+.act .btn{height:36px;font-size:13px}
+.act .btn.done{background:var(--ok)}
+.shipcard h3{margin:0;font-size:17px}
+.gauge{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#d8eef2 0 45%,#fbe3c8 45% 60%,#f8cfc0 60%);margin:10px 0 4px}
+.gauge b{position:absolute;top:-4px;width:4px;height:22px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
+.gl{display:flex;justify-content:space-between;font-size:10px;color:var(--mute);font-weight:700}
+.big{font-size:28px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.pill{font-size:12px;font-weight:800;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.p-ok{background:#dff4f6;color:#0d6c84}.p-mid{background:#fbf0dc;color:#9a6a00}.p-bad{background:#fde6da;color:#c2410c}.p-ai{background:#ece9ff;color:#5140c4}.p-off{background:#eef2f4;color:#5b7080}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px}
+.tab{border:0;background:none;color:var(--mute);font-weight:800;font-size:12px;min-height:44px;border-radius:12px;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:2px}
+.tab svg{width:18px;height:18px}
+.tab.on{background:#e3f2f5;color:var(--deep)}
+.pane{display:none}.pane.on{display:grid;gap:10px}
+.post{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+button.post{cursor:pointer}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}.av svg{width:18px;height:18px}
+.post b{display:block;font-size:13px}.post p{margin:1px 0 0;font-size:12px;color:var(--mute)}
+.why{font-size:12px;font-weight:800;color:var(--ai)}
+.pstep{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center}
+.pnum{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800}
+.pval{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res .card{text-align:center;padding:10px}
 .chain{display:grid;gap:6px}
-.chain div{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;font-weight:700;font-size:14px}
-.chain i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
-.sl{display:grid;gap:4px;margin-bottom:12px}
+.chain div{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:center;font-weight:700;font-size:13px}
+.chain i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+.note{font-size:11px;color:var(--mute)}
+.sl{display:grid;gap:2px;margin-bottom:8px}
 .sl label{display:flex;justify-content:space-between;font-weight:700;font-size:13px}
 .sl input{width:100%;accent-color:var(--deep)}
-.res{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.res .card{margin:0;text-align:center}
-.note{font-size:11px;color:var(--mute);margin-top:6px}
-.ov{position:fixed;inset:0;background:rgba(3,12,17,.96);color:#fff;z-index:20;display:none;flex-direction:column}
-.ov .bars,.ov .ovtop,.ov .slide{width:min(720px,100%);margin:0 auto}
-.ov.on{display:flex}
-.bars{display:flex;gap:4px;padding:14px 14px 0}.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
-.bars i b{display:block;height:100%;width:0;background:#fff}
-.ovtop{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 0 16px;font-weight:700}
-.ovtop .iconbtn{color:#fff}
-.slide{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;padding:20px 28px 60px;gap:14px}
-.slide .hero{font-size:96px;font-weight:800;line-height:1;color:var(--sea)}
-.slide h2{font-size:40px;line-height:1.15;margin:0;text-wrap:balance}
-.slide p{font-size:20px;color:#b9d3dd;margin:0;max-width:34ch}
-.slide svg.ill{width:170px;height:170px}
-.tap{position:fixed;top:70px;bottom:0;width:40%;border:0;background:transparent;cursor:pointer}
-.tap.l{left:0}.tap.r{right:0;width:60%}
-.src{font-size:11px;color:#7fa3b3}
-.sheet{position:fixed;inset:0;z-index:30;display:none;background:rgba(3,12,17,.55);align-items:end;justify-content:center}
-.sheet.on{display:flex}
-.sheet .box{background:var(--card);color:var(--ink);width:min(560px,100%);max-height:88vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px 18px 26px;animation:up .2s ease}
-@media(min-width:700px){.sheet{align-items:center}.sheet .box{border-radius:24px}}
-@keyframes up{from{transform:translateY(30px);opacity:0}}
-.conf{display:flex;align-items:baseline;gap:8px}
-.conf .big{color:var(--ai);font-size:40px}
-.zrow{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
-.zbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.zbar b{display:block;height:100%;background:var(--ai)}
+.row2{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:12px;padding:3px 0}
+.sdg{display:flex;gap:6px;flex-wrap:wrap}
+.sdg span{font-size:11px;font-weight:800;padding:5px 9px;border-radius:9px;color:#fff}
 details{font-size:12px;color:var(--mute)}details a{color:var(--deep)}
+
+/* modallar */
+.sheet{position:fixed;inset:0;z-index:30;display:none;background:rgba(3,12,17,.6);align-items:center;justify-content:center;padding:14px}
+.sheet.on{display:flex}
+.sheet .box{background:var(--card);width:min(560px,100%);max-height:90vh;overflow-y:auto;border-radius:24px;padding:20px;animation:up .2s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}}
+.zrow{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.zbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.zbar b{display:block;height:100%;background:var(--ai)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.kpis .card{text-align:center}
 button:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.view.on,.sheet .box{animation:none}}
+@media(prefers-reduced-motion:reduce){.caption,.sheet .box{animation:none}}
+@media(max-width:640px){
+ .top{padding:12px 0 8px}.logo{font-size:22px}.tagline{font-size:13px}
+ .mtop{position:static;padding:8px;flex-wrap:wrap}
+ .vseg{width:100%}.vseg button{flex:1;font-size:11px;padding:0 6px;height:32px;justify-content:center}.vseg svg{display:none}
+ .clock{width:100%;display:flex;justify-content:space-between;align-items:center;padding:6px 10px}.clock b{font-size:16px}
+ .viewnote,.legend,.attrib{display:none}
+ .intro{position:static;padding:16px 14px 20px}.intro h1{font-size:22px}.intro .sub{font-size:14px;margin-bottom:12px}
+ .how{gap:8px;margin-bottom:14px}.how div{padding:8px}
+ .start{height:48px;font-size:16px}
+ .ctrl{grid-template-columns:auto 1fr;row-gap:4px}.tl{grid-column:1/-1;order:3}.opts{justify-content:flex-end}
+ .days{display:none}.tl{height:34px}
+ .caption{grid-template-columns:40px 1fr}.caption .acts{grid-column:1/-1;justify-content:stretch}.caption .acts .btn{flex:1;justify-content:center}
+}
 </style>
 </head>
 <body>
-<div class="app" id="app">
+<div class="app">
   <header class="top">
-    <div><div class="logo">Filtre<span>Haritası</span></div><div class="tag">Her vapur bir müsilaj sensörü · IBM x Kodluyoruz Hackathonu</div></div>
-    <button class="iconbtn" id="bell" aria-label="Uyarılar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="badge" id="badge" hidden>0</span></button>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div class="logo"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#0d6c84"/><path d="M6 19c3 0 3-2 5-2s2 2 5 2 3-2 5-2 2 2 5 2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M11 13h10l-2-4h-6z" fill="#22b8c9"/></svg>Filtre<span>Haritası</span></div>
+      <div class="tagline">Vapurlar müsilajı uydudan önce görür.</div>
+    </div>
+    <span class="badge">SENARYO SİMÜLASYONU · IBM × KODLUYORUZ</span>
   </header>
-  <div class="stories" id="stories"></div>
 
   <div class="layout">
     <section>
-      <div class="map"><svg id="map" viewBox="0 0 600 340" role="img" aria-label="Temsili Marmara haritası ve gemiler"></svg></div>
-      <div class="ctrl">
-        <button class="play" id="play" aria-label="10 günü oynat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
-        <div style="flex:1;min-width:200px"><div class="clock" id="clock">Gün 1 · 00:00</div><div class="small" id="last" style="font-size:14px">Oynat'a bas: 10 gün 20 saniyede geçer</div></div>
-        <button class="chip" id="sat" aria-pressed="false">Uydu katmanı</button>
-        <span class="small"><span class="dot" style="background:var(--sea)"></span> temiz <span class="dot" style="background:var(--muc);margin-left:8px"></span> müsilaj</span>
+      <div class="mapwrap">
+        <svg id="map" viewBox="0 0 1000 405" role="img" aria-label="Marmara Denizi haritası, vapur hatları ve müsilaj tahmini"></svg>
+        <div class="mtop" hidden>
+          <div class="vseg" id="vseg" role="tablist" aria-label="Harita görünümü">
+            <button class="on" data-v="ships"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 16l2 4h14l2-4-9-3z"/><path d="M12 3v10"/></svg>Gemilerin gördüğü</button>
+            <button data-v="sat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20l5-5M13 4l7 7-4 4-7-7zM9 11l4 4"/></svg>Uydunun gördüğü</button>
+            <button data-v="truth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg>Gerçek durum</button>
+          </div>
+          <div class="clock"><b id="clock">Gün 1 · 07:00</b><span id="clocks">10 günlük senaryo</span></div>
+        </div>
+        <div class="viewnote" id="viewnote"></div>
+        <div class="legend"><span>temiz</span><i></i><span>müsilaj</span></div>
+        <div class="attrib">Kıyı: Natural Earth · Hatlar ve müsilaj: senaryo</div>
+        <div class="intro" id="intro">
+          <div class="box">
+            <h1>Müsilaj suyun altında başlar.<br>Uydu onu ancak yüzeye çıkınca görür.</h1>
+            <p class="sub">Biz her gün Marmara'yı geçen vapurları sensöre çeviriyoruz.</p>
+            <div class="how">
+              <div><i style="background:#b0722e">1</i><span><b>Müsilaj filtreyi tıkar</b>Vapur deniz suyuyla motorunu soğutur.</span></div>
+              <div><i style="background:#22b8c9;color:#06222c">2</i><span><b>Sensör basıncı ölçer</b>Filtre tıkandıkça basınç farkı artar.</span></div>
+              <div><i style="background:#6b5bd6">3</i><span><b>Yapay zekâ haritaya işler</b>Birçok gemi birlikte saparsa: müsilaj.</span></div>
+            </div>
+            <button class="btn start" id="startBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>10 günü izle</button>
+            <p class="small" style="color:#8fb0be;margin-top:10px">Yaklaşık 1 dakika · önemli anlarda durur ve anlatır</p>
+          </div>
+        </div>
       </div>
-      <div class="steps" aria-label="Demo adımları">
-        <span class="step" id="st1"><i>1</i>Oynat</span>
-        <span class="step" id="st2"><i>2</i>Uyarıya dokun</span>
-        <span class="step" id="st3"><i>3</i>Rolünü seç</span>
-        <span class="step" id="st4"><i>4</i>Etki ve maliyet</span>
+
+      <div class="caption" id="caption"><div class="ic" style="background:var(--deep)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l13 8-13 8z"/></svg></div><div><b>10 günlük senaryoyu izle</b><p>Önemli anlarda durur ve ne olduğunu anlatır.</p></div><span></span></div>
+      <div class="ctrl">
+        <button class="play" id="play" aria-label="Oynat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
+        <div class="tl" id="tl" aria-label="Zaman çizelgesi"><div class="track"></div><div class="fill" id="fill"></div><div id="marks"></div><div class="knob" id="knob"></div><div class="days" id="days"></div></div>
+        <div class="opts">
+          <button class="chip on" id="story" aria-pressed="true" title="Önemli anlarda dur ve anlat">Anlatımlı</button>
+          <button class="chip" id="speed">1×</button>
+        </div>
       </div>
     </section>
 
     <aside class="side">
-      <div class="role">
-        <div class="small" style="font-weight:700">Kim olarak bakıyorsun?</div>
-        <div class="row" id="roles">
-          <button class="chip" data-r="bel">Belediye</button>
-          <button class="chip" data-r="kap">Kaptan</button>
-          <button class="chip" data-r="bal">Balıkçı</button>
-        </div>
+      <div class="card">
+        <div class="status" id="status"></div>
+        <div class="roles" id="roles"><span class="small" style="width:100%;font-weight:700">Kim olarak bakıyorsun?</span>
+          <button class="chip" data-r="bel">Belediye</button><button class="chip" data-r="kap">Kaptan</button><button class="chip" data-r="bal">Balıkçı</button></div>
         <div class="act" id="act" hidden><div><b id="actT"></b><span class="small" id="actS"></span></div><button class="btn" id="actB"></button></div>
       </div>
+
+      <div class="card shipcard" id="shipcard" hidden></div>
+
       <nav class="tabs" id="tabs">
-        <button class="tab on" data-v="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Uyarılar</button>
-        <button class="tab" data-v="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>Yapay zekâ</button>
-        <button class="tab" data-v="ships"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16l2 4h14l2-4-9-3z"/><path d="M12 3v10M8 7h8"/></svg>Gemiler</button>
-        <button class="tab" data-v="impact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M8 11l3 3 5-6"/></svg>Etki</button>
+        <button class="tab on" data-p="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Olaylar</button>
+        <button class="tab" data-p="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>Yapay zekâ</button>
+        <button class="tab" data-p="impact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M8 11l3 3 5-6"/></svg>Etki</button>
+        <button class="tab" data-p="fin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9a3 3 0 0 0-3-1c-2 0-3 1-3 2s1 2 3 2 3 1 3 2-1 2-3 2a3 3 0 0 1-3-1M12 6v2M12 16v2"/></svg>Maliyet</button>
       </nav>
-      <div class="sidebody">
-        <section class="view on" id="v-feed"><div class="feed" id="feed"></div></section>
 
-        <section class="view" id="v-ai">
-          <div class="card">
-            <h3>Model nasıl karar veriyor?</h3>
-            <div class="pipe" id="pipe"></div>
-          </div>
-          <div class="card">
-            <h3>Neden sabit eşik değil?</h3>
-            <div class="small">Her geminin filtresi, rotası ve bakımı farklı. Model her geminin <b>kendi normalini</b> son 48 saatten öğrenir. Bir gemi tek başına saparsa çöp; aynı bölgede birden çok gemi birlikte saparsa müsilaj.</div>
-          </div>
-          <div class="card">
-            <h3>Demodan ürüne</h3>
-            <div class="post" style="grid-template-columns:40px 1fr"><div class="av" style="background:var(--ai)">1</div><div><b>Anomali tespiti</b><p class="small">Demoda: medyan / MAD tabanı. Pilotta: IBM Granite TSPulse.</p></div></div>
-            <div class="post" style="grid-template-columns:40px 1fr;margin-top:8px"><div class="av" style="background:var(--ai)">2</div><div><b>Gemiler arası kümeleme</b><p class="small">Aynı bölge, 12 saat, en az 2 gemi.</p></div></div>
-            <div class="post" style="grid-template-columns:40px 1fr;margin-top:8px"><div class="av" style="background:var(--ai)">3</div><div><b>Risk tahmini (yol haritası)</b><p class="small">Deniz sıcaklığı + rüzgâr + geçmiş ölçüm. IBM Granite TTM.</p></div></div>
-          </div>
-        </section>
+      <section class="pane on" id="p-feed"><div id="feed" style="display:grid;gap:8px"></div></section>
 
-        <section class="view" id="v-ships"><div id="ships"></div></section>
+      <section class="pane" id="p-ai">
+        <div class="card"><b>Model şu an ne yapıyor?</b><div id="pipe" style="display:grid;gap:8px;margin-top:10px"></div></div>
+        <div class="card"><b>Neden sabit eşik değil?</b><div class="small" style="margin-top:4px">Her geminin filtresi, rotası ve bakımı farklı. Model her geminin <b>kendi normalini</b> son 48 saatten öğrenir. Tek gemi saparsa çöp, aynı bölgede birden çok gemi birlikte saparsa müsilaj.</div></div>
+        <div class="card"><b>Demodan ürüne</b>
+          <div class="row2"><span>Gemi başına anomali</span><span class="small">demo: medyan/MAD · pilot: IBM Granite TSPulse</span></div>
+          <div class="row2"><span>Gemiler arası kümeleme</span><span class="small">20 km, 12 saat, 2+ gemi</span></div>
+          <div class="row2"><span>Risk tahmini</span><span class="small">yol haritası · IBM Granite TTM</span></div>
+        </div>
+      </section>
 
-        <section class="view" id="v-impact">
-          <div class="seg" id="seg"><button class="on" data-s="sus">Sürdürülebilirlik</button><button data-s="fin">Finans</button></div>
-          <div id="sus">
-            <div class="card">
-              <h3>Neden önemli?</h3>
-              <div class="chain">
-                <div><i style="background:var(--deep)">1</i>Gemiler her gün ölçer</div>
-                <div><i style="background:var(--ai)">2</i>Model müsilajı erken görür</div>
-                <div><i style="background:var(--warn)">3</i>Ekip doğru yere erken gider</div>
-                <div><i style="background:var(--muc)">4</i>Harita kaynağı gösterir: atıksu, nehir ağzı</div>
-                <div><i style="background:var(--ok)">5</i>Azot-fosfor yükü azaltılır</div>
-              </div>
-              <div class="note">Müsilajın üç tetikleyicisi var: sıcaklık, durgun deniz, kirlilik. Kontrol edebildiğimiz tek tetikleyici kirlilik yükü. <sup>[5]</sup></div>
-            </div>
-            <div class="card tile"><div class="ti" style="background:var(--deep)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16c2 0 2-2 5-2s3 2 5 2 2-2 5-2 3 2 5 2"/><circle cx="12" cy="7" r="3"/></svg></div><div><div class="small">Çevre · demo senaryosu</div><div class="big" id="k-lead">–</div><div class="small">uydudan önce müsilaj uyarısı</div></div></div>
-            <div class="card tile"><div class="ti" style="background:var(--warn)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div><div><div class="small">Gemi güvenliği · demo senaryosu</div><div class="big" id="k-slow">–</div><div class="small" id="k-slow2">motor yavaşlama saati önlendi</div></div></div>
-            <div class="card">
-              <h3>Kimi koruyor?</h3>
-              <div class="res" style="margin-top:8px">
-                <div class="card"><div class="big" style="color:var(--warn)">3.447</div><div class="small">balıkçı 2021'de destek için başvurdu <sup>[6]</sup></div></div>
-                <div class="card"><div class="big" style="color:var(--warn)">%55</div><div class="small">balıkçı gelir kaybı müsilaj döneminde <sup>[7]</sup></div></div>
-                <div class="card"><div class="big" style="color:var(--muc)">%25</div><div class="small">balık türü çeşitliliği azaldı (2021 sonrası) <sup>[8]</sup></div></div>
-                <div class="card"><div class="big" style="color:var(--muc)">%70</div><div class="small">balık satışı düştü (2021) <sup>[1]</sup></div></div>
-              </div>
-              <div class="sdg"><span style="background:#0a97d9">SKA 14 Sudaki Yaşam</span><span style="background:#a21942">SKA 8 İnsana Yakışır İş</span><span style="background:#fd9d24">SKA 11 Sürdürülebilir Şehirler</span></div>
-            </div>
+      <section class="pane" id="p-impact">
+        <div class="card"><b>Sürdürülebilirlik bunun neresinde?</b>
+          <div class="chain" style="margin-top:8px">
+            <div><i style="background:var(--deep)">1</i>Vapurlar her gün ölçer</div>
+            <div><i style="background:var(--ai)">2</i>Yapay zekâ müsilajı erken görür</div>
+            <div><i style="background:var(--warn)">3</i>Ekip, müsilaj yayılmadan gider</div>
+            <div><i style="background:var(--muc)">4</i>Harita kaynağı gösterir: atıksu, nehir ağzı</div>
+            <div><i style="background:var(--ok)">5</i>Azot-fosfor yükü azaltılır</div>
           </div>
-          <div id="fin" hidden>
-            <div class="card">
-              <h3>Maliyet hesaplayıcı</h3>
-              <div class="sl"><label>Gemi sayısı <span id="o-n"></span></label><input type="range" id="i-n" min="3" max="60" value="17"></div>
-              <div class="sl"><label>Gemi başına sensör kutusu <span id="o-k"></span></label><input type="range" id="i-k" min="5000" max="40000" step="500" value="17500"></div>
-              <div class="sl"><label>Gemi başına yıllık veri + bakım <span id="o-b"></span></label><input type="range" id="i-b" min="500" max="10000" step="100" value="3100"></div>
-              <div class="res">
-                <div class="card"><div class="small">Kurulum</div><div class="big" id="o-kur">–</div></div>
-                <div class="card"><div class="small">Yıllık işletme</div><div class="big" id="o-yil">–</div></div>
-              </div>
-              <div class="note">Başlangıç değerleri Kasım 2026 Türkiye perakende fiyatlarından (KDV dahil). Ayrıntı aşağıda.</div>
-            </div>
-            <div class="card">
-              <h3>Gemi başına kutuda ne var?</h3>
-              <div class="zrow" style="grid-template-columns:1fr auto"><span>2 × basınç transmitteri (filtre girişi ve çıkışı, 4–20 mA) <sup>[10]</sup></span><b>6.669 TL</b></div>
-              <div class="zrow" style="grid-template-columns:1fr auto"><span>Endüstriyel 4G modem (SIM7600G-H DTU) <sup>[11]</sup></span><b>7.155 TL</b></div>
-              <div class="zrow" style="grid-template-columns:1fr auto"><span>ESP32 mikrodenetleyici <sup>[12]</sup></span><b>460 TL</b></div>
-              <div class="zrow" style="grid-template-columns:1fr auto"><span>Su geçirmez kutu, güç, kablo, montaj</span><b>~3.200 TL*</b></div>
-              <div class="zrow" style="grid-template-columns:1fr auto;border-top:1px solid var(--line);padding-top:6px"><b>Toplam</b><b>≈17.500 TL</b></div>
-              <div class="zrow" style="grid-template-columns:1fr auto;margin-top:10px"><span>Yıllık veri hattı: M2M-IOT 1 GB, 219 TL/ay <sup>[13]</sup></span><b>2.628 TL</b></div>
-              <div class="zrow" style="grid-template-columns:1fr auto"><span>Yıllık kalibrasyon ve bakım payı</span><b>~470 TL*</b></div>
-              <div class="note">* Varsayım. Daha hassas tek parça fark basınç sensörü ≈14.000 TL'ye çıkar <sup>[14]</sup>. Filo için havuz M2M tarifesi veri maliyetini düşürür.</div>
-            </div>
-            <div class="card">
-              <h3>Neyle karşılaştırıyoruz?</h3>
-              <div class="res" style="margin-top:6px">
-                <div class="card"><div class="big" style="color:var(--warn)">8,2 mn TL</div><div class="small">2021'de balıkçılara ödenen destek <sup>[6]</sup></div></div>
-                <div class="card"><div class="big" style="color:var(--warn)">500 mn TL</div><div class="small">2025 sezonunda balıkçıların beklediği kayıp <sup>[7]</sup></div></div>
-              </div>
-              <div class="small" style="margin-top:8px" id="o-cmp"></div>
-            </div>
-            <div class="card">
-              <h3>Kim öder?</h3>
-              <div class="post" style="grid-template-columns:40px 1fr;margin-top:6px"><div class="av" style="background:var(--deep)">B</div><div><b>Belediye</b><p class="small">Deniz izleme aboneliği</p></div></div>
-              <div class="post" style="grid-template-columns:40px 1fr;margin-top:8px"><div class="av" style="background:var(--ok)">V</div><div><b>Vapur işletmesi</b><p class="small">Daha az arıza, planlı bakım</p></div></div>
-              <div class="post" style="grid-template-columns:40px 1fr;margin-top:8px"><div class="av" style="background:var(--ai)">Ü</div><div><b>Üniversite</b><p class="small">Sürekli deniz verisi</p></div></div>
-            </div>
+          <div class="note" style="margin-top:6px">Müsilajın üç tetikleyicisinden (sıcaklık, durgun deniz, kirlilik) kontrol edebildiğimiz tek tetikleyici kirlilik yükü. <sup>[5]</sup></div>
+        </div>
+        <div class="res" id="simkpi"></div>
+        <div class="card"><b>Kimi koruyor?</b>
+          <div class="res" style="margin-top:8px">
+            <div class="card"><div class="big" style="color:var(--warn)">3.447</div><div class="small">balıkçı 2021'de destek için başvurdu <sup>[6]</sup></div></div>
+            <div class="card"><div class="big" style="color:var(--warn)">%55</div><div class="small">balıkçı gelir kaybı müsilaj döneminde <sup>[7]</sup></div></div>
+            <div class="card"><div class="big" style="color:var(--muc)">%25</div><div class="small">balık türü çeşitliliği azaldı <sup>[8]</sup></div></div>
+            <div class="card"><div class="big" style="color:var(--muc)">%70</div><div class="small">balık satışı düştü (2021) <sup>[1]</sup></div></div>
           </div>
-          <details><summary>Kaynaklar</summary><ol>
-            <li><a href="https://bianet.org/haber/iklim-degisikligi-mide-bulandirici-olacak-256162">Bianet / The Atlantic: balık satışı</a></li>
-            <li><a href="https://dergipark.org.tr/en/download/article-file/2389795">Usluer vd., müsilajın gemi soğutma sistemine etkisi</a></li>
-            <li><a href="https://dx.doi.org/10.30897/ijegeo.957284">Sentinel-2 ile müsilaj tespiti</a></li>
-            <li><a href="https://www.ntv.com.tr/turkiye/galeri-marmarada-endiselendiren-goruntu-2021-yilina-benzer-bir-kriz-yasanabilir,bjhPOQo_HUGmmQTUQFdr3Q">NTV: müsilaj 20–30 m'de</a></li>
-            <li><a href="https://bianet.org/haber/musilaj-ile-mucadele-icin-organik-atiklar-kompost-edilmeli-305214">Bianet: müsilajın üç tetikleyicisi</a></li>
-            <li><a href="https://www.sozcu.com.tr/bakan-pakdemirli-denizi-midyeler-temizleyecek-wp6747029">Sözcü: 3.447 balıkçı, 8,2 milyon TL destek</a></li>
-            <li><a href="https://www.forbes.com.tr/surdurulebilirlik/marmara-yi-musilaj-yeniden-sardi-balikcilar-sezon-sonu-500-milyon-lira-kayip-bekliyor">Forbes Türkiye: gelir kaybı %55, 500 milyon TL</a></li>
-            <li><a href="https://www.cumhuriyet.com.tr/ekonomi/hamsi-istavrit-kolyoz-musilaj-sonrasi-balik-cesitliligi-yuzde-25-2214871">Cumhuriyet: tür çeşitliliği %25 azaldı</a></li>
-            <li><a href="https://www.ibm.com/granite/docs/models/time-series">IBM Granite Time Series (TSPulse, TTM)</a></li>
-            <li><a href="https://www.emosmarketing.com/kategori/basinc-transmitterleri">EMOS: Atek BCT22-P basınç transmitteri 0–4 bar, 3.334,59 TL</a></li>
-            <li><a href="https://market.samm.com/en/sim7600g-h-4g-dtu-en">SAMM Market: SIM7600G-H 4G DTU, 7.154,54 TL</a></li>
-            <li><a href="https://www.robotistan.com/esp32-wroom-32d-gelistirme-karti">Robotistan: ESP32 WROOM 32D, 460,04 TL</a></li>
-            <li><a href="https://www.turkcell.com.tr/kurumsal/paket-ve-tarifeler/m2m-paketleri">Turkcell: M2M-IOT 1 GB, taahhütsüz 219 TL/ay</a></li>
-            <li><a href="https://www.kontrolyum.com/liquid-for-analog-output-signal-differential-pressure-sensors-transmitters?pg=1">Kontrolyum: Belimo 22WDP sıvı fark basınç sensörü, 14.068,52 TL</a></li>
-          </ol><p>Harita temsilidir; gemi ölçümleri senaryo simülasyonudur.</p></details>
-        </section>
-      </div>
+          <div class="sdg" style="margin-top:10px"><span style="background:#0a97d9">SKA 14 Sudaki Yaşam</span><span style="background:#a21942">SKA 8 İnsana Yakışır İş</span><span style="background:#fd9d24">SKA 11 Sürdürülebilir Şehirler</span></div>
+        </div>
+      </section>
+
+      <section class="pane" id="p-fin">
+        <div class="card"><b>Maliyet hesaplayıcı</b>
+          <div class="sl" style="margin-top:8px"><label>Gemi sayısı <span id="o-n"></span></label><input type="range" id="i-n" min="3" max="60" value="17"></div>
+          <div class="sl"><label>Gemi başına sensör kutusu <span id="o-k"></span></label><input type="range" id="i-k" min="5000" max="40000" step="500" value="17500"></div>
+          <div class="sl"><label>Gemi başına yıllık veri + bakım <span id="o-b"></span></label><input type="range" id="i-b" min="500" max="10000" step="100" value="3100"></div>
+          <div class="res"><div class="card"><div class="small">Kurulum</div><div class="big" id="o-kur" style="font-size:22px">–</div></div><div class="card"><div class="small">Yıllık işletme</div><div class="big" id="o-yil" style="font-size:22px">–</div></div></div>
+          <div class="small" style="margin-top:8px" id="o-cmp"></div>
+        </div>
+        <div class="card"><b>Gemi başına kutuda ne var?</b>
+          <div class="row2"><span>2 × basınç transmitteri, 4–20 mA <sup>[10]</sup></span><b>6.669 TL</b></div>
+          <div class="row2"><span>Endüstriyel 4G modem (SIM7600G-H) <sup>[11]</sup></span><b>7.155 TL</b></div>
+          <div class="row2"><span>ESP32 mikrodenetleyici <sup>[12]</sup></span><b>460 TL</b></div>
+          <div class="row2"><span>Kutu, güç, kablo, montaj</span><b>~3.200 TL*</b></div>
+          <div class="row2" style="border-top:1px solid var(--line)"><b>Toplam</b><b>≈17.500 TL</b></div>
+          <div class="row2"><span>Yıllık veri hattı, M2M 1 GB, 219 TL/ay <sup>[13]</sup></span><b>2.628 TL</b></div>
+          <div class="row2"><span>Yıllık kalibrasyon ve bakım payı</span><b>~470 TL*</b></div>
+          <div class="note">* Varsayım. Kasım 2026 perakende fiyatları, KDV dahil. Tek parça sıvı fark basınç sensörü ≈14.000 TL <sup>[14]</sup>.</div>
+        </div>
+        <div class="card"><b>Kim öder?</b>
+          <div class="row2"><span><b>Belediye</b> · deniz izleme aboneliği</span></div>
+          <div class="row2"><span><b>Vapur işletmesi</b> · daha az arıza, planlı bakım</span></div>
+          <div class="row2"><span><b>Üniversite</b> · sürekli deniz verisi</span></div>
+        </div>
+      </section>
+
+      <details><summary>Kaynaklar ve varsayımlar</summary><ol>
+        <li><a href="https://bianet.org/haber/iklim-degisikligi-mide-bulandirici-olacak-256162">Bianet / The Atlantic: balık satışı %70 düştü</a></li>
+        <li><a href="https://dergipark.org.tr/en/download/article-file/2389795">Usluer vd.: filtre %60 tıkanınca makine yavaşlar</a></li>
+        <li><a href="https://dx.doi.org/10.30897/ijegeo.957284">Sentinel-2 ile müsilaj tespiti</a></li>
+        <li><a href="https://www.ntv.com.tr/turkiye/galeri-marmarada-endiselendiren-goruntu-2021-yilina-benzer-bir-kriz-yasanabilir,bjhPOQo_HUGmmQTUQFdr3Q">NTV: müsilaj 20–30 m derinlikte yoğunlaşıyor</a></li>
+        <li><a href="https://bianet.org/haber/musilaj-ile-mucadele-icin-organik-atiklar-kompost-edilmeli-305214">Bianet: müsilajın üç tetikleyicisi</a></li>
+        <li><a href="https://www.sozcu.com.tr/bakan-pakdemirli-denizi-midyeler-temizleyecek-wp6747029">Sözcü: 3.447 balıkçı, 8,2 milyon TL destek</a></li>
+        <li><a href="https://www.forbes.com.tr/surdurulebilirlik/marmara-yi-musilaj-yeniden-sardi-balikcilar-sezon-sonu-500-milyon-lira-kayip-bekliyor">Forbes Türkiye: gelir kaybı %55, 500 milyon TL</a></li>
+        <li><a href="https://www.cumhuriyet.com.tr/ekonomi/hamsi-istavrit-kolyoz-musilaj-sonrasi-balik-cesitliligi-yuzde-25-2214871">Cumhuriyet: tür çeşitliliği %25 azaldı</a></li>
+        <li><a href="https://www.ibm.com/granite/docs/models/time-series">IBM Granite Time Series (TSPulse, TTM)</a></li>
+        <li><a href="https://www.emosmarketing.com/kategori/basinc-transmitterleri">EMOS: Atek BCT22-P transmitter, 3.334,59 TL</a></li>
+        <li><a href="https://market.samm.com/en/sim7600g-h-4g-dtu-en">SAMM Market: SIM7600G-H 4G DTU, 7.154,54 TL</a></li>
+        <li><a href="https://www.robotistan.com/esp32-wroom-32d-gelistirme-karti">Robotistan: ESP32 WROOM 32D, 460,04 TL</a></li>
+        <li><a href="https://www.turkcell.com.tr/kurumsal/paket-ve-tarifeler/m2m-paketleri">Turkcell: M2M-IOT paketleri</a></li>
+        <li><a href="https://www.kontrolyum.com/liquid-for-analog-output-signal-differential-pressure-sensors-transmitters?pg=1">Kontrolyum: Belimo 22WDP, 14.068,52 TL</a></li>
+      </ol>
+      <p><b>Senaryo varsayımları:</b> İki müsilaj olayı (Adalar–İzmit ağzı, Mudanya–Gemlik) su altında başlar, günde ~3 km güneybatıya sürüklenir ve yaklaşık 3 gün sonra yüzeyde görünür hale gelir. Uydu iki günde bir 11:00'de geçer; bazı geçişler bulutludur. Vapurlar 07:00–22:00 arası sefer yapar, gece limanda bekler; ölçüm yalnız seferdeyken alınır. Filtre doluluğu %45'te temizlik hatırlatması gider, gemi bir sonraki iskelede temizler. Karşılaştırma: sensörsüz, her gece temizlik. Kıyı şeridi Natural Earth (kamu malı) verisidir; iskele konumları yaklaşıktır.</p></details>
     </aside>
   </div>
 
-  <div class="ov" id="ov" role="dialog" aria-label="Hikâye">
-    <div class="bars" id="bars"></div>
-    <div class="ovtop"><span id="ovt"></span><button class="iconbtn" id="ovx" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="slide" id="slide"></div>
-    <button class="tap l" id="tl" aria-label="Önceki"></button><button class="tap r" id="tr" aria-label="Sonraki"></button>
-  </div>
-
-  <div class="sheet" id="sheet" role="dialog" aria-label="Neden uyarı?"><div class="box" id="sbox"></div></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="box" id="sbox"></div></div>
 </div>
 
 <script>
 {
-/* ================= SİMÜLASYON ================= */
-const NS='http://www.w3.org/2000/svg',H=240;
-const X=lon=>(lon-26.4)/(30.1-26.4)*600,Y=lat=>(41.25-lat)/(41.25-40.15)*340;
-const P=a=>a.map(([lo,la])=>[X(lo),Y(la)]);
-const coast=P([[26.67,40.41],[26.9,40.52],[27.11,40.61],[27.31,40.68],[27.45,40.86],[27.51,40.97],[27.75,40.96],[27.95,40.97],[28.25,41.07],[28.58,41.02],[28.77,40.98],[28.95,41.0],[29.0,41.03],[29.03,40.99],[29.09,40.95],[29.19,40.89],[29.3,40.82],[29.38,40.77],[29.62,40.78],[29.92,40.76],[29.82,40.72],[29.6,40.7],[29.45,40.72],[29.27,40.66],[29.12,40.64],[28.98,40.6],[28.86,40.56],[28.79,40.53],[28.95,40.49],[29.1,40.47],[29.15,40.43],[29.0,40.4],[28.88,40.38],[28.78,40.39],[28.6,40.38],[28.4,40.41],[28.15,40.38],[27.97,40.36],[27.93,40.45],[27.85,40.53],[27.72,40.5],[27.72,40.43],[27.6,40.4],[27.31,40.4],[27.0,40.36],[26.69,40.34]]);
-const islands=[P([[27.47,40.62],[27.55,40.66],[27.67,40.67],[27.73,40.63],[27.65,40.58],[27.52,40.58]]),P([[27.47,40.49],[27.52,40.53],[27.56,40.5],[27.51,40.47]]),P([[29.1,40.88],[29.14,40.87],[29.13,40.85],[29.09,40.86]])];
-const routesLL=[[[28.95,40.99],[29.27,40.66]],[[28.95,40.99],[28.6,40.8],[27.97,40.37]],[[29.03,40.99],[29.06,40.92],[29.12,40.89]],[[29.4,40.77],[29.43,40.70]],[[28.88,40.38],[28.72,40.47],[28.85,40.75],[28.95,40.99]],[[27.5,40.96],[27.6,40.69]],[[26.72,40.38],[27.1,40.55],[27.6,40.76],[28.3,40.85],[28.98,40.98]]];
-const routes=routesLL.map(P);
-const names=['Yenikapı–Yalova','Yenikapı–Bandırma','Kadıköy–Adalar','Eskihisar–Topçular','Mudanya–Yenikapı','Tekirdağ–Marmara Adası','Çanakkale–İstanbul'];
-const ships=[];let id=0;
-routes.forEach((r,ri)=>{const n=ri===2?3:ri===5?1:ri===6?5:2;for(let k=0;k<n;k++){id++;ships.push({id,ri,ph:k/n+ri*.13,sp:ri===2?0.5:ri===3?0.9:0.25,name:(ri===6?'Gemi ':'Vapur ')+id})}});
-function seg(r){let L=0;const s=[];for(let i=1;i<r.length;i++){const d=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);s.push(d);L+=d}return{s,L}}
-const segs=routes.map(seg);
-function pos(sh,t){const r=routes[sh.ri],{s,L}=segs[sh.ri];let u=(t*sh.sp/(L/60)+sh.ph)%2;if(u>1)u=2-u;let d=u*L;
-  for(let i=0;i<s.length;i++){if(d<=s[i]||i===s.length-1){const f=Math.min(1,d/s[i]);return[r[i][0]+(r[i+1][0]-r[i][0])*f,r[i][1]+(r[i+1][1]-r[i][1])*f]}d-=s[i]}}
-/* senaryo: iki müsilaj bölgesi (gerçek ölçüm değil) */
-const blobs=[{x:X(29.13),y:Y(40.86),t0:30,span:150,s0:14,s1:42},{x:X(28.92),y:Y(40.44),t0:90,span:130,s0:12,s1:34}];
-const amp=(b,t)=>Math.max(0,Math.min(1,(t-b.t0)/b.span));
-function dens(x,y,t){let v=0;for(const b of blobs){const a=amp(b,t);if(a<=0)continue;const s=b.s0+(b.s1-b.s0)*a;v+=a*Math.exp(-((x-b.x)**2+(y-b.y)**2)/(2*s*s))}return Math.min(1,v)}
-function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const r=rng(9),BASE=0.12,REMIND=0.45,SLOW=0.6;
-/* SLOW: filtre %60 tıkanınca ana makine yavaşlama moduna geçer (Usluer vd.) */
-const DECOY={ship:ships.findIndex(s=>s.ri===4),t:40};
-const S=ships.map(()=>[]);const dpS=ships.map(()=>BASE),dpN=ships.map(()=>BASE);
-let slowN=0,slowS=0;
-for(let t=0;t<H;t++)ships.forEach((sh,i)=>{const [x,y]=pos(sh,t),d=dens(x,y,t);
-  const rate=Math.max(0,0.004+0.09*d+0.003*(r()-.5)),jump=(i===DECOY.ship&&t===DECOY.t)?0.32:0;
-  const prev=dpS[i];dpS[i]+=rate+jump;const m=dpS[i]-prev;         /* sensörün gördüğü tıkanma hızı */
-  let cl=false;if(dpS[i]>=SLOW)slowS++;if(dpS[i]>=REMIND){cl=true}
-  S[i].push({t,x,y,dp:dpS[i],m,cl,d});if(cl)dpS[i]=BASE;            /* uyarıyla zamanında temizlik */
-  dpN[i]+=rate+jump;if(dpN[i]>=SLOW)slowN++;if(t%24===23)dpN[i]=BASE; /* sensörsüz: günde bir temizlik */
-});
+/* ============================================================
+   1. HARİTA PROJEKSİYONU ve KIYI
+   ============================================================ */
+const LON0=26.55,LON1=29.95,LAT1=41.22,KX=111.2*Math.cos(40.7*Math.PI/180),K=1000/((LON1-LON0)*KX),W=1000,HGT=405;
+const X=lon=>(lon-LON0)*KX*K,Y=lat=>(LAT1-lat)*111.2*K;
+const KM=K;                        /* 1 km = KM piksel */
+const LAND="M-73.5,467.7L-73.5,473.3L1073.5,473.3L1073.5,22.3L1067.6,26.6L1063.2,28.5L1055.0,29.5L980.7,27.5L902.6,15.9L844.0,2.1L788.8,-8.0L784.1,-7.6L781.2,-3.5L779.4,-3.5L770.4,-5.0L758.8,3.1L747.8,15.3L740.9,26.0L747.2,30.6L746.5,35.3L742.9,40.9L739.0,55.7L734.1,63.8L728.2,70.4L722.8,73.5L724.9,78.6L726.0,83.8L727.5,87.9L730.9,89.4L730.3,91.0L730.3,91.4L730.0,91.6L728.8,92.3L745.0,101.1L751.0,106.1L757.2,113.7L763.2,118.7L779.9,126.5L785.4,132.1L791.5,130.9L795.1,133.6L798.2,135.8L804.1,143.0L807.4,147.8L806.2,148.0L805.4,148.2L805.1,149.2L805.4,150.7L804.1,149.7L801.3,147.8L801.2,151.7L800.3,154.4L798.2,156.0L795.4,156.3L795.4,158.7L803.4,156.9L806.9,155.8L809.4,153.4L812.1,156.0L813.4,153.4L816.2,155.2L818.7,157.1L820.4,159.8L821.6,163.7L820.1,164.3L819.3,165.1L818.5,165.8L817.4,166.6L820.4,167.8L821.8,170.7L823.1,174.2L825.6,177.5L831.8,179.8L836.6,177.7L841.2,174.2L846.6,172.2L916.5,169.3L922.5,170.1L932.8,173.8L937.5,174.6L939.4,175.7L945.3,181.2L948.7,182.9L951.9,182.7L954.6,181.9L956.6,180.8L958.7,180.2L982.4,177.1L993.8,179.2L996.9,188.2L992.4,195.3L986.3,195.3L975.6,190.5L942.2,192.2L885.3,205.2L882.1,205.2L880.0,198.0L875.7,193.4L870.9,191.1L867.9,190.5L864.9,191.3L861.6,192.4L858.8,194.4L857.6,197.3L856.3,200.2L853.1,201.9L849.4,203.5L846.6,205.2L843.2,206.8L840.3,204.4L837.9,200.8L835.9,198.6L833.7,199.2L827.6,204.1L815.7,210.9L803.4,214.9L716.6,223.1L711.8,225.2L699.3,238.0L690.4,243.8L669.7,252.0L659.6,258.6L654.1,270.4L670.1,274.3L696.0,290.6L711.6,294.3L714.9,293.1L721.3,287.7L723.8,286.3L739.9,286.3L746.5,288.1L753.4,292.5L759.9,298.3L765.1,304.9L760.7,307.3L755.6,309.0L750.9,309.2L747.1,307.6L744.9,312.1L742.4,322.6L739.9,327.6L735.7,330.7L730.6,331.9L707.8,332.5L702.5,331.7L697.5,329.8L690.6,325.3L686.5,323.4L678.1,321.6L669.3,321.0L659.3,317.9L653.5,317.1L649.1,319.7L644.7,323.4L628.1,326.1L625.7,327.4L622.6,330.5L620.0,331.7L617.9,331.1L616.9,329.8L615.9,329.4L614.0,331.7L600.9,325.1L586.9,321.4L573.4,321.6L561.5,326.1L562.2,322.6L564.0,320.3L566.5,318.9L569.7,318.1L544.3,319.1L528.8,316.6L459.4,319.7L434.6,329.0L410.1,331.3L399.6,328.2L398.2,318.1L405.9,311.5L431.5,298.3L436.6,289.2L430.6,282.8L417.6,278.2L369.0,270.4L366.2,271.2L365.3,272.7L364.6,273.9L361.9,273.3L361.5,272.1L355.9,265.0L352.9,269.8L350.6,269.0L347.9,267.5L344.9,269.0L340.0,274.7L337.2,276.8L333.7,278.4L333.7,280.9L336.2,284.6L345.9,294.3L348.1,295.2L350.7,295.2L352.9,295.8L353.8,298.3L354.1,303.2L354.9,305.5L356.2,307.1L358.1,310.2L359.9,311.7L361.8,312.1L363.5,313.1L364.1,317.0L365.3,320.8L367.8,320.8L372.2,318.1L386.8,323.2L392.2,323.4L387.5,330.1L371.5,338.7L364.7,349.0L356.6,350.9L347.8,350.1L341.9,347.6L334.7,351.5L327.9,350.1L320.9,346.8L312.6,344.9L307.9,345.9L297.6,352.8L294.6,353.4L286.3,353.4L265.4,348.4L247.9,340.6L231.6,329.6L219.0,315.8L221.2,314.6L221.5,313.9L221.6,314.0L222.9,315.8L225.0,315.8L229.0,312.9L224.6,301.0L221.6,295.4L216.8,291.7L212.2,291.7L202.2,297.9L195.7,299.7L184.4,299.1L174.4,297.2L160.7,297.8L151.8,305.1L144.6,314.4L136.3,321.0L129.9,322.6L113.1,321.0L105.3,316.8L102.1,315.8L92.1,318.1L66.6,316.0L54.6,316.8L48.4,321.8L16.9,360.6L13.2,363.7L9.3,365.8L6.6,366.8L4.0,368.6L-9.0,386.0L-14.6,390.7L-24.3,393.4L-31.9,397.1L-36.0,397.8L-39.7,397.6L-41.8,398.2L-43.2,400.6L-45.1,406.2L-43.2,412.0L-43.1,419.4L-44.3,426.4L-46.2,431.4L-47.4,432.6L-48.8,433.0L-52.1,432.8L-53.1,433.3L-53.1,434.9L-52.8,436.6L-53.1,438.0L-54.1,440.5L-54.4,445.4L-55.3,448.7L-57.9,453.1L-70.3,465.7L-73.4,467.7L-73.5,467.7ZM582.6,-69.8L-73.5,-69.8L-73.5,240.1L-72.8,240.1L-57.1,235.5L-52.1,234.9L-44.1,239.0L-39.6,237.4L-35.0,234.7L-31.0,233.2L-26.2,233.7L-21.5,235.5L-13.1,241.1L9.4,227.7L17.4,225.2L37.5,225.2L41.5,224.0L48.2,220.5L67.8,217.4L70.7,217.1L73.1,220.5L82.1,239.8L78.4,247.9L70.1,254.9L60.6,258.0L53.8,254.5L49.6,259.3L43.4,269.0L39.4,273.3L35.3,275.1L21.5,273.3L13.4,275.2L4.3,279.5L-4.1,284.9L-17.2,296.2L-34.4,302.6L-48.2,314.2L-62.9,323.7L-67.4,331.7L-73.1,331.9L-73.5,331.9L-73.5,432.8L-69.7,430.6L-65.3,427.3L-51.2,413.7L-55.4,410.3L-59.1,402.9L-60.1,395.7L-56.2,392.6L-50.0,391.2L-43.1,388.1L-36.3,383.9L-31.0,379.6L-23.2,370.1L-21.8,368.7L-21.8,367.2L-15.6,360.8L-11.6,357.7L-3.1,355.6L-1.0,354.0L15.1,339.1L19.6,333.8L21.5,327.6L22.1,321.0L24.0,318.1L33.5,312.9L36.6,308.2L39.3,296.6L42.5,294.3L46.6,292.7L56.0,284.2L61.6,280.9L79.7,278.2L84.9,274.5L89.3,270.4L106.3,259.7L117.6,256.2L121.6,255.7L129.4,254.5L132.8,252.0L141.3,239.9L146.3,235.9L152.5,234.9L166.2,235.3L174.4,229.9L181.5,228.9L184.6,227.9L186.0,226.4L189.0,221.7L190.7,220.0L217.1,200.4L229.7,178.1L257.4,150.7L263.7,139.1L271.0,107.8L277.4,94.9L286.5,89.6L349.4,80.5L360.6,81.1L372.2,84.4L376.9,87.3L381.0,90.8L385.4,93.7L409.3,96.6L414.4,94.9L414.1,91.7L416.0,86.7L422.5,76.2L425.7,72.9L430.3,69.6L435.3,66.9L439.7,65.8L456.0,59.0L458.8,59.0L461.0,57.8L475.1,52.4L477.8,53.9L479.9,55.3L485.1,54.9L496.0,52.4L498.5,53.1L501.8,57.0L504.1,57.8L514.1,57.8L524.4,59.6L544.7,66.9L554.6,68.7L561.9,72.5L577.2,88.3L585.7,89.4L589.3,85.9L591.3,80.5L592.1,75.1L591.9,71.0L589.6,64.6L583.2,58.0L581.8,52.4L588.8,54.1L594.9,59.6L597.8,67.3L595.7,76.2L598.5,76.8L600.6,78.0L604.0,81.7L601.5,93.9L610.4,97.6L645.7,93.1L652.9,93.3L656.2,96.2L657.6,98.7L661.0,99.9L668.2,100.3L671.8,99.3L673.5,98.0L674.7,96.2L676.5,94.9L679.3,93.9L691.0,91.4L696.3,87.9L699.6,86.9L700.4,86.3L703.1,82.6L704.7,81.7L706.5,82.1L709.0,84.2L715.3,84.8L716.6,84.4L718.4,82.2L718.4,80.1L717.5,78.8L717.2,77.0L717.1,75.3L717.5,73.3L719.9,69.8L722.2,68.1L727.5,66.3L729.9,64.4L732.9,59.6L735.7,53.5L737.8,46.7L739.0,39.0L739.6,39.0L740.7,37.0L741.3,34.9L739.9,33.8L739.3,33.2L737.5,30.5L735.7,27.2L733.4,24.2L732.6,21.5L736.0,20.6L741.0,17.7L746.2,10.9L750.0,3.7L752.6,-6.0L748.2,-10.3L740.7,-13.0L733.8,-14.2L731.9,-13.4L730.0,-9.7L727.8,-8.9L725.9,-9.1L725.0,-10.1L724.4,-10.9L722.8,-11.4L693.7,-18.0L603.2,-61.1L582.6,-69.8ZM325.7,220.0L318.1,215.9L310.3,215.9L302.8,218.6L295.4,222.3L294.6,218.2L292.9,217.1L290.9,218.4L288.5,221.1L287.2,225.4L288.8,228.7L290.9,231.4L290.0,239.8L294.7,244.0L300.4,246.5L303.7,246.5L310.1,249.5L316.0,247.1L325.7,238.4L331.3,236.6L342.4,234.9L347.8,230.8L346.5,224.0L339.0,220.0L330.4,218.6L325.7,220.0ZM322.1,294.8L319.1,292.1L319.6,287.7L321.2,284.2L320.7,281.7L311.0,277.2L308.5,280.7L306.2,285.5L302.9,288.4L303.5,292.7L307.8,295.6L313.2,296.2L318.1,297.2L322.2,299.5L325.4,298.9L325.6,295.8L324.4,294.6L322.1,294.8ZM584.3,254.1L579.1,255.5L580.1,261.9L578.2,272.3L579.1,275.4L582.8,273.7L585.9,259.2L587.8,257.6L587.4,255.7L585.9,254.3L584.3,254.1ZM753.4,137.5L753.1,139.3L752.2,140.8L751.6,141.8L751.5,144.7L751.3,147.6L755.3,150.3L756.2,144.3L756.8,142.2L757.5,141.2L758.2,140.6L758.8,135.6L754.4,136.6L753.4,137.5ZM584.3,254.1L579.1,255.5L580.1,261.9L578.2,272.3L579.1,275.4L582.8,273.7L585.9,259.2L587.8,257.6L587.4,255.7L585.9,254.3L584.3,254.1ZM753.4,137.5L753.1,139.3L752.2,140.8L751.6,141.8L751.5,144.7L751.3,147.6L755.3,150.3L756.2,144.3L756.8,142.2L757.5,141.2L758.2,140.6L758.8,135.6L754.4,136.6L753.4,137.5Z";
 
-/* ================= YAPAY ZEKÂ: 1) gemi başına anomali ================= */
-const med=a=>{const s=[...a].sort((p,q)=>p-q),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):0};
-ships.forEach((sh,i)=>{for(let t=0;t<H;t++){const w=S[i].slice(Math.max(0,t-48),t).filter(p=>p.z===undefined||p.z<=3).map(p=>p.m);
-  if(w.length<6){S[i][t].z=0;continue}const md=med(w),mad=med(w.map(v=>Math.abs(v-md)));
-  S[i][t].z=(S[i][t].m-md)/(1.4826*mad+0.002)}});
+/* ============================================================
+   2. HATLAR ve GEMİLER (iskele konumları yaklaşık)
+   ============================================================ */
+const PT={yenikapi:[28.953,41.0],kadikoy:[29.02,40.99],buyukada:[29.125,40.873],yalova:[29.276,40.662],eskihisar:[29.418,40.768],topcular:[29.397,40.716],
+ bandirma:[27.977,40.36],mudanya:[28.884,40.376],tekirdag:[27.515,40.975],marmara:[27.556,40.614]};
+const ROUTES=[
+ {name:'Yenikapı–Yalova',kind:'Hızlı feribot',kmh:50,n:2,pts:[PT.yenikapi,[28.99,40.93],[29.04,40.83],PT.yalova]},
+ {name:'Yenikapı–Bandırma',kind:'Hızlı feribot',kmh:50,n:2,pts:[PT.yenikapi,[28.75,40.86],[28.2,40.52],PT.bandirma]},
+ {name:'Kadıköy–Adalar',kind:'Şehir Hatları vapuru',kmh:22,n:3,pts:[PT.kadikoy,[29.05,40.94],PT.buyukada]},
+ {name:'Eskihisar–Topçular',kind:'Araba vapuru',kmh:18,n:2,pts:[PT.eskihisar,PT.topcular]},
+ {name:'Mudanya–Yenikapı',kind:'Deniz otobüsü',kmh:50,n:2,pts:[PT.mudanya,[28.76,40.44],[28.76,40.56],[28.86,40.78],PT.yenikapi]},
+ {name:'Tekirdağ–Marmara Adası',kind:'Feribot',kmh:25,n:1,pts:[PT.tekirdag,[27.56,40.8],PT.marmara]},
+ {name:'Çanakkale–İstanbul',kind:'Transit yük gemisi',kmh:22,n:5,transit:true,pts:[[26.6,40.38],[26.8,40.47],[27.2,40.64],[27.9,40.8],[28.6,40.92],[28.98,41.0]]}];
+const rnd=(a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(7);
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+ROUTES.forEach(r=>{r.p=r.pts.map(([lo,la])=>[X(lo),Y(la)]);r.seg=[];r.L=0;for(let i=1;i<r.p.length;i++){const d=Math.hypot(r.p[i][0]-r.p[i-1][0],r.p[i][1]-r.p[i-1][1]);r.seg.push(d);r.L+=d}r.km=r.L/KM});
+function along(r,d){d=Math.max(0,Math.min(r.L,d));for(let i=0;i<r.seg.length;i++){if(d<=r.seg[i]||i===r.seg.length-1){const f=Math.min(1,d/r.seg[i]),a=r.p[i],b=r.p[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])]}d-=r.seg[i]}}
+const SHIPS=[];let sid=0;
+ROUTES.forEach((r,ri)=>{for(let k=0;k<r.n;k++){sid++;SHIPS.push({id:sid,ri,name:(r.transit?'Gemi ':'Vapur ')+sid,phase:k/r.n,
+  st:{mode:'dock',side:0,d:0,wait:r.transit?0:(k/r.n)*(2*(r.km/r.kmh)+0.66)*6,dir:1}})}});
 
-/* ================= YAPAY ZEKÂ: 2) gemiler arası kümeleme ================= */
-const PLACES=[['Adalar',29.12,40.87],['Mudanya–Gemlik açıkları',28.93,40.45],['Yalova açıkları',29.25,40.7],['İstanbul açıkları',28.85,40.95],['Bandırma açıkları',27.97,40.45],['Marmara Adası',27.6,40.62],['Tekirdağ açıkları',27.55,40.9],['İzmit Körfezi',29.6,40.75]].map(([n,lo,la])=>({n,x:X(lo),y:Y(la)}));
-const place=(x,y)=>PLACES.reduce((b,p)=>Math.hypot(p.x-x,p.y-y)<Math.hypot(b.x-x,b.y-y)?p:b).n;
-const alerts=[],spikes=[];const W=12,R=55;
-for(let t=6;t<H;t++){
-  const info=ships.map((sh,i)=>{const w=S[i].slice(Math.max(0,t-W+1),t+1),an=w.filter(p=>p.z>3);
-    return{i,n:an.length,last:an[an.length-1],zmax:an.reduce((a,p)=>Math.max(a,p.z),0)}});
-  const sus=info.filter(o=>o.n>=2);
-  /* union-find: yakın ve birlikte sapan gemiler */
-  const par=sus.map((_,k)=>k),f=k=>par[k]===k?k:(par[k]=f(par[k]));
-  for(let a=0;a<sus.length;a++)for(let b=a+1;b<sus.length;b++)if(Math.hypot(sus[a].last.x-sus[b].last.x,sus[a].last.y-sus[b].last.y)<R)par[f(a)]=f(b);
-  const groups={};sus.forEach((o,k)=>(groups[f(k)]??=[]).push(o));
-  for(const g of Object.values(groups)){if(g.length<2)continue;
-    const cx=g.reduce((s,o)=>s+o.last.x,0)/g.length,cy=g.reduce((s,o)=>s+o.last.y,0)/g.length;
-    if(alerts.some(a=>Math.hypot(a.x-cx,a.y-cy)<80))continue;
-    const ap=g.reduce((s,o)=>s+o.n,0)/g.length,az=g.reduce((s,o)=>s+Math.min(10,o.zmax),0)/g.length;
-    const conf=Math.min(0.97,0.55+0.12*(g.length-1)+0.02*Math.min(8,ap)+0.01*az);
-    alerts.push({t,x:cx,y:cy,name:place(cx,cy),ships:g.map(o=>({i:o.i,z:o.zmax,n:o.n})),conf})}
-  /* tek gemide tek saatlik sıçrama: çöp/poşet */
-  info.forEach(o=>{if(o.last&&o.last.t===t&&o.last.z>10&&o.n===1&&!info.some(q=>q.i!==o.i&&q.n>0&&Math.hypot(q.last.x-o.last.x,q.last.y-o.last.y)<R)&&!spikes.some(s=>s.i===o.i&&t-s.t<12))
-    spikes.push({t,i:o.i,z:o.last.z,x:o.last.x,y:o.last.y})});
+/* ============================================================
+   3. MÜSİLAJ (senaryo): su altında başlar, sürüklenir, sonra yüzeye çıkar
+   ============================================================ */
+const DT=1/6,T=1440;                      /* 10 dakika adım, 10 gün */
+const BL=[{lon:29.13,lat:40.81,t0:1.4*144,grow:2.6*144,s0:3,s1:8,dx:-2.0,dy:-0.6,surf:3.1*144},
+          {lon:28.86,lat:40.46,t0:4.3*144,grow:2.4*144,s0:3,s1:7,dx:-2.2,dy:0.6,surf:2.9*144}];
+BL.forEach(b=>{b.x=X(b.lon);b.y=Y(b.lat);b.sub=[...Array(5)].map((_,k)=>({ox:k?(rnd()-.5)*12:0,oy:k?(rnd()-.5)*8:0,w:k?0.3+rnd()*0.3:0.9,s:k?0.5+rnd()*0.4:1}))});
+const logi=v=>1/(1+Math.exp(-v));
+const ampAt=(b,t,lag=0)=>t<b.t0+lag?0:logi(((t-b.t0-lag)/b.grow)*10-4);
+function field(x,y,t,surface){let v=0;for(const b of BL){const a=ampAt(b,t,surface?b.surf:0);if(a<0.01)continue;
+  const days=(t-b.t0)/144,cx=b.x+b.dx*days*KM,cy=b.y-b.dy*days*KM,s=(b.s0+(b.s1-b.s0)*Math.min(1,Math.max(0,(t-b.t0)/b.grow)))*KM;
+  for(const q of b.sub){const ss=s*q.s,dx=x-(cx+q.ox*KM),dy=y-(cy+q.oy*KM);v+=a*q.w*Math.exp(-(dx*dx+dy*dy)/(2*ss*ss))}}return Math.min(1,v)}
+const blobC=(b,t)=>{const days=Math.max(0,(t-b.t0)/144);return[b.x+b.dx*days*KM,b.y-b.dy*days*KM]};
+
+/* ============================================================
+   4. SEFER + SENSÖR SİMÜLASYONU
+   ============================================================ */
+const REMIND=0.45,SLOW=0.6,DP0=40,DPS=400;   /* doluluk 0..1 → ΔP = 40 + 400·f mbar */
+const DECOY={ship:SHIPS.findIndex(s=>ROUTES[s.ri].name==='Yenikapı–Bandırma'),t:Math.round(1.6*144)};
+const S=SHIPS.map(()=>[]);let slowSys=0,slowBase=0,cleansSys=0;
+SHIPS.forEach(sh=>{sh.f=0.08+rnd()*0.06;sh.fb=sh.f;sh.need=false;sh.needT=0});
+for(let t=0;t<T;t++){const hod=(t%144)/6;
+ SHIPS.forEach((sh,i)=>{const r=ROUTES[sh.ri],s=sh.st;let cleaned=false;
+  if(s.mode==='dock'){s.wait-=1;
+    if(s.wait<=0){const home=s.side===0,service=hod>=7&&hod<21.6;
+      if(r.transit||service||!home){s.mode='sail';s.d=0}}}
+  else{s.d+=r.kmh*DT*KM;if(s.d>=r.L){s.d=r.L;s.side=1-s.side;
+    if(r.transit){s.d=0}else{s.mode='dock';s.wait=2;
+      if(sh.need){sh.f=0.08+rnd()*0.04;sh.need=false;cleaned=true;cleansSys++}}}}
+  const sail=s.mode==='sail';const prog=s.side===0?s.d:r.L-s.d;
+  const [x,y,hd]=sail?along(r,prog):(s.side===0?[r.p[0][0],r.p[0][1],0]:[r.p[r.p.length-1][0],r.p[r.p.length-1][1],0]);
+  const heading=sail&&s.side===1?hd+Math.PI:hd;
+  const c=field(x,y,t,false);
+  if(sail){const g=(0.006+0.13*c)*DT;sh.f+=g;sh.fb+=g}
+  if(i===DECOY.ship&&t===DECOY.t){sh.f+=0.2;sh.fb+=0.2}
+  if(sh.f>=REMIND&&!sh.need){sh.need=true;sh.needT=t}
+  if(r.transit&&sh.need&&t-sh.needT>=6){sh.f=0.08+rnd()*0.04;sh.need=false;cleaned=true;cleansSys++}  /* çift filtreye geçiş */
+  if(sail&&sh.f>=SLOW)slowSys+=DT;if(sail&&sh.fb>=SLOW)slowBase+=DT;
+  if(hod>=23&&hod<23+DT&&!r.transit)sh.fb=0.08;   /* karşılaştırma: sensörsüz, her gece temizlik */
+  if(r.transit&&t%144===0)sh.fb=0.08;
+  const dp=sail?DP0+DPS*sh.f+gauss()*2.5:null;
+  S[i].push({t,x,y,h:heading,sail,dp,f:sh.f,c,cl:cleaned,need:sh.need})});
 }
-/* uydu: senaryo varsayımı, müsilaj yüzeyde %85 büyüklükte görünür */
-const satDay=blobs.map(b=>b.t0+b.span*0.85);
-const passes=[[11,false],[59,true],[131,true],[179,false],[227,false]].map(([t,cloud])=>({t,cloud,seen:blobs.filter((b,i)=>t>=satDay[i])}));
-const satFirst=blobs.map(b=>{const p=passes.find(p=>!p.cloud&&p.seen.includes(b));return p?p.t:null});
-alerts.forEach(a=>{const bi=blobs.findIndex(b=>Math.hypot(b.x-a.x,b.y-a.y)<90);a.lead=bi>=0&&satFirst[bi]!=null?(satFirst[bi]-a.t)/24:null;
-  a.satName=bi>=0?a.name:null});
-const blobName=blobs.map(b=>{const a=alerts.find(a=>Math.hypot(b.x-a.x,b.y-a.y)<90);return a?a.name:place(b.x,b.y)});
 
-/* ================= OLAYLAR ================= */
-const dayStr=h=>`Gün ${Math.floor(h/24)+1} · ${String(Math.floor(h%24)).padStart(2,'0')}:00`;
-const EV=[];
-alerts.forEach((a,k)=>EV.push({t:a.t,k:'warn',ttl:`Müsilaj: ${a.name}`,txt:`${a.ships.length} gemi birlikte sapıyor · güven %${Math.round(a.conf*100)}`,ref:k}));
-spikes.forEach((s,k)=>EV.push({t:s.t,k:'ok',ttl:'Yanlış alarm önlendi',txt:`${ships[s.i].name}: tek gemi, tek saat. Çöp ya da poşet.`,ref:k}));
-passes.forEach(p=>EV.push({t:p.t,k:p.cloud?'cloud':'sat',ttl:p.cloud?'Uydu: bulutlu':'Uydu geçişi',txt:p.cloud?'Görüntü alınamadı.':p.seen.length?`Yüzeyde müsilaj: ${p.seen.map(b=>blobName[blobs.indexOf(b)]).join(', ')}.`:'Yüzey temiz görünüyor.'}));
-EV.sort((a,b)=>a.t-b.t);
-const ICON={warn:['var(--warn)','<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'],ok:['var(--ok)','<path d="M5 12l5 5 9-10"/>'],
-  sat:['#6b5bd6','<path d="M4 20l5-5M13 4l7 7-4 4-7-7zM9 11l4 4"/>'],cloud:['#7a8d99','<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11 2 3 3 0 0 0 1 6z"/>']};
+/* ============================================================
+   5. YAPAY ZEKÂ
+   5a. gemi başına: tıkanma hızı (30 dk eğim) → kendi 48 saatlik normaline göre z
+   ============================================================ */
+const med=a=>{const s=[...a].sort((p,q)=>p-q),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):0};
+SHIPS.forEach((sh,i)=>{const A=S[i];let sailH=0;const buf=[];
+ for(let t=0;t<T;t++){const p=A[t];p.r=null;p.z=0;p.step=false;
+  if(!p.sail){continue}sailH+=DT;
+  const q1=buf[buf.length-1];
+  if(q1&&p.dp-q1.dp>40)p.step=true;
+  if(p.cl||(q1&&p.dp<q1.dp-25)||p.step)buf.length=0;     /* temizlik ya da sıçrama: seriyi yeniden başlat */
+  buf.push({h:sailH,dp:p.dp,t});while(buf.length>9)buf.shift();
+  if(buf.length<9||t-buf[0].t>30)continue;               /* son 9 seyir ölçümü, en çok 5 saat içinde */
+  /* tıkanma hızı: seyir saatine göre basınç farkının eğimi (en küçük kareler) */
+  const mh=buf.reduce((s,o)=>s+o.h,0)/9,md=buf.reduce((s,o)=>s+o.dp,0)/9;let nu=0,de=0;buf.forEach(o=>{nu+=(o.h-mh)*(o.dp-md);de+=(o.h-mh)**2});
+  p.r=nu/de;
+  /* geminin kendi normali: son 5 günün anormal olmayan ölçümleri */
+  const hist=[];for(let k=Math.max(0,t-720);k<t;k++){const o=A[k];if(o.r!=null&&o.z<=3)hist.push(o.r)}
+  if(hist.length<24)continue;const m=med(hist),mad=med(hist.map(v=>Math.abs(v-m)));
+  p.z=(p.r-m)/(1.4826*mad+1);p.base=m}
+ /* adım (poşet) etkisini eğimden ayıkla: sıçramayı izleyen 3 örnek */
+ for(let t=0;t<T;t++)if(A[t].step)for(let k=t;k<Math.min(T,t+3);k++){A[k].stepz=A[k].z;A[k].z=Math.min(A[k].z,1)}
+});
+/* 5b. gemiler arası kümeleme: son 12 saatteki anormal ölçümler 10 km'lik hücrelere düşer,
+   komşu dolu hücreler tek küme olur; kümede 2+ farklı gemi ve 8+ ölçüm varsa müsilaj uyarısı */
+const alerts=[],spikes=[];const R20=20*KM,CK=10*KM;
+const PLACES=[['Adalar açığı',29.1,40.84],['İzmit Körfezi ağzı',29.32,40.74],['Yalova açıkları',29.2,40.7],['İstanbul açıkları',28.85,40.95],['Mudanya–Gemlik açıkları',28.9,40.45],['Bozburun açıkları',28.72,40.53],['Bandırma açıkları',28.0,40.45],['Marmara Adası',27.6,40.62],['Tekirdağ açıkları',27.6,40.9]].map(([n,lo,la])=>({n,x:X(lo),y:Y(la)}));
+const place=(x,y)=>PLACES.reduce((b,p)=>Math.hypot(p.x-x,p.y-y)<Math.hypot(b.x-x,b.y-y)?p:b).n;
+for(let t=6;t<T;t+=3){
+ const cells=new Map();
+ for(let i=0;i<SHIPS.length;i++)for(let k=Math.max(0,t-71);k<=t;k++){const p=S[i][k];if(p.z>3){const key=Math.floor(p.x/CK)+','+Math.floor(p.y/CK);(cells.get(key)||cells.set(key,[]).get(key)).push({i,x:p.x,y:p.y,z:p.z})}}
+ const seen=new Set();
+ for(const key of cells.keys()){if(seen.has(key))continue;const comp=[],st=[key];seen.add(key);
+  while(st.length){const c=st.pop();comp.push(...cells.get(c));const [cx,cy]=c.split(',').map(Number);
+   for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const n=(cx+dx)+','+(cy+dy);if(cells.has(n)&&!seen.has(n)){seen.add(n);st.push(n)}}}
+  const ids=[...new Set(comp.map(p=>p.i))];if(ids.length<2||comp.length<8)continue;
+  const x=comp.reduce((s,p)=>s+p.x,0)/comp.length,y=comp.reduce((s,p)=>s+p.y,0)/comp.length;
+  if(alerts.some(a=>Math.hypot(a.x-x,a.y-y)<30*KM))continue;
+  const per=ids.map(i=>{const q=comp.filter(p=>p.i===i);return{i,n:q.length,z:Math.max(...q.map(p=>p.z))}});
+  const conf=Math.min(0.96,0.5+0.1*(ids.length-1)+0.004*Math.min(60,comp.length)+0.01*Math.min(12,per.reduce((s,o)=>s+o.z,0)/per.length));
+  const bi=BL.reduce((bb,b,k)=>{const [bx,by]=blobC(b,t);const d=Math.hypot(bx-x,by-y);return d<bb[1]?[k,d]:bb},[-1,1e9]);
+  alerts.push({t,x,y,name:place(x,y),ships:per.sort((a,b)=>b.z-a.z),conf,blob:bi[1]<40*KM?bi[0]:-1})}}
+SHIPS.forEach((sh,i)=>S[i].forEach(p=>{if(p.step&&!spikes.some(s=>s.i===i&&p.t-s.t<36)){
+  const near=SHIPS.some((o,j)=>j!==i&&S[j].slice(Math.max(0,p.t-6),p.t+7).some(q=>q.z>3&&Math.hypot(q.x-p.x,q.y-p.y)<R20));
+  if(!near)spikes.push({t:p.t,i,x:p.x,y:p.y,jump:p.dp-S[i][p.t-1].dp})}}));
 
-/* ================= HARİTA ================= */
-const svg=document.getElementById('map');
-const el=(n,a,p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
-el('rect',{x:0,y:0,width:600,height:340,fill:'#16384a'});
-const cp=el('clipPath',{id:'seaC'},el('defs',{}));const coastD='M'+coast.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L ')+' Z';
-el('path',{d:coastD},cp);el('path',{d:coastD,fill:'#0b2a3b',stroke:'#3d6b80','stroke-width':1.2});
-const gridG=el('g',{'clip-path':'url(#seaC)'});
-islands.forEach(isl=>el('path',{d:'M'+isl.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L ')+' Z',fill:'#16384a',stroke:'#3d6b80','stroke-width':1}));
-for(const [t,lo,la] of [['İstanbul',28.97,41.12],['Bandırma',27.97,40.3],['Mudanya',28.82,40.33],['Tekirdağ',27.5,41.05],['İzmit',29.82,40.83],['Gemlik',29.2,40.39],['Yalova',29.3,40.62],['Marmara Adası',27.6,40.56],['Adalar',29.2,40.86]]){const e=el('text',{x:X(lo),y:Y(la),fill:'#a9c7d4','font-size':13,'text-anchor':'middle'});e.textContent=t}
-routes.forEach(rt=>el('polyline',{points:rt.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#6f97a8','stroke-dasharray':'2 4'}));
-{const c=el('text',{x:592,y:332,fill:'#6f97a8','font-size':11,'text-anchor':'end'});c.textContent='Temsili harita · senaryo simülasyonu'}
-const ringG=el('g',{}),satG=el('g',{}),shipG=el('g',{});
-const shipEls=ships.map(()=>el('circle',{r:6,stroke:'#fff','stroke-width':1.5},shipG));
-const col=v=>{v=Math.max(0,Math.min(1,v));const a=[34,184,201],b=[154,106,50];return`rgb(${a.map((c,i)=>Math.round(c+(b[i]-c)*v)).join(',')})`};
-const CELL=14;let lastH=-1,prog=0,raf=null,satOn=false,focus=-1;
-const sev=p=>Math.max(0,Math.min(1,(p.m-0.004)/0.09));
-function drawGrid(h){let g='';for(let x=0;x<600;x+=CELL)for(let y=0;y<340;y+=CELL){let w=0,s=0;const cx=x+CELL/2,cy=y+CELL/2;
-  for(let i=0;i<ships.length;i++)for(let t=Math.max(0,h-23);t<=h;t++){const p=S[i][t];const d=Math.hypot(p.x-cx,p.y-cy);if(d>26)continue;const k=1-d/26;w+=k;s+=k*Math.min(1,sev(p))}
-  if(w>0.4)g+=`<rect x="${x}" y="${y}" width="${CELL}" height="${CELL}" fill="${col(s/w)}" opacity="${Math.min(.8,.3+w*.08).toFixed(2)}"/>`}gridG.innerHTML=g}
-function drawSat(hi){if(!satOn){satG.innerHTML='';return}const lp=[...passes].reverse().find(p=>p.t<=hi);let g='';
-  if(lp&&lp.cloud){for(const [cx,cy,rx,ry] of [[150,120,120,45],[330,90,140,50],[470,170,130,55],[260,230,150,50],[430,280,120,40]])g+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#d5dde2" opacity=".8"/>`}
-  else if(lp)for(const b of lp.seen)g+=`<circle cx="${b.x}" cy="${b.y}" r="${b.s1*0.9}" fill="#6b4a22" opacity=".85" stroke="#fff" stroke-dasharray="3 3"/>`;
-  const lab=!lp?'Uydu henüz geçmedi':lp.cloud?'Uydu: bulutlu':lp.seen.length?'Uydu: yüzeyde müsilaj':'Uydu: yüzey temiz';
-  g+=`<rect x="200" y="10" width="200" height="28" rx="14" fill="#0a2433" opacity=".9"/><text x="300" y="29" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">${lab}</text>`;satG.innerHTML=g}
+/* uydu geçişleri: iki günde bir 11:00 */
+const PASS=[[0,false],[2,false],[4,true],[6,false],[8,false]].map(([d,cloud])=>({t:d*144+66,cloud}));
+PASS.forEach(p=>{p.seen=BL.map((b,k)=>k).filter(k=>!p.cloud&&ampAt(BL[k],p.t,BL[k].surf)>0.35)});
+const satFirst=BL.map((b,k)=>{const p=PASS.find(p=>p.seen.includes(k));return p?p.t:null});
+alerts.forEach(a=>{a.lead=a.blob>=0&&satFirst[a.blob]!=null?(satFirst[a.blob]-a.t)/144:null});
+const formT=BL.map(b=>{for(let t=0;t<T;t++)if(ampAt(b,t)>0.3)return t;return null});
+const blobName=BL.map((b,k)=>{const a=alerts.find(a=>a.blob===k);return a?a.name:place(b.x,b.y)});
 
-/* ================= GÖRÜNÜMLER ================= */
-const $=s=>document.querySelector(s);
+/* ============================================================
+   6. OLAYLAR ve ANLATIM
+   ============================================================ */
+const IC={warn:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',ok:'<path d="M5 12l5 5 9-10"/>',sat:'<path d="M4 20l5-5M13 4l7 7-4 4-7-7zM9 11l4 4"/>',
+ cloud:'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11 2 3 3 0 0 0 1 6z"/>',form:'<path d="M2 16c2 0 2-2 5-2s3 2 5 2 2-2 5-2 3 2 5 2"/><path d="M12 4v6M9 7l3 3 3-3"/>',
+ start:'<path d="M3 16l2 4h14l2-4-9-3z"/><path d="M12 3v10M8 7h8"/>',end:'<path d="M5 12l5 5 9-10"/>',clean:'<path d="M4 20l16-16M14 4h6v6"/>'};
+const COL={warn:'var(--warn)',ok:'var(--ok)',sat:'var(--ai)',cloud:'#7a8d99',form:'var(--muc)',start:'var(--deep)',end:'var(--deep)'};
+const dayStr=t=>`Gün ${Math.floor(t/144)+1} · ${String(Math.floor((t%144)/6)).padStart(2,'0')}:${String((t%6)*10).padStart(2,'0')}`;
 const fmt=v=>v.toLocaleString('tr-TR',{maximumFractionDigits:1});
-const tl=v=>v>=1e6?`${fmt(v/1e6)} mn TL`:v>=1e5?`${fmt(v/1000)} bin TL`:`${Math.round(v).toLocaleString('tr-TR')} TL`;
-function feedHTML(hi){const ev=EV.filter(e=>e.t<=hi).reverse();
-  if(!ev.length)return'<div class="empty">Henüz uyarı yok.<br>Oynat\'a bas.</div>';
-  return ev.map(e=>{const click=e.k==='warn'||e.k==='ok';const tag=click?'button':'div';
-    return`<${tag} class="card post" ${click?`data-k="${e.k}" data-ref="${e.ref}"`:''}><div class="av" style="background:${ICON[e.k][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ICON[e.k][1]}</svg></div><div><b>${e.ttl}</b><p>${e.txt}</p><div class="small">${dayStr(e.t)}</div></div>${click?'<span class="why">Neden? ›</span>':'<span></span>'}</${tag}>`}).join('')}
-let openShip=-1;
-function status(p){if(p.z>3)return['Müsilaj bölgesinde','p-ai'];if(p.dp>0.35)return['Filtreyi temizle','p-bad'];if(p.m>0.02)return['Tıkanma artıyor','p-mid'];return['Normal','p-ok']}
-function shipsHTML(hi){return ships.map((sh,i)=>{const p=S[i][hi],[t,c]=status(p);let sp='';
-  if(i===openShip){const d=S[i].slice(0,hi+1);
-    sp=`<svg class="spark" viewBox="0 0 240 46" preserveAspectRatio="none"><line x1="0" x2="240" y1="${(44-REMIND*66).toFixed(1)}" y2="${(44-REMIND*66).toFixed(1)}" stroke="#fb8c4c" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><polyline points="${d.map(q=>q.t+','+(44-q.dp*66).toFixed(1)).join(' ')}" fill="none" stroke="#22b8c9" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="small" style="grid-column:1/-1">Filtre doluluğu · turuncu çizgi: temizlik hatırlatması</div>`}
-  return`<button class="ship" data-i="${i}"><span><b>${sh.name}</b><br><span class="small">${names[sh.ri]}</span></span><span class="pill ${c}">${t}</span>${sp}</button>`}).join('')}
-function pipeHTML(hi){const an=ships.filter((s,i)=>S[i][hi].z>3).length,al=alerts.filter(a=>a.t<=hi).length,sp=spikes.filter(s=>s.t<=hi).length;
-  const row=(n,c,t,s,v)=>`<div class="pstep"><div class="pnum" style="background:${c}">${n}</div><div><b>${t}</b><div class="small">${s}</div></div><div class="pval">${v}</div></div>`;
-  return row(1,'var(--deep)','Ölçüm','saatte bir, her gemiden',(ships.length*(hi+1)).toLocaleString('tr-TR'))+
-    row(2,'var(--ai)','Normalinden sapan gemi','şu an',an)+
-    row(3,'var(--ai)','Tek gemi sapması','çöp sayıldı, alarm yok',sp)+
-    row(4,'var(--warn)','Müsilaj uyarısı','2+ gemi, aynı bölge',al)}
-function frame(){const h=prog*(H-1),hi=Math.max(0,Math.floor(h));
-  $('#clock').textContent=dayStr(hi);
-  ships.forEach((sh,i)=>{const [x,y]=pos(sh,h);const p=S[i][hi];shipEls[i].setAttribute('cx',x);shipEls[i].setAttribute('cy',y);shipEls[i].setAttribute('fill',col(sev(p)));
-    shipEls[i].setAttribute('r',p.z>3?8:6);shipEls[i].setAttribute('stroke',p.z>3?'#b3a8ff':'#fff')});
-  if(hi!==lastH&&(hi%2===0||prog>=1)){drawGrid(hi);lastH=hi}
-  ringG.innerHTML=alerts.filter(a=>a.t<=hi).map((a,k)=>`<circle cx="${a.x}" cy="${a.y}" r="${alerts.indexOf(a)===focus?56:48}" fill="none" stroke="#fb8c4c" stroke-width="${alerts.indexOf(a)===focus?5:3}" stroke-dasharray="7 5"/>`).join('');
-  drawSat(hi);
-  const evs=EV.filter(e=>e.t<=hi),le=evs[evs.length-1];$('#last').textContent=le?le.ttl:'Her şey normal';
-  const nw=evs.filter(e=>e.k==='warn').length;$('#badge').hidden=!nw;$('#badge').textContent=nw;
-  if(cur==='feed')$('#feed').innerHTML=feedHTML(hi);
-  if(cur==='ships')$('#ships').innerHTML=shipsHTML(hi);
-  if(cur==='ai')$('#pipe').innerHTML=pipeHTML(hi);
-  renderRole(hi)}
-let cur='feed';
-function show(v){cur=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));if(v==='impact')done(4);frame();document.querySelector('.sidebody').scrollTop=0}
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.dataset.v)});
-$('#bell').addEventListener('click',()=>show('feed'));
-$('#ships').addEventListener('click',e=>{const b=e.target.closest('.ship');if(!b)return;const i=+b.dataset.i;openShip=openShip===i?-1:i;frame()});
-$('#sat').addEventListener('click',()=>{satOn=!satOn;$('#sat').classList.toggle('on',satOn);$('#sat').setAttribute('aria-pressed',satOn);frame()});
-$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));$('#sus').hidden=b.dataset.s!=='sus';$('#fin').hidden=b.dataset.s!=='fin'});
-const done=n=>$('#st'+n).classList.add('done');
+const EV=[];
+EV.push({t:42,k:'start',stop:true,view:'ships',ttl:'17 gemi Marmara\'da seferde',txt:'Her biri soğutma filtresindeki basıncı 10 dakikada bir ölçüyor. Gece vapurlar limanda, ölçüm yok.'});
+BL.forEach((b,k)=>{if(formT[k]!=null)EV.push({t:formT[k],k:'form',stop:k===0,view:'truth',ttl:`Su altında müsilaj başladı: ${blobName[k]}`,txt:'Yüzeyde henüz yok, uydu göremez. "Gerçek durum" yalnız senaryoda bilinir.',log:'Senaryo: su altında müsilaj başladı'})});
+spikes.forEach((s,k)=>EV.push({t:s.t,k:'ok',stop:k===0,view:'ships',ref:k,focus:[s.x,s.y],ttl:`${SHIPS[s.i].name}: ani sıçrama, alarm yok`,txt:'Tek gemi, tek an, komşu gemiler normal. Büyük ihtimalle poşet. Yapay zekâ bunu müsilaj saymadı.'}));
+alerts.forEach((a,k)=>EV.push({t:a.t,k:'warn',stop:true,view:'ships',ref:k,focus:[a.x,a.y],ttl:`Müsilaj uyarısı: ${a.name}`,txt:`${a.ships.map(s=>SHIPS[s.i].name).join(' ve ')} aynı bölgede, normallerinin üstünde tıkanıyor. Güven %${Math.round(a.conf*100)}.`}));
+let firstCloudAfter=true;
+PASS.forEach(p=>{const afterAlert=alerts.some(a=>a.t<p.t);
+ if(p.cloud)EV.push({t:p.t,k:'cloud',stop:afterAlert&&firstCloudAfter&&!(firstCloudAfter=false),view:'sat',ttl:'Uydu geçti: bulutlu',txt:'Görüntü alınamadı. Gemiler ise ölçmeye devam ediyor.'});
+ else{const nw=p.seen.filter(k=>satFirst[k]===p.t);const lead=nw.map(k=>alerts.find(a=>a.blob===k)).filter(Boolean);
+  EV.push({t:p.t,k:'sat',stop:nw.length>0,view:'sat',ttl:nw.length?`Uydu müsilajı ilk kez gördü: ${nw.map(k=>blobName[k]).join(', ')}`:(p.seen.length?'Uydu geçti: müsilaj yüzeyde':'Uydu geçti: yüzey temiz'),
+   txt:nw.length&&lead.length?`Gemiler bunu ${fmt(lead[0].lead)} gün önce bildirmişti.`:(p.seen.length?'Bilinen bölgeler yüzeyde görünüyor.':'Su altında olanı uydu göremez.')})}});
+EV.push({t:T-1,k:'end',stop:true,view:'ships',ttl:'10 gün bitti',txt:''});
+EV.sort((a,b)=>a.t-b.t||(a.k==='form'?-1:0));
 
-/* ---------- rol kartı ---------- */
-let role=null;const acted={};
-function renderRole(hi){if(!role){$('#act').hidden=true;return}$('#act').hidden=false;
-  const al=alerts.filter(a=>a.t<=hi);let T,Sx,B,key;
-  if(role==='bel'){const a=al[al.length-1];
-    if(a){T=`${a.name}: ekibi gönder`;Sx=`${a.ships.length} gemi müsilaj ölçüyor · güven %${Math.round(a.conf*100)}`;B='Ekibi yönlendir';key='bel'+alerts.indexOf(a)}
-    else{T='Deniz temiz görünüyor';Sx='Toplama ekibi beklemede';B=null}}
-  if(role==='kap'){let best=-1,bv=0;ships.forEach((s,i)=>{const p=S[i][hi];if(p.dp>0.3&&p.dp>bv){bv=p.dp;best=i}});
-    if(best>=0){T=`${ships[best].name}: filtreyi temizle`;Sx=`Filtre %${Math.round(S[best][hi].dp*100)} dolu · %60'ta motor yavaşlar`;B='Temizledim';key='kap'+best+'_'+Math.floor(hi/6)}
-    else{T='Bütün filtreler normal';Sx='Sonraki kontrol: yarın';B=null}}
-  if(role==='bal'){const zs=[...new Set(al.map(a=>a.name))];
-    if(zs.length){T=`Bugün ${zs.join(' ve ')} çevresinde ağ atma`;Sx='Diğer bölgeler temiz görünüyor';B='Anladım';key='bal'+zs.length}
-    else{T='Bütün bölgeler temiz';Sx='Ağ atmak için uygun';B=null}}
-  $('#actT').textContent=T;$('#actS').textContent=Sx;const b=$('#actB');b.hidden=!B;
-  if(B){const d=acted[key];b.textContent=d?'✓ Tamam':B;b.classList.toggle('done',!!d);b.dataset.key=key}}
-$('#roles').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;role=role===b.dataset.r?null:b.dataset.r;
-  document.querySelectorAll('#roles .chip').forEach(x=>x.classList.toggle('on',x.dataset.r===role));done(3);frame()});
-$('#actB').addEventListener('click',e=>{acted[e.currentTarget.dataset.key]=true;frame()});
+/* ============================================================
+   7. ÇİZİM
+   ============================================================ */
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('map');
+const el=(n,a,p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const defs=el('defs',{});
+const fl=el('filter',{id:'blur',x:'-10%',y:'-10%',width:'120%',height:'120%'},defs);el('feGaussianBlur',{stdDeviation:6},fl);
+const fl2=el('filter',{id:'soft'},defs);el('feGaussianBlur',{stdDeviation:2.5},fl2);
+el('rect',{x:0,y:0,width:W,height:HGT,fill:'#123447'});
+const heatG=el('g',{filter:'url(#blur)'});
+const cloudG=el('g',{});
+el('path',{d:LAND,fill:'#1d4357',stroke:'#3f7186','stroke-width':0.8,'stroke-linejoin':'round'});
+const routeG=el('g',{});
+ROUTES.forEach(r=>el('polyline',{points:r.p.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '),fill:'none',stroke:r.transit?'#3f6d80':'#7fa9ba','stroke-width':r.transit?1:1.2,'stroke-dasharray':r.transit?'1 5':'3 4'},routeG));
+const portG=el('g',{});
+Object.values(PT).forEach(([lo,la])=>el('circle',{cx:X(lo),cy:Y(la),r:2.6,fill:'#cfe3ea'},portG));
+for(const [t,lo,la,a] of [['İstanbul',28.98,41.07,'middle'],['Tekirdağ',27.5,41.03,'middle'],['Bandırma',27.97,40.3,'middle'],['Mudanya',28.88,40.32,'middle'],['Gemlik',29.15,40.40,'middle'],['Yalova',29.29,40.62,'start'],['İzmit',29.9,40.80,'end'],['Marmara Adası',27.6,40.67,'middle'],['Adalar',29.15,40.88,'start'],['Kapıdağ',27.85,40.47,'middle'],['MARMARA DENİZİ',28.2,40.74,'middle']]){
+  const e=el('text',{x:X(lo),y:Y(la),fill:t==='MARMARA DENİZİ'?'#3f7186':'#b8d2dc','font-size':t==='MARMARA DENİZİ'?15:12,'font-weight':t==='MARMARA DENİZİ'?800:700,'letter-spacing':t==='MARMARA DENİZİ'?4:0,'text-anchor':a});e.textContent=t}
+const ringG=el('g',{}),shipG=el('g',{}),focusG=el('g',{});
+const shipEls=SHIPS.map((sh,i)=>{const g=el('g',{class:'ship','data-i':i,tabindex:0,role:'button','aria-label':sh.name},shipG);
+  el('circle',{r:11,fill:'transparent'},g);const halo=el('circle',{r:9,fill:'none',stroke:'#b3a8ff','stroke-width':2.5,opacity:0},g);
+  const body=el('path',{d:'M7 0 L-5 -4.5 L-3 0 L-5 4.5 Z',stroke:'#fff','stroke-width':1.2},g);return{g,body,halo}});
+const col=v=>{v=Math.max(0,Math.min(1,v));const st=[[31,143,160],[214,178,90],[176,114,46]];const k=v<.5?0:1,f=v<.5?v*2:(v-.5)*2;const a=st[k],b=st[k+1];return`rgb(${a.map((c,i)=>Math.round(c+(b[i]-c)*f)).join(',')})`};
 
-/* ---------- "Neden uyarı?" ---------- */
-function openWhy(k,ref){done(2);let h='';
-  if(k==='warn'){const a=alerts[ref];focus=ref;
-    h=`<div class="small" style="font-weight:700">YAPAY ZEKÂ KARARI · ${dayStr(a.t)}</div><h2 style="margin:4px 0 8px">Müsilaj: ${a.name}</h2>
-    <div class="conf"><span class="big">%${Math.round(a.conf*100)}</span><span class="small">model güveni</span></div>
-    <div class="card" style="margin-top:12px"><b>Normalinden sapan gemiler</b><div class="small">Sapma = tıkanma hızı, geminin kendi 48 saatlik normaline göre kaç kat (z-skoru). 3'ün üstü anormal.</div>
-    ${a.ships.map(s=>`<div class="zrow"><span><b>${ships[s.i].name}</b></span><span class="zbar"><b style="width:${Math.min(100,s.z*8)}%"></b></span><span style="text-align:right;font-weight:800">${fmt(Math.min(99,s.z))}</span></div>`).join('')}</div>
-    <div class="card"><b>Neden müsilaj, neden çöp değil?</b><div class="small">✓ ${a.ships.length} farklı gemi · ✓ aynı bölge · ✓ 12 saat içinde · ✓ sapma birkaç saat sürüyor</div></div>
-    ${a.lead!=null?`<div class="card"><b>Uydudan ${fmt(a.lead)} gün önce</b><div class="small">Demo senaryosu: uydunun müsilajı ne zaman göreceği varsayım. Gerçek fark pilotla ölçülecek.</div></div>`:''}`}
-  else{const s=spikes[ref];
-    h=`<div class="small" style="font-weight:700">YAPAY ZEKÂ KARARI · ${dayStr(s.t)}</div><h2 style="margin:4px 0 8px">Alarm verilmedi</h2>
-    <div class="card"><b>${ships[s.i].name}: ani sıçrama</b><div class="zrow"><span>Sapma</span><span class="zbar"><b style="width:100%;background:var(--ok)"></b></span><span style="text-align:right;font-weight:800">${fmt(Math.min(99,s.z))}</span></div></div>
-    <div class="card"><b>Neden çöp?</b><div class="small">✗ Tek gemi · ✗ tek saat · ✗ çevredeki gemiler normal. Büyük ihtimalle poşet ya da çöp. Kaptana yalnız filtre hatırlatması gider.</div></div>`}
-  $('#sbox').innerHTML=h+`<button class="btn" id="sx" style="width:100%;margin-top:6px;background:var(--deep)">Kapat</button>`;$('#sheet').classList.add('on');frame();$('#sx').focus()}
-function closeWhy(){$('#sheet').classList.remove('on');focus=-1;frame()}
+const CELL=12,GX=Math.ceil(W/CELL),GY=Math.ceil(HGT/CELL);
+const cache={};
+function heat(view,t){const key=view+Math.floor(t/3);if(cache[key])return cache[key];let g='';
+ if(view==='ships'){const pts=[];for(let i=0;i<SHIPS.length;i++)for(let k=Math.max(0,t-143);k<=t;k++){const p=S[i][k];if(p.sail&&p.r!=null)pts.push([p.x,p.y,Math.max(0,Math.min(1,(p.z-1.5)/7))])}
+  const RR=9*KM;for(let gx=0;gx<GX;gx++)for(let gy=0;gy<GY;gy++){const cx=gx*CELL+CELL/2,cy=gy*CELL+CELL/2;let w=0,s=0;
+   for(const [x,y,v] of pts){const dx=x-cx;if(dx>RR||dx<-RR)continue;const dy=y-cy;if(dy>RR||dy<-RR)continue;const d=Math.hypot(dx,dy);if(d>RR)continue;const k=1-d/RR;w+=k;s+=k*v}
+   if(w>0.8){const v=s/w;g+=`<rect x="${gx*CELL}" y="${gy*CELL}" width="${CELL}" height="${CELL}" fill="${col(v)}" opacity="${(0.35+Math.min(.5,w*0.04)+v*0.2).toFixed(2)}"/>`}}}
+ else{const surf=view==='sat';
+  for(let gx=0;gx<GX;gx++)for(let gy=0;gy<GY;gy++){const cx=gx*CELL+CELL/2,cy=gy*CELL+CELL/2;const v=field(cx,cy,t,surf);
+   if(surf){if(v>0.3)g+=`<rect x="${gx*CELL}" y="${gy*CELL}" width="${CELL}" height="${CELL}" fill="#b0722e" opacity="${Math.min(.9,.4+v*.5).toFixed(2)}"/>`}
+   else if(v>0.04)g+=`<rect x="${gx*CELL}" y="${gy*CELL}" width="${CELL}" height="${CELL}" fill="${col(v)}" opacity="${Math.min(.95,.25+v*.8).toFixed(2)}"/>`}}
+ return cache[key]=g}
+const CLOUDS=[[180,110,150,55],[400,80,170,60],[620,170,170,70],[330,250,190,60],[800,120,140,55],[860,260,150,50],[90,250,130,45]];
+
+/* ============================================================
+   8. DURUM ve ARAYÜZ
+   ============================================================ */
+const $=s=>document.querySelector(s);
+let t=0,playing=false,raf=null,view='ships',storyOn=true,speed=1,sel=-1,paused=null,role=null,lastFrameT=-1;const acted={};const passed=new Set();
+const lastPass=t=>[...PASS].reverse().find(p=>p.t<=t);
+function setView(v){view=v;document.querySelectorAll('#vseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));draw()}
+function draw(){
+ const tt=Math.max(0,Math.min(T-1,Math.floor(t)));
+ $('#clock').textContent=dayStr(tt);const hod=(tt%144)/6;$('#clocks').textContent=hod>=22||hod<7?'Gece · vapurlar limanda':'Seferler sürüyor';
+ /* ısı */
+ if(view==='sat'){const lp=lastPass(tt);heatG.innerHTML=lp&&!lp.cloud?heat('sat',lp.t):'';
+   cloudG.innerHTML=lp&&lp.cloud?CLOUDS.map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#e4eaee" opacity=".88" filter="url(#soft)"/>`).join(''):'';
+   $('#viewnote').textContent=lp?`Son uydu görüntüsü: ${dayStr(lp.t)}${lp.cloud?' · bulutlu':''}`:'Uydu henüz geçmedi';}
+ else{heatG.innerHTML=heat(view,tt);cloudG.innerHTML='';$('#viewnote').textContent=view==='ships'?'Son 24 saatte gemilerin ölçtüğü':'Senaryodaki gerçek müsilaj (su altı dahil)'}
+ /* gemiler */
+ SHIPS.forEach((sh,i)=>{const p=S[i][tt],e=shipEls[i];e.g.setAttribute('transform',`translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${(p.h*180/Math.PI).toFixed(0)})`);
+  e.g.style.opacity=p.sail?1:0.45;e.body.setAttribute('fill',p.sail?col(Math.max(0,Math.min(1,(p.z-1)/6))):'#7a8d99');
+  e.halo.setAttribute('opacity',p.z>3||i===sel?1:0);e.halo.setAttribute('stroke',i===sel?'#fff':'#b3a8ff')});
+ /* uyarı halkaları */
+ ringG.innerHTML=alerts.filter(a=>a.t<=tt).map(a=>`<circle cx="${a.x}" cy="${a.y}" r="${22*KM}" fill="none" stroke="#f47b3c" stroke-width="3" stroke-dasharray="8 6"/><text x="${a.x}" y="${a.y+22*KM+15}" fill="#ffd2b8" font-size="13" font-weight="800" text-anchor="middle" paint-order="stroke" stroke="#0a2433" stroke-width="3">${a.name}</text>`).join('')
+   +spikes.filter(s=>s.t<=tt&&tt-s.t<36).map(s=>`<circle cx="${s.x}" cy="${s.y}" r="14" fill="none" stroke="#2a8f5b" stroke-width="2.5"/>`).join('');
+ focusG.innerHTML='';
+ /* zaman çizelgesi */
+ const pc=tt/(T-1)*100;$('#fill').style.width=pc+'%';$('#knob').style.left=pc+'%';
+ status(tt);ship(tt);if(cur==='feed')feed(tt);if(cur==='ai')pipe(tt);roleCard(tt);
+}
+/* durum kartı */
+function status(tt){const al=alerts.filter(a=>a.t<=tt),a=al[al.length-1],sail=SHIPS.filter((s,i)=>S[i][tt].sail).length;
+ const ic=(c,p)=>`<div class="ic" style="background:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${p}</svg></div>`;
+ $('#status').innerHTML=a?`${ic('var(--warn)',IC.warn)}<div><b>${al.length>1?al.length+' bölgede müsilaj':'Müsilaj uyarısı'}</b><span class="small">${al.map(x=>x.name).join(' · ')} · güven %${Math.round(a.conf*100)}</span><br><button class="btn ghost" style="height:30px;font-size:12px;margin-top:6px" data-why="${alerts.indexOf(a)}">Neden? Yapay zekânın gerekçesi ›</button></div>`
+  :`${ic('var(--ok)',IC.ok)}<div><b>Deniz temiz görünüyor</b><span class="small">${sail} gemi seferde ölçüyor${sail?'':' · gece, vapurlar limanda'}</span></div>`}
+/* gemi kartı */
+function ship(tt){const c=$('#shipcard');if(sel<0){c.hidden=true;return}c.hidden=false;const sh=SHIPS[sel],r=ROUTES[sh.ri],p=S[sel][tt];
+ const st=!p.sail?['Limanda · ölçüm yok','p-off']:p.z>3?['Normalinden hızlı tıkanıyor','p-ai']:p.f>=REMIND?['Filtreyi temizle','p-bad']:['Normal','p-ok'];
+ const A=S[sel].slice(Math.max(0,tt-143),tt+1),pts=A.map((q,k)=>q.dp==null?null:[k/143*240,44-((q.dp-DP0)/DPS)*60]);
+ let d='',pen=false;pts.forEach(q=>{if(!q){pen=false;return}d+=(pen?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)+' ';pen=true});
+ const dp=p.dp??(DP0+DPS*p.f);
+ c.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><h3>${sh.name}</h3><span class="small">${r.name} · ${r.kind}</span></div><button class="btn ghost" style="height:30px;width:30px;padding:0;justify-content:center" id="shx" aria-label="Kapat">✕</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:end;margin-top:8px"><div><div class="small">Filtre basınç farkı</div><div class="big">${Math.round(dp)} <span style="font-size:14px">mbar</span></div></div><span class="pill ${st[1]}">${st[0]}</span></div>
+  <div class="gauge"><b style="left:${Math.min(100,p.f*100)}%"></b></div><div class="gl"><span>temiz</span><span>%45 temizle</span><span>%60 motor yavaşlar</span></div>
+  <svg viewBox="0 0 240 46" style="width:100%;height:46px;margin-top:8px" preserveAspectRatio="none"><line x1="0" x2="240" y1="${44-REMIND*60}" y2="${44-REMIND*60}" stroke="#f47b3c" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="#0d6c84" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+  <div class="small">Son 24 saat · boşluklar: limanda</div>`;
+ $('#shx').onclick=()=>{sel=-1;draw()}}
+/* olay akışı */
+function feed(tt){const ev=EV.filter(e=>e.t<=tt&&e.k!=='end'&&e.k!=='start').reverse();
+ $('#feed').innerHTML=ev.length?ev.map(e=>{const cl=e.k==='warn'||e.k==='ok';const tag=cl?'button':'div';
+  return`<${tag} class="post" ${cl?`data-k="${e.k}" data-ref="${e.ref}"`:''}><div class="av" style="background:${COL[e.k]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${IC[e.k]}</svg></div><div><b>${e.log||e.ttl}</b><p>${dayStr(e.t)}</p></div>${cl?'<span class="why">Neden? ›</span>':'<span></span>'}</${tag}>`}).join('')
+  :'<div class="card small" style="text-align:center">Henüz olay yok. Oynat\'a bas.</div>'}
+function pipe(tt){const n=SHIPS.reduce((s,sh,i)=>s+S[i].slice(0,tt+1).filter(p=>p.sail).length,0),an=SHIPS.filter((s,i)=>S[i][tt].z>3).length;
+ const row=(k,c,a,b,v)=>`<div class="pstep"><div class="pnum" style="background:${c}">${k}</div><div><b style="font-size:13px">${a}</b><div class="small">${b}</div></div><div class="pval">${v}</div></div>`;
+ $('#pipe').innerHTML=row(1,'var(--deep)','Ölçüm','10 dakikada bir, seferdeki her gemiden',n.toLocaleString('tr-TR'))+row(2,'var(--ai)','Normalinden sapan gemi','şu an',an)
+  +row(3,'var(--ai)','Tek gemi sıçraması','poşet/çöp sayıldı, alarm yok',spikes.filter(s=>s.t<=tt).length)+row(4,'var(--warn)','Müsilaj uyarısı','2+ gemi, 20 km, 12 saat',alerts.filter(a=>a.t<=tt).length)}
+/* rol */
+function roleCard(tt){if(!role){$('#act').hidden=true;return}$('#act').hidden=false;const al=alerts.filter(a=>a.t<=tt);let T_,S_,B,key;
+ if(role==='bel'){const a=al[al.length-1];if(a){T_=`${a.name}: toplama ekibini gönder`;S_=`Müsilaj yüzeye çıkmadan · güven %${Math.round(a.conf*100)}`;B='Ekibi yönlendir';key='b'+alerts.indexOf(a)}else{T_='Ekip beklemede';S_='Gemiler normal ölçüyor'}}
+ if(role==='kap'){let best=-1,bv=0;SHIPS.forEach((s,i)=>{const p=S[i][tt];if(p.f>bv){bv=p.f;best=i}});
+  if(bv>=0.35){T_=`${SHIPS[best].name}: filtreyi temizle`;S_=`Filtre %${Math.round(bv*100)} dolu · %60'ta motor yavaşlar`;B='Temizledim';key='k'+best+'_'+Math.floor(tt/36)}else{T_='Bütün filtreler normal';S_='Bir sonraki kontrol iskelede'}}
+ if(role==='bal'){const z=[...new Set(al.map(a=>a.name))];if(z.length){T_=`${z.join(' ve ')}: ağ atma`;S_='Diğer bölgeler temiz görünüyor';B='Anladım';key='l'+z.length}else{T_='Bütün bölgeler temiz';S_='Ağ atmaya uygun'}}
+ $('#actT').textContent=T_;$('#actS').textContent=S_;const b=$('#actB');b.hidden=!B;if(B){b.textContent=acted[key]?'✓ Tamam':B;b.classList.toggle('done',!!acted[key]);b.dataset.key=key}}
+
+/* zaman çizelgesi işaretleri */
+$('#days').innerHTML=[...Array(10)].map((_,d)=>`<span>G${d+1}</span>`).join('');
+let lastL=-9,lane=0;
+$('#marks').innerHTML=EV.filter(e=>['warn','ok','sat','cloud','form'].includes(e.k)).map(e=>{const L=e.t/(T-1)*100;lane=L-lastL<2.6?(lane+1)%2:0;lastL=L;return`<span class="mk" title="${e.ttl}" style="left:${L}%;top:${lane?-18:0}px;background:${COL[e.k]}" data-t="${e.t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">${IC[e.k]}</svg></span>`}).join('');
+
+/* altyazı */
+function showCaption(e){const c=$('#caption');c.classList.remove('live');void c.offsetWidth;c.classList.add('live');
+ if(e.k==='end'){return summary()}
+ c.innerHTML=`<div class="ic" style="background:${COL[e.k]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${IC[e.k]}</svg></div><div><b>${e.ttl}</b><p>${e.txt}</p></div><div class="acts">${e.k==='warn'||e.k==='ok'?`<button class="btn dark" data-why2="${e.k}:${e.ref}">Neden?</button>`:''}<button class="btn" id="cont"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Devam</button></div>`;
+ $('#cont').onclick=resume;const w=c.querySelector('[data-why2]');if(w)w.onclick=()=>{const [k,r]=w.dataset.why2.split(':');openWhy(k,+r)}}
+function info(e){const c=$('#caption');c.classList.remove('live');
+ c.innerHTML=`<div class="ic" style="background:${COL[e.k]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${IC[e.k]}</svg></div><div><b>${e.ttl}</b><p>${dayStr(e.t)} · ${e.txt}</p></div><div class="acts">${e.k==='warn'||e.k==='ok'?`<button class="btn dark" data-why2="${e.k}:${e.ref}">Neden?</button>`:''}</div>`;
+ const w=c.querySelector('[data-why2]');if(w)w.onclick=()=>{const [k,r]=w.dataset.why2.split(':');openWhy(k,+r)}}
+function hideCaption(){const c=$('#caption');c.classList.remove('live');const cont=c.querySelector('#cont');if(cont)cont.remove();const w=c.querySelector('[data-why2]');if(w&&!paused)w.remove()}
+function resume(){hideCaption();if(paused){paused=null;setView('ships')}play(true)}
+
+/* oynatma */
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const DUR=48000;   /* 1× hızda 10 gün ≈ 48 sn */
+function setPlay(on){playing=on;$('#play').innerHTML=on?PAUSE:PLAY;$('#play').setAttribute('aria-label',on?'Duraklat':'Oynat')}
+let last=0;
+function loop(n){if(!playing)return;const dt=n-last;last=n;const prev=t;t=Math.min(T-1,t+dt/DUR*T*speed);
+ if(storyOn){const e=EV.find(e=>e.stop&&!passed.has(e)&&e.t>prev&&e.t<=t);
+  if(e){passed.add(e);t=e.t;setPlay(false);paused=e;if(e.view)setView(e.view);else draw();showCaption(e);return}}
+ const crossed=EV.filter(e=>e.t>prev&&e.t<=t&&e.k!=='end'&&e.k!=='start');if(crossed.length)info(crossed[crossed.length-1]);
+ draw();if(t>=T-1){setPlay(false);summary();return}raf=requestAnimationFrame(loop)}
+function play(force){if(playing&&!force){setPlay(false);cancelAnimationFrame(raf);return}
+ if(t>=T-1){t=42;passed.clear();EV.forEach(x=>{if(x.k==='start')passed.add(x)})}hideCaption();setPlay(true);last=performance.now();raf=requestAnimationFrame(loop)}
+$('#play').onclick=()=>play();
+$('#startBtn').onclick=()=>{$('#intro').hidden=true;document.querySelector('.mtop').hidden=false;t=42;passed.clear();const e=EV[0];passed.add(e);paused=e;draw();showCaption(e)};
+$('#story').onclick=e=>{storyOn=!storyOn;e.currentTarget.classList.toggle('on',storyOn);e.currentTarget.setAttribute('aria-pressed',storyOn)};
+$('#speed').onclick=e=>{speed=speed===1?3:1;e.currentTarget.textContent=speed+'×'};
+$('#tl').addEventListener('click',e=>{const r=$('#tl').getBoundingClientRect(),mk=e.target.closest('.mk');t=mk?+mk.dataset.t:Math.max(0,Math.min(T-1,(e.clientX-r.left)/r.width*(T-1)));
+ EV.forEach(x=>{if(x.t<t)passed.add(x);else passed.delete(x)});hideCaption();paused=null;$('#intro').hidden=true;document.querySelector('.mtop').hidden=false;
+ if(mk){const ev=EV.find(x=>x.t===+mk.dataset.t);if(ev){passed.add(ev);if(ev.view)setView(ev.view);showCaption(ev);setPlay(false);cancelAnimationFrame(raf);paused=ev}}draw()});
+document.querySelectorAll('#vseg button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+shipG.addEventListener('click',e=>{const g=e.target.closest('.ship');if(g){sel=+g.dataset.i;draw()}});
+shipG.addEventListener('keydown',e=>{if(e.key==='Enter'){const g=e.target.closest('.ship');if(g){sel=+g.dataset.i;draw()}}});
+let cur='feed';document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=b.dataset.p;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+cur));draw()});
+$('#roles').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;role=role===b.dataset.r?null:b.dataset.r;document.querySelectorAll('#roles .chip').forEach(x=>x.classList.toggle('on',x.dataset.r===role));draw()});
+$('#actB').onclick=e=>{acted[e.currentTarget.dataset.key]=true;draw()};
 $('#feed').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)openWhy(b.dataset.k,+b.dataset.ref)});
-$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.id==='sx')closeWhy()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('on'))closeWhy()});
+$('#status').addEventListener('click',e=>{const b=e.target.closest('[data-why]');if(b)openWhy('warn',+b.dataset.why)});
 
-/* ---------- oynat ---------- */
-const D=20000,PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
-let playing=false;
-function setBtn(on){playing=on;$('#play').innerHTML=on?PAUSE:PLAY;$('#play').setAttribute('aria-label',on?'Duraklat':'10 günü oynat')}
-function play(){done(1);if(playing){cancelAnimationFrame(raf);setBtn(false);return}
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){prog=1;frame();return}
-  const from=prog>=1?0:prog;lastH=-1;const t0=performance.now()-from*D;setBtn(true);
-  const st=n=>{prog=Math.max(0,Math.min(1,(n-t0)/D));frame();if(prog<1)raf=requestAnimationFrame(st);else setBtn(false)};
-  raf=requestAnimationFrame(st)}
-$('#play').addEventListener('click',play);
+/* "Neden?" */
+function openWhy(k,ref){let h='';
+ if(k==='warn'){const a=alerts[ref];
+  h=`<div class="small" style="font-weight:800">YAPAY ZEKÂ KARARI · ${dayStr(a.t)}</div><h2 style="margin:4px 0 6px">Müsilaj: ${a.name}</h2>
+  <div style="display:flex;align-items:baseline;gap:8px"><span class="big" style="color:var(--ai);font-size:40px">%${Math.round(a.conf*100)}</span><span class="small">model güveni</span></div>
+  <div class="card" style="margin-top:10px"><b>Normalinden sapan gemiler</b><div class="small">Tıkanma hızı, geminin kendi 48 saatlik normaline göre kaç kat (z-skoru). 3'ün üstü anormal.</div>
+  ${a.ships.map(s=>`<div class="zrow"><b>${SHIPS[s.i].name}</b><span class="zbar"><b style="width:${Math.min(100,s.z*7)}%"></b></span><span style="text-align:right;font-weight:800">${fmt(Math.min(99,s.z))}</span></div>`).join('')}</div>
+  <div class="card" style="margin-top:10px"><b>Neden müsilaj, neden çöp değil?</b><div class="small" style="margin-top:4px">✓ ${a.ships.length} farklı gemi · ✓ 20 km içinde · ✓ 12 saat içinde · ✓ sapma saatlerce sürüyor</div></div>
+  ${a.lead!=null?`<div class="card" style="margin-top:10px"><b>Uydudan ${fmt(a.lead)} gün önce</b><div class="small">Senaryo varsayımı: müsilaj yaklaşık 3 gün sonra yüzeye çıkar, bazı uydu geçişleri bulutlu. Gerçek fark pilotla ölçülecek.</div></div>`:''}`}
+ else{const s=spikes[ref];
+  h=`<div class="small" style="font-weight:800">YAPAY ZEKÂ KARARI · ${dayStr(s.t)}</div><h2 style="margin:4px 0 6px">Alarm verilmedi</h2>
+  <div class="card"><b>${SHIPS[s.i].name}: basınç bir anda +${Math.round(s.jump)} mbar</b><div class="small" style="margin-top:4px">✗ Tek gemi · ✗ tek an, sonra eğim normal · ✗ 20 km içindeki gemiler normal</div></div>
+  <div class="card" style="margin-top:10px"><b>Sonuç: büyük ihtimalle poşet ya da çöp</b><div class="small" style="margin-top:4px">Kaptana yalnız filtre hatırlatması gider. Müsilaj alarmı yok.</div></div>`}
+ $('#sbox').innerHTML=h+`<button class="btn dark" id="sx" style="width:100%;margin-top:14px;justify-content:center">Kapat</button>`;$('#sheet').classList.add('on');$('#sx').focus()}
+function closeSheet(){$('#sheet').classList.remove('on')}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.id==='sx'||e.target.dataset.close!=null)closeSheet();if(e.target.dataset.go){closeSheet();document.querySelector(`.tab[data-p="${e.target.dataset.go}"]`).click()}
+ if(e.target.id==='again'){closeSheet();t=42;passed.clear();EV.forEach(x=>{if(x.k==='start')passed.add(x)});setView('ships');play(true)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 
-/* ---------- etki ve finans ---------- */
+/* özet */
 const leads=alerts.map(a=>a.lead).filter(v=>v!=null);
-$('#k-lead').textContent=leads.length?`${fmt(Math.min(...leads))}–${fmt(Math.max(...leads))} gün önce`:'–';
-$('#k-slow').textContent=`${(Math.max(0,slowN-slowS)).toLocaleString('tr-TR')} gemi·saat`;
-$('#k-slow2').textContent=`motor yavaşlaması önlendi · günde bir temizliğe göre, ${ships.length} gemi, 10 gün`;
-function fin(){const n=+$('#i-n').value,k=+$('#i-k').value,b=+$('#i-b').value;
-  $('#o-n').textContent=n;$('#o-k').textContent=tl(k);$('#o-b').textContent=tl(b);
-  const kur=n*k,yil=n*b;$('#o-kur').textContent=tl(kur);$('#o-yil').textContent=tl(yil);
-  $('#o-cmp').innerHTML=`Kurulum, 2021'de balıkçılara ödenen tek seferlik desteğin <b>%${fmt(kur/8.2e6*100)}</b>'i kadar.`}
-['#i-n','#i-k','#i-b'].forEach(s=>$(s).addEventListener('input',fin));$('#i-n').value=ships.length;fin();
+const saved=Math.max(0,slowBase-slowSys);
+function summary(){
+ $('#sbox').innerHTML=`<div class="small" style="font-weight:800">10 GÜNÜN ÖZETİ · SENARYO</div><h2 style="margin:4px 0 0">Gemiler müsilajı uydudan önce gördü.</h2>
+ <div class="kpis">
+  <div class="card"><div class="big" style="color:var(--warn)">${alerts.length}</div><div class="small">müsilaj bölgesi bulundu</div></div>
+  <div class="card"><div class="big" style="color:var(--ai)">${leads.length?fmt(Math.min(...leads))+'–'+fmt(Math.max(...leads)):'–'} gün</div><div class="small">uydudan önce</div></div>
+  <div class="card"><div class="big" style="color:var(--ok)">${spikes.length}</div><div class="small">yanlış alarm engellendi</div></div>
+  <div class="card"><div class="big" style="color:var(--deep)">${Math.round(saved)} saat</div><div class="small">motor yavaşlaması önlendi*</div></div>
+ </div>
+ <div class="note">* Sensörsüz, her gece filtre temizliğine göre; 17 gemi, 10 gün. Uyarı süresi senaryo varsayımına bağlıdır, pilotla ölçülecek.</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" data-go="impact">Etkiyi gör</button><button class="btn dark" data-go="fin">Maliyeti gör</button><button class="btn ghost" id="again">Tekrar izle</button></div>`;
+ $('#sheet').classList.add('on')}
+$('#simkpi').innerHTML=`<div class="card"><div class="small">Uydudan önce uyarı*</div><div class="big" style="color:var(--ai);font-size:22px">${leads.length?fmt(Math.min(...leads))+'–'+fmt(Math.max(...leads)):'–'} gün</div></div><div class="card"><div class="small">Motor yavaşlaması önlendi*</div><div class="big" style="color:var(--deep);font-size:22px">${Math.round(saved)} saat</div></div><div class="note" style="grid-column:1/-1">* Demo senaryosu, 17 gemi, 10 gün. Pilotla ölçülecek.</div>`;
 
-/* ---------- hikâyeler ---------- */
-const IC={
- sorun:'<path d="M2 16c2 0 2-2 5-2s3 2 5 2 2-2 5-2 3 2 5 2"/><path d="M12 3l4 7H8z"/>',
- fikir:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>',
- ai:'<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
- uydu:'<path d="M4 20l5-5M13 4l7 7-4 4-7-7zM9 11l4 4"/>',
- etki:'<path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/>',
- para:'<circle cx="12" cy="12" r="9"/><path d="M15 9a3 3 0 0 0-3-1c-2 0-3 1-3 2s1 2 3 2 3 1 3 2-1 2-3 2a3 3 0 0 1-3-1M12 6v2M12 16v2"/>'};
-const ill=(k,c='#22b8c9')=>`<svg class="ill" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.4">${IC[k]}</svg>`;
-const ST=[
- {k:'sorun',l:'Sorun',html:`<div class="hero">2021</div><h2>Müsilaj Marmara'yı kapladı</h2><p>Balık satışı %70 düştü.</p><span class="src">Kaynak: Bianet / The Atlantic</span>`},
- {k:'fikir',l:'Fikir',html:`${ill('fikir')}<h2>Her vapur bir sensör</h2><p>Müsilaj soğutma filtresini tıkar. Biz bunu ölçeriz.</p>`},
- {k:'ai',l:'Yapay zekâ',html:`${ill('ai','#b3a8ff')}<h2>Her geminin normalini öğrenir</h2><p>Birden çok gemi birlikte saparsa müsilaj. Tek gemi saparsa çöp.</p>`},
- {k:'uydu',l:'Uydu',html:`${ill('uydu','#a99bff')}<h2>Bulutta uydu kör</h2><p>Gemi her gün, her havada ölçer.</p>`},
- {k:'etki',l:'Etki',html:`<div class="hero">${leads.length?fmt(Math.max(...leads)):'–'} gün</div><h2>daha erken uyarı</h2><p>Ekip müsilaj yayılmadan gider.</p><span class="src">Demo senaryosu</span>`},
- {k:'para',l:'Maliyet',html:`${ill('para','#fb8c4c')}<h2>Gemi zaten var</h2><p>Gemiye yalnız küçük bir sensör kutusu eklenir.</p>`}];
-$('#stories').innerHTML=ST.map((s,i)=>`<button class="story" data-i="${i}"><span class="ring" id="ring${i}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${IC[s.k]}</svg></i></span>${s.l}</button>`).join('');
-let si=0,stT=null,stStart=0;const SD=4500;
-$('#bars').innerHTML=ST.map(()=>'<i><b></b></i>').join('');
-function openStory(i){si=i;$('#ov').classList.add('on');renderStory()}
-function renderStory(){$('#ring'+si).classList.add('seen');$('#slide').innerHTML=ST[si].html;$('#ovt').textContent=ST[si].l;
-  document.querySelectorAll('#bars b').forEach((b,j)=>{b.style.width=j<si?'100%':'0%'});
-  cancelAnimationFrame(stT);stStart=performance.now();const bar=document.querySelectorAll('#bars b')[si];
-  const tick=n=>{const f=Math.max(0,Math.min(1,(n-stStart)/SD));bar.style.width=(f*100)+'%';if(f<1)stT=requestAnimationFrame(tick);else next()};
-  stT=requestAnimationFrame(tick)}
-function next(){if(si<ST.length-1){si++;renderStory()}else closeStory()}
-function prev(){if(si>0)si--;renderStory()}
-function closeStory(){cancelAnimationFrame(stT);$('#ov').classList.remove('on')}
-$('#stories').addEventListener('click',e=>{const b=e.target.closest('.story');if(b)openStory(+b.dataset.i)});
-$('#tr').addEventListener('click',next);$('#tl').addEventListener('click',prev);$('#ovx').addEventListener('click',closeStory);
-document.addEventListener('keydown',e=>{if(!$('#ov').classList.contains('on'))return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();if(e.key==='Escape')closeStory()});
+/* maliyet */
+const tl=v=>v>=1e6?`${fmt(v/1e6)} mn TL`:v>=1e5?`${fmt(v/1000)} bin TL`:`${Math.round(v).toLocaleString('tr-TR')} TL`;
+function fin(){const n=+$('#i-n').value,k=+$('#i-k').value,b=+$('#i-b').value;$('#o-n').textContent=n;$('#o-k').textContent=tl(k);$('#o-b').textContent=tl(b);
+ $('#o-kur').textContent=tl(n*k);$('#o-yil').textContent=tl(n*b);$('#o-cmp').innerHTML=`Kurulum, 2021'de balıkçılara ödenen 8,2 milyon TL'lik desteğin <b>%${fmt(n*k/8.2e6*100)}</b>'i kadar.`}
+['#i-n','#i-k','#i-b'].forEach(s=>$(s).addEventListener('input',fin));fin();
 
-frame();
-window.__G={alerts:alerts.map(a=>({name:a.name,t:a.t,n:a.ships.length,conf:a.conf,lead:a.lead})),spikes:spikes.map(s=>[ships[s.i].name,s.t,s.z]),slowN,slowS,ships:ships.length};
+t=7*6;draw();
+window.__G={alerts:alerts.map(a=>({name:a.name,t:a.t,day:dayStr(a.t),n:a.ships.map(s=>SHIPS[s.i].name),conf:+a.conf.toFixed(2),lead:a.lead,blob:a.blob})),spikes:spikes.map(s=>[SHIPS[s.i].name,dayStr(s.t)]),formT:formT.map(dayStr),satFirst:satFirst.map(v=>v==null?null:dayStr(v)),slowSys,slowBase,cleansSys,routesKm:ROUTES.map(r=>[r.name,+r.km.toFixed(1)])};
 }
 </script>
 </body>
