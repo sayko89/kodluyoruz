@@ -21,6 +21,7 @@ for sid in deck['order']:
     s = re.sub(r'<x-embed style="([^"]*)">(.*?)</x-embed>',
                lambda m: '<iframe class="emb" title="Canlı simülasyon" style="border:0;' + m.group(1) +
                '" srcdoc="' + html.escape(m.group(2)) + '"></iframe>', s, flags=re.S)
+    s = re.sub(r'\s*<aside>.*?</aside>', '', s, flags=re.S)
     slides.append(s)
 tpl = '<template id="T">' + '\n'.join(slides) + '</template>'
 page = f'''<!doctype html><html lang="tr"><head><meta charset="utf-8">
@@ -46,9 +47,8 @@ body:hover #bar,#bar.on{{opacity:1}}
 #notes.on{{display:block}}
 </style></head><body>
 <div id="prog"></div><div id="stage"></div>
-<div id="notes"></div>
 <div id="bar"><button id="prev" aria-label="Önceki">◀</button><span id="cnt"></span><button id="next" aria-label="Sonraki">▶</button>
-<span class="sp"></span><button id="nb">Notlar (N)</button><button id="fs">Tam ekran (F)</button>
+<span class="sp"></span><button id="fs">Tam ekran (F)</button>
 <a href="../" target="_blank" rel="noopener">Canlı demo ↗</a></div>
 {tpl}
 <script>
@@ -59,20 +59,18 @@ function count(el){{const t=el.textContent.trim();if(!/^\\d+$/.test(t))return;co
  (function f(now){{const p=Math.min(1,(now-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(f)}})(t0)}}
 function show(){{const s=T.querySelectorAll('section')[i].cloneNode(true);st.replaceChildren(s);
  s.querySelectorAll('.n').forEach(count);
- const a=s.querySelector('aside');document.getElementById('notes').textContent=a?a.textContent:'';
  document.getElementById('cnt').textContent=(i+1)+' / '+N;document.getElementById('prog').style.width=((i+1)/N*100)+'%';
  history.replaceState(null,'','#'+(i+1))}}
 function go(d){{const j=Math.max(0,Math.min(N-1,i+d));if(j!==i){{i=j;show()}}}}
 addEventListener('keydown',e=>{{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){{e.preventDefault();go(1)}}
  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){{e.preventDefault();go(-1)}}
  else if(e.key==='Home'){{i=0;show()}}else if(e.key==='End'){{i=N-1;show()}}
- else if(e.key==='f'||e.key==='F')fsT();else if(e.key==='n'||e.key==='N')document.getElementById('notes').classList.toggle('on')}});
+ else if(e.key==='f'||e.key==='F')fsT()}});
 function fsT(){{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{{}})}}
 st.addEventListener('click',e=>{{if(e.target.closest('a'))return;go(e.clientX>innerWidth/3?1:-1)}});
 let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{{passive:true}});
 addEventListener('touchend',e=>{{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null}});
 document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
-document.getElementById('nb').onclick=()=>document.getElementById('notes').classList.toggle('on');
 document.getElementById('fs').onclick=fsT;
 addEventListener('resize',fit);fit();show();
 </script></body></html>'''

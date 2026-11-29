@@ -6,7 +6,7 @@
 
 **Canlı demo:** https://sayko89.github.io/kodluyoruz/
 
-**Sunum:** https://sayko89.github.io/kodluyoruz/sunum/ (11 sayfa, animasyonlu; ok tuşlarıyla ilerler, F tam ekran, N konuşma notları)
+**Sunum:** https://sayko89.github.io/kodluyoruz/sunum/ (11 sayfa, animasyonlu; ok tuşlarıyla ilerler, F tam ekran)
 **Etkinlik:** IBM x Kodluyoruz Sürdürülebilirlik Hackathonu · Konu 8: Deniz ve Okyanusların Korunması, Deniz Kirliliğiyle Mücadele
 
 > Bu repo bir **proje fikri ve tarayıcı simülasyonudur**. Gemi ölçümleri, balıkçı bildirimleri ve müsilaj bölgeleri senaryodan gelir, gerçek ölçüm değildir.
