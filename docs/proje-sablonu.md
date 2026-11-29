@@ -4,7 +4,9 @@
 
 ## Takım Üyeleri
 
-[İsim Soyisim (Takım Lideri)], [İsim Soyisim], [İsim Soyisim], [İsim Soyisim], [İsim Soyisim]
+**Takım:** Periapsis
+
+Safiye Özkan (Takım Lideri), Emir Metin, Uğur Furkan Yeşil
 
 ## Konu ve Proje Adı
 
@@ -12,92 +14,119 @@
 
 **Proje Adı:** Vapurgöz — Vapurlardan Yapay Zekâ Destekli Müsilaj Erken Uyarı Ağı
 
+*Her vapur, Marmara'nın gözü.*
+
 ## Problem / Fırsat
 
-**Bugün:** 16–18 Kasım 2026'da Gemlik Körfezi'nde müsilaj 5–30 metre derinlikte görüntülendi. Onu uydu değil dalgıçlar buldu; Gemlik'teki balıkçılar "ağ atamıyoruz" diyor. Müsilaj sonbaharda derinde başlıyor, kış boyunca orada kalıyor ve ancak ilkbahar-yazda yüzeye çıkabiliyor. Yani en tehlikeli dönemde görünmüyor.
+**Bugün:** 16–18 Kasım 2026'da Gemlik Körfezi'nde müsilaj 5–30 metre derinlikte görüntülendi. Yoğun tabaka 10 metrenin altında. Onu uydu değil dalgıçlar buldu; balıkçılar ağlarına balık yerine müsilaj çektiklerini anlatıyor. [1][2] Müsilaj sonbaharda 8–18 m'de oluşuyor, kış boyunca derinde kalıyor ve ancak ilkbahar-yazda yüzeye çıkabiliyor. Yani en tehlikeli dönemde görünmüyor.
 
+**Problemin bedeli (kanıtlar):**
 
-2021'de Marmara'yı kaplayan müsilaj, denizi, balıkçıyı ve gemiyi birlikte vurdu:
+- **Balıkçılar:** 2021'de 3.447 balıkçı destek için başvurdu, yaklaşık 8,2 milyon TL ödendi. [3] Müsilaj dönemlerinde balıkçının geliri %55 düştü, gideri %276 arttı; 2025 sezonu için 500 milyon TL kayıp beklendi. [4] Balık satışları %70 düştü. [5]
+- **Ekosistem:** Müsilaj sonrası Marmara'da balık türü çeşitliliği yaklaşık %25 azaldı. [6]
+- **Gemiler:** Müsilaj soğutma suyu filtrelerini tıkıyor; filtre %60 tıkandığında ana makine yavaşlama moduna geçiyor. [7] İTÜ'nün TÜBİTAK 1001 projesi tıkanmayı doğruladı; uzmanlar kaza riski konusunda uyarıyor. [8][9]
+- **Kamu:** İleri arıtma iş planlarının 169'undan yalnız 42'si tamamlandı; izleme istasyonları 91'den 150'ye çıktı ama sabit noktada ve seyrek ölçüyor. [10]
 
-- **Ekosistem:** 2021 sonrasında Marmara'da balık türü çeşitliliği yaklaşık %25 azaldı; midyelerin yaklaşık %30'u zarar gördü.
-- **Balıkçılar:** 2021'de 3.447 balıkçı destek için başvurdu ve yaklaşık 8,2 milyon TL ödendi. Müsilaj dönemlerinde balıkçının gelir kaybı %55, gider artışı %276. 2025 sezonunda balıkçılar 500 milyon TL kayıp beklediğini söyledi.
-- **Gemiler:** Müsilaj soğutma suyu filtrelerini tıkıyor. Bir vaka çalışmasına göre filtre %60 tıkandığında ana makine yavaşlama moduna geçiyor.
+**Ölçüm boşluğu:** Uydular yalnız yüzeyi görüyor ve bulutta kör. Sabit istasyonlar seyrek. Uzmanlar Marmara için müsilaj erken uyarı sistemi kurulması gerektiğini söylüyor. [11] Oysa her gün aynı rotalardan geçen onlarca vapur var ve bu vapurların filtreleri müsilaja zaten tepki veriyor.
 
-**Ölçüm boşluğu:** Uydular yalnız yüzeyi görüyor ve bulutta kör. Müsilaj ise yüzeye çıkmadan önce su içinde yoğunlaşıyor. Marmara'yı sürekli izlemek pahalı; oysa her gün aynı rotalardan geçen onlarca vapur var ve bu vapurların filtreleri müsilaja zaten tepki veriyor.
-
-**Neden önemli:** Müsilajın üç tetikleyicisi var: yüksek deniz sıcaklığı, durgun deniz ve azot-fosfor kirlilik yükü. Bunlardan kontrol edilebilen tek tetikleyici kirlilik yükü. Kirlilik yükünü azaltmak için de müsilajın nerede ve ne zaman başladığını bilmek gerekiyor.
-
-**Hedef müşteriler:** Feribot ve vapur işletmeleri (İDO ~50 gemi, Şehir Hatları 28, BUDO 5), belediyeler ve Bakanlık, balıkçı kooperatifleri (yalnız İstanbul'da 48 kooperatif, 2.698 tekne), araştırma kurumları. Ayrıntı: [is-modeli.md](is-modeli.md).
+**Neden önemli:** Müsilajın üç tetikleyicisi var: yüksek deniz sıcaklığı, durgun deniz ve azot-fosfor kirlilik yükü. [12] Kontrol edilebilen tek tetikleyici kirlilik yükü. Onu azaltmak için de müsilajın nerede ve ne zaman başladığını bilmek gerekiyor.
 
 ## Proje Özeti
 
-Vapurgöz, vapurların motor soğutma suyu filtresine takılan ucuz bir basınç farkı sensörüyle Marmara'daki her vapuru bir müsilaj ölçüm noktasına çevirir. Yapay zekâ her geminin kendi normal tıkanma davranışını öğrenir. Aynı bölgede birden çok gemi birlikte normalinden saparsa müsilaj uyarısı verir, tek gemideki ani sıçramayı çöp sayıp alarm vermez. Sonuçlar saat saat güncellenen bir haritada ve her kullanıcıya tek bir öneri olarak sunulur.
+Vapurgöz, vapurların motor soğutma suyu filtresine takılan ucuz bir basınç farkı sensörüyle Marmara'daki her vapuru bir müsilaj ölçüm noktasına çevirir. Balıkçılar da ağlarına müsilaj geldiğinde tek tuşla bildirir. Yapay zekâ bu iki kaynağı birleştirir: aynı bölgede birden çok gemi normalinden saparsa müsilaj uyarısı verir, tek gemideki ani sıçramayı çöp sayıp alarm vermez. Sonuç, saat saat güncellenen bir harita ve her kullanıcıya tek bir öneridir.
 
 **Hedef kitle ve ihtiyaçları:**
 
-- **Belediyeler ve çevre kurumları:** Toplama ekiplerini müsilaj yayılmadan doğru bölgeye göndermek; müsilajın başladığı yeri kara kaynaklarıyla (atıksu deşarjı, nehir ağzı) eşleştirmek.
-- **Vapur ve feribot işletmeleri, kaptanlar:** Filtreyi motor yavaşlamadan önce temizlemek; arıza ve sefer iptalini azaltmak.
-- **Balıkçılar:** Ağ atmadan önce hangi bölgenin riskli olduğunu bilmek.
-- **Üniversiteler:** Sürekli, ucuz deniz verisi.
+| Kim | İhtiyacı | Vapurgöz ne veriyor |
+|---|---|---|
+| Feribot ve vapur işletmeleri, kaptanlar (İDO ~50, Şehir Hatları 28, BUDO 5 gemi) [13] | Makine yavaşlamadan filtreyi temizlemek; arıza ve sefer iptalini azaltmak | Gemi başına tıkanma uyarısı, "%45'te temizle" hatırlatması, bakım raporu |
+| Belediyeler, Çevre, Şehircilik ve İklim Değişikliği Bakanlığı | Müsilajı basından önce bilmek, toplama ekibini doğru yere göndermek, kaynağı bulmak | Bölge uyarısı, güven skoru, "Neden?" gerekçesi, tekrar eden noktaların haritası |
+| Balıkçılar ve kooperatifler (İstanbul'da 48 kooperatif, 3.716 balıkçı, 2.698 tekne) [14] | Ağı müsilajlı yere atıp mazot yakmamak | Ücretsiz uygulama: "bugün buraya ağ atma" uyarısı |
+| Üniversiteler, araştırmacılar | Sürekli ve ucuz deniz verisi | Konumlu ölçüm arşivi |
+
+Ayrıntılı müşteri analizi, görüşme soruları ve kullanım senaryoları: [is-modeli.md](is-modeli.md).
 
 ## Çözüm Önerisi
 
-1. **Ölç:** Filtrenin giriş ve çıkışı arasındaki basınç farkı sürekli ölçülür. Konum, gemilerin zaten yayınladığı AIS verisinden gelir.
-2. **Gemi başına anomali (yapay zekâ):** Her geminin tıkanma hızı, kendi son 48 saatlik normaline göre değerlendirilir. Sabit eşik kullanılmaz, çünkü her geminin filtresi, rotası ve bakımı farklıdır.
-3. **Gemiler arası kümeleme (yapay zekâ):** 12 saat içinde, birbirine yakın en az iki gemi birlikte ve birkaç saat boyunca saparsa müsilaj uyarısı verilir. Tek gemi, tek saatlik sıçrama çöp/poşet sayılır.
-4. **Açıkla:** Her uyarıda model güveni, hangi gemilerin ne kadar saptığı ve kararın gerekçesi gösterilir.
-5. **Bildir:** Belediyeye "ekibi gönder", kaptana "filtreyi temizle", balıkçıya "bu bölgede ağ atma" önerisi; araştırmacılara harita.
+1. **Ölç:** Filtrenin giriş ve çıkışı arasındaki basınç farkı (ΔP) 10 dakikada bir ölçülür; konum gemideki GPS'ten (pilotta AIS ile çapraz kontrol) gelir.
+2. **Gönder:** Gemideki kutu veriyi mobil ağla buluta yollar; bağlantı koparsa saklar, sonra gönderir.
+3. **Gemi başına anomali (yapay zekâ):** Tıkanma hızı, son 9 seyir ölçümünde ΔP'nin eğimidir. Bu hız geminin son 5 günlük normaline göre z-skoruyla (medyan / MAD) değerlendirilir; z > 3 anormaldir. Sabit eşik yok, çünkü her geminin filtresi, rotası ve bakımı farklı.
+4. **Gemiler arası kümeleme (yapay zekâ):** Son 12 saatteki anormal ölçümler 10 km'lik hücrelerde kümelenir. En az 2 gemi ve 8 ölçüm aynı bölgede saparsa müsilaj uyarısı verilir. Tek gemide bir anda 40 mbar'dan büyük sıçrama poşet/çöp sayılır, alarm üretmez.
+5. **Balıkçı doğrulaması:** Balıkçının ağı müsilajın yoğun olduğu 8–18 m katmanına iner. Tek tuşlu "ağıma müsilaj geldi" bildirimi konumla kaydedilir. Uyarı bölgesinde 3 gün ve 35 km içindeki her bildirim güveni artırır (simülasyonda %69 → %85). Bu bildirimler yapay zekâ için etiketli veri olur.
+6. **Açıkla ve bildir:** Her uyarıda model güveni, hangi gemilerin ne kadar saptığı ve hangi bildirimlerin doğruladığı "Neden?" ekranında gösterilir. Kaptana "filtreyi temizle", belediyeye "ekibi gönder", balıkçıya "bugün buraya ağ atma" denir.
 
 ## Geliştirme Yöntemleri ve Uygulanabilirlik
 
-**Balıkçı bildirimi:** Vapurlar suyu birkaç metreden alır; müsilaj sonbaharda 8–18 m'de yoğunlaşır. Balıkçının ağı tam bu katmana iner. Balıkçılar tek tuşla "ağıma müsilaj geldi" der; bu konumlu bildirimler hem derin katmanı gösterir hem de yapay zekâ için doğrulanmış etiket olur. Karşılığında balıkçı "bugün nerede ağ atma" bilgisini alır.
+**Geliştirme aşamaları:**
 
-**İş modeli (özet):** Feribot işletmesine "Filtre Bekçisi" aboneliği (kurulum 25.000 TL/gemi + 1.500 TL/gemi/ay, hipotez), belediyelere müsilaj haritası + uyarı aboneliği (25.000 TL/ay, hipotez), balıkçıya ücretsiz uygulama. 83 gemi + 3 belediyeyle ≈2,4 milyon TL/yıl tekrar eden gelir; gemi başına brüt kâr ≈%83. Pilot: 3 ay, 5 gemi, kurulum bizden; tek bir plansız duruş önlenirse aboneliğe geçiş. Ayrıntı, müşteri görüşmesi soruları, kullanım senaryoları ve SWOT: [is-modeli.md](is-modeli.md).
+1. **Kapsam:** Marmara'da 7 gerçek vapur hattı ve iki müsilaj senaryosu (Adalar açığı, Mudanya–Gemlik).
+2. **Simülasyon:** Gerçek kıyı çizgisi, iskele koordinatları, sefer saatleri ve hızlarıyla 17 gemi; 10 gün, 1.440 adım; gürültülü ΔP ölçümü; su altında doğup yaklaşık 3 gün sonra yüzeye çıkan müsilaj; 2 günde bir uydu geçişi, bir günü bulutlu.
+3. **Yapay zekâ katmanı:** Gemi başına anomali, gemiler arası kümeleme, poşet ayıklama, balıkçı doğrulaması.
+4. **Arayüz:** Butonlarla ilerleyen, az yazılı, rol bazlı ekranlar; sesli anlatım.
+5. **Test:** Senaryo sonuçlarının (uyarı zamanı, yanlış alarm, güven) her derlemede kontrolü.
+6. **Pilot (hackathon sonrası):** 3 ay, 5 gemi, 10 balıkçı teknesi; gerçek veriyle IBM Granite modelleri.
 
-**Teknolojiler:** Tarayıcıda çalışan simülasyon ve arayüz (HTML, CSS, JavaScript, SVG), GitHub Pages. Pilotta: ESP32 + fark basınç sensörü + GSM/LoRa, AIS verisi, IBM Granite TSPulse (anomali tespiti) ve Granite TTM (risk tahmini).
+**Teknolojiler:**
 
-**Hackathon süresinde yapılanlar (MVP):**
+- **Hackathon:** HTML, CSS, JavaScript ve SVG ile tarayıcıda çalışan tek dosyalık simülasyon; Python ve mapshaper ile kıyı çizgisi işleme; Web Speech API ile Türkçe sesli anlatım; GitHub Actions ve GitHub Pages ile yayın.
+- **Pilot:** ESP32, iki basınç transmitteri ve 4G modem; bulut veri toplama; IBM Granite TSPulse (zaman serisi anomali tespiti) ve Granite TTM (3 günlük risk tahmini). [15]
 
-- Gerçekçi senaryo simülasyonu: gerçek Marmara kıyı şeridi, gerçek iskelelere yakın 7 hat, 17 gemi, sefer saatleri ve hızları, 10 dakikada bir gürültülü basınç farkı ölçümü, 10 gün.
-- Yapay zekâ katmanı: her gemi için tıkanma hızı (eğim) ve geminin kendi normaline göre anomali tespiti; gemiler arası mekânsal kümeleme; poşet gibi tekil sıçramaları ayıklama.
-- Anlatımlı oynatma: simülasyon önemli anlarda durur ve ne olduğunu açıklar.
+**Veri kaynakları:**
+
+- **Hackathon:** Natural Earth 10 m kıyı çizgisi [16]; iskele konumları ve hat bilgileri; literatürden filtre tıkanma eşikleri [7]; müsilaj derinliği ve zamanlaması için haberler ve çalışmalar [1][2][17].
+- **Pilot:** Gemi ΔP ve konum ölçümleri; AIS; balıkçı bildirimleri; doğrulama için su numuneleri, Bakanlık izleme istasyonları ve Sentinel-2 uydu görüntüleri. [18]
+
+**Minimum uygulanabilir ürün (hackathon süresinde yapılanlar):**
+
+- Gerçekçi 10 günlük Marmara simülasyonu: 7 hat, 17 gemi, 6 balıkçı teknesi, 21 balıkçı bildirimi.
+- Yapay zekâ katmanı: gemi başına anomali, kümeleme, poşet ayıklama, balıkçı doğrulaması.
 - Üç harita görünümü: gemilerin gördüğü, uydunun gördüğü, gerçek durum.
-- "Neden?" açıklama ekranı, rol bazlı öneriler (belediye, kaptan, balıkçı), gemi detay kartı.
-- Balıkçı tekneleri ve "ağıma müsilaj geldi" bildirimleri; yapay zekâ uyarısını doğruluyor (model güveni %69 → %85).
-- Sesli anlatım, gemi silüetleri, gece-gündüz; iş modeli sekmesi (müşteriler, fiyat hipotezi, pilot teklifi).
-- Sürdürülebilirlik paneli ve gerçek parça fiyatlarıyla maliyet hesaplayıcı.
+- Anlatımlı oynatma ve Türkçe sesli anlatım; önemli anlarda durur ve açıklar.
+- "Neden?" açıklama ekranı; rol bazlı öneriler (belediye, kaptan, balıkçı); gemi detay kartı.
+- 10 günün özeti; etki paneli; gerçek parça fiyatlarıyla maliyet hesaplayıcı; iş modeli sekmesi.
 
 **Maliyet (gemi başına, Kasım 2026, KDV dahil):**
 
 | Kalem | Fiyat |
 |---|---|
-| 2 × basınç transmitteri, 0–4 bar, 4–20 mA (Atek BCT22-P, filtre girişi ve çıkışı) | 6.669 TL |
-| Endüstriyel 4G modem (SIM7600G-H DTU) | 7.155 TL |
-| ESP32 mikrodenetleyici | 460 TL |
+| 2 × basınç transmitteri, 0–4 bar, 4–20 mA (Atek BCT22-P, filtre girişi ve çıkışı) [19] | 6.669 TL |
+| Endüstriyel 4G modem (SIM7600G-H DTU) [20] | 7.155 TL |
+| ESP32 mikrodenetleyici [21] | 460 TL |
 | Su geçirmez kutu, güç, kablo, montaj (varsayım) | ~3.200 TL |
 | **Kurulum toplamı** | **≈17.500 TL** |
-| Yıllık veri hattı (Turkcell M2M-IOT 1 GB, taahhütsüz 219 TL/ay) | 2.628 TL |
+| Yıllık veri hattı (Turkcell M2M-IOT 1 GB, taahhütsüz 219 TL/ay) [22] | 2.628 TL |
 | Yıllık kalibrasyon ve bakım payı (varsayım) | ~470 TL |
 | **Yıllık işletme** | **≈3.100 TL** |
 
-17 gemilik bir filo için kurulum ≈297.500 TL, yıllık işletme ≈52.700 TL. Kurulum, 2021'de balıkçılara ödenen tek seferlik 8,2 milyon TL desteğin yaklaşık %3,6'sı. Daha hassas tek parça sıvı fark basınç sensörü (ör. Belimo 22WDP, ≈14.068 TL) seçilirse kurulum gemi başına ≈25.000 TL'ye çıkar. Filo için havuz M2M tarifesi veri maliyetini düşürür.
+İDO, Şehir Hatları ve BUDO'nun 83 gemisinin tamamına kurulum ≈1,45 milyon TL. Bu, 2021'de balıkçılara ödenen tek seferlik 8,2 milyon TL desteğin yaklaşık %18'i. Daha hassas tek parça sıvı fark basınç sensörü (ör. Belimo 22WDP, ≈14.068 TL) [23] seçilirse kurulum gemi başına ≈25.000 TL'ye çıkar.
 
-**Uygulanabilirlik:** Gemi, enerji ve rota zaten var; gemiye yalnız küçük bir sensör kutusu eklenir. Şehir Hatları gibi belediye iştiraki işletmelerle pilot kurmak kurumsal olarak kolaydır. İlk adım 3–5 vapurla pilot.
+**İş modeli (özet, fiyatlar hipotez):** Feribot işletmesine "Filtre Bekçisi" aboneliği (kurulum 25.000 TL/gemi + 1.500 TL/gemi/ay), belediyelere müsilaj haritası ve uyarı servisi (25.000 TL/ay), balıkçıya ücretsiz uygulama. 83 gemi ve 3 belediyeyle ≈2,39 milyon TL/yıl tekrar eden gelir; gemi başına brüt kâr ≈%83. Ayrıntı: [is-modeli.md](is-modeli.md).
+
+**Uygulanabilirlik:** Gemi, enerji ve rota zaten var; gemiye yalnız küçük bir sensör kutusu eklenir, soğutma devresine müdahale edilmez. Pilot teklifi: 3 ay, 5 gemi, kurulum bizden; Mudanya hattı (BUDO) veya Eskihisar–Topçular (İDO). Tek bir planlanmamış duruş ya da sefer iptali önlenirse işletme aboneliğe geçer.
 
 ## Özgünlük ve Yenilikçilik
 
-- **Mevcut altyapıyı sensöre çevirmek:** Yeni şamandıra ya da araştırma gemisi yerine, her gün zaten seyreden vapurların filtreleri ölçüm aracı olur.
-- **Yüzeyin altına ve bulutlu havaya bakmak:** Uydu yalnız açık havada yüzeyi görür; gemi her gün, her havada ölçer.
-- **Kalabalık doğrulaması:** Tek bir sensöre güvenmek yerine birden çok geminin birlikte tepki vermesi aranır. Bu, çöp ve poşet kaynaklı yanlış alarmları ayıklar.
-- **Açıklanabilir uyarı:** Her uyarının gerekçesi kullanıcıya gösterilir.
+| Bugünkü yöntem | Sınırı | Vapurgöz |
+|---|---|---|
+| Uydu | Yalnız yüzey; bulutlu günde kör | Su altını, her havada ölçer |
+| İHA ve tekne taraması | Pahalı, kısa süreli, ekip ister | Zaten yapılan seferde, ek sefer yok |
+| Sabit izleme istasyonu (150) | Sabit nokta, seyrek numune | Hareketli, 10 dakikada bir ölçüm |
+| Dalgıç ve balıkçı gözlemi | Tesadüfi, kayda geçmiyor | Konumlu, kayıtlı, haritaya bağlı |
+
+- **Mevcut altyapıyı sensöre çevirmek:** Gemilerin zaten yaşadığı bir sorunu, filtre tıkanmasını, ölçüme dönüştürüyoruz. Yeni şamandıra ya da araştırma gemisi gerekmiyor.
+- **Kalabalık doğrulaması:** Tek sensöre güvenmek yerine birden çok geminin birlikte tepki vermesi aranıyor; çöp ve poşet kaynaklı yanlış alarmlar ayıklanıyor.
+- **Balıkçıyı ortak yapmak:** Ağın indiği derinlik müsilajın yoğun olduğu katman; balıkçının bildirimi hem uyarıyı doğruluyor hem de modele etiket oluyor.
+- **Açıklanabilir uyarı:** Her kararın gerekçesi kullanıcıya gösteriliyor.
+
+Uyduyla rakip değiliz, onu tamamlıyoruz. Yaklaşımın mevcut çalışmalardan ne ölçüde ayrıştığını pilotta İTÜ'nün gemi makine sistemleri projesi ve uydu tabanlı tespit çalışmalarıyla karşılaştırarak değerlendireceğiz.
 
 ## Sürdürülebilirlik Etkisi
 
-**Çevresel:** Müsilaj yayılmadan erken müdahale; uzun vadede müsilajın başladığı yerlerin haritası, azot-fosfor kaynaklarının (atıksu, nehir ağzı) bulunmasına ve azaltılmasına veri sağlar.
-**Sosyal:** Balıkçıların geçim kaybının ve kıyı turizmine etkinin azalması.
-**Ekonomik:** Vapurlarda motor yavaşlaması ve arızanın önlenmesi; planlı bakım.
+- **Çevresel:** Müsilaj yayılmadan erken müdahale. Uzun vadede müsilajın tekrar başladığı noktaların haritası, azot-fosfor kaynaklarının (atıksu deşarjı, nehir ağzı) bulunmasına ve azaltılmasına veri sağlar. Katkı verdiği hedef: SKA 14 (Sudaki Yaşam).
+- **Sosyal:** Küçük balıkçının ağ ve mazot kaybının azalması; uygulama balıkçıya ücretsiz. SKA 8 (İnsana Yakışır İş ve Ekonomik Büyüme).
+- **Ekonomik:** Vapurlarda motor yavaşlaması, arıza ve sefer iptalinin önlenmesi; belediyenin ekibini doğru yere göndermesi. SKA 11 (Sürdürülebilir Şehirler).
 
-**Simülasyon göstergeleri (gerçek ölçüm değildir):**
+**Simülasyon sonuçları (gerçek ölçüm değildir):**
 
 | Gösterge | Sonuç |
 |---|---|
@@ -107,43 +136,91 @@ Vapurgöz, vapurların motor soğutma suyu filtresine takılan ucuz bir basınç
 | Yanlış alarm | Poşet kaynaklı tek gemi sıçraması ayıklandı; başka yanlış uyarı yok |
 | Önlenen motor yavaşlaması | 91 saat (sensörsüz, her gece temizliğe göre; 17 gemi, 10 gün) |
 
-**Pilotta izlenecek göstergeler:**
+**Pilotta izlenecek ölçülebilir göstergeler:**
 
-- **Erken uyarı süresi (gün):** Gemi uyarısı ile uydu ya da resmî gözlem arasındaki fark.
-- **Doğruluk:** Uyarıların su numunesiyle doğrulanma oranı; yanlış alarm oranı.
-- **Önlenen motor yavaşlaması:** Filtre %60 doluluğa ulaşmadan temizlenen olay sayısı, işletmenin bakım kayıtlarıyla karşılaştırmalı.
-- **Kapsama:** Günlük ölçüm yapılan deniz alanı (km²).
+| Gösterge | Nasıl izlenecek |
+|---|---|
+| Erken uyarı süresi (gün) | Vapurgöz uyarısının tarihi ile uydu (Sentinel-2) ya da Bakanlık gözleminin tarihi arasındaki fark |
+| Doğrulama oranı ve yanlış alarm oranı | Her uyarı bölgesinden su numunesi; balıkçı bildirimleriyle örtüşme |
+| Önlenen motor yavaşlaması ve sefer iptali | Filtre %60 doluluğa ulaşmadan temizlenen olay sayısı; işletmenin bakım ve sefer kayıtlarıyla pilot öncesi ve sonrası karşılaştırma |
+| Balıkçı katılımı | Aktif tekne sayısı, haftalık bildirim sayısı, uyarı sonrası boşa ağ atma beyanı (kısa anket) |
+| Kapsama | Günlük ölçüm yapılan deniz alanı (km²) ve rota uzunluğu |
+| Kaynak eşleştirme (uzun vade) | Tekrar eden müsilaj noktalarından atıksu deşarj noktalarıyla eşleşenlerin sayısı |
+
+Müsilaj miktarında ya da kirlilik yükünde azalma gibi sonuçlar uygulama verisinden tek başına çıkarılmayacak; Bakanlık ve üniversite ölçümleriyle ayrıca doğrulanacak.
 
 ## Riskler ve Önlemler
 
-- **Müsilajı yosun, çöp, denizanasından ayıramamak:** Gemiler arası kümeleme ve pilotta su numunesiyle etiketlenmiş veriyle sınıflandırıcı eğitimi.
-- **Derinlik sınırı:** Gemiler suyu birkaç metre derinlikten alır; müsilaj 20–30 m'de yoğunlaşabilir. Uyarı süresi iddiası pilotla ölçülmeden kesin sunulmaz.
-- **Armatör ve klas onayı:** Sensör, soğutma devresine müdahale etmeyen dış bağlantıyla takılır; pilot belediye iştiraki işletmeyle başlar.
-- **Veri iletimi kopması:** Sensör kutusu veriyi saklar, bağlantı gelince gönderir.
-- **Maliyet belirsizliği:** Parça fiyatları perakende; montaj ve bakım payı varsayım. Pilot öncesi toplu alım teklifi alınacak.
+| Risk | Tür | Önlem |
+|---|---|---|
+| Müsilajı yosun, çöp, denizanasından ayıramamak | Teknik | Gemiler arası kümeleme; ani sıçrama filtresi; pilotta su numunesiyle etiketlenmiş veriyle modeli eğitmek |
+| Derinlik sınırı: gemiler suyu birkaç metreden alır, müsilaj 20–30 m'de yoğunlaşabilir | Teknik | Derin katmanı balıkçı bildirimleriyle tamamlamak; uyarı süresi iddiasını pilotla ölçmeden kesin sunmamak |
+| Sensör kayması veya arızası | Teknik | Her geminin kendi normaline göre çalışan model; yıllık kalibrasyon payı; arızalı sensörü otomatik işaretlemek |
+| Veri iletiminin kopması | Veri | Kutu veriyi saklar, bağlantı gelince gönderir |
+| Pilotta gerçek müsilaj olayı yaşanmaması | Veri | Filtre bakımı her yıl gerekli olduğundan Filtre Bekçisi değeri müsilajsız yılda da sürer; geçmiş bakım kayıtlarıyla geriye dönük test |
+| Balıkçıların bildirim yapmaması | Kullanıcı | Tek tuşlu, ücretsiz uygulama; karşılığında günlük "ağ atma" uyarısı; kooperatif üzerinden tanıtım |
+| Balıkçı konum verisinin gizliliği | Kullanıcı | Konumlar 10 km hücre düzeyinde paylaşılır, kişisel av noktaları gösterilmez |
+| Yanlış alarmla güven kaybı | Kullanıcı | Her uyarıda güven skoru ve "Neden?" gerekçesi; düşük güvende yalnız "izleniyor" uyarısı |
+| Armatör ve klas onayı | Operasyonel | Soğutma devresine müdahale etmeyen dış bağlantı; pilota belediye iştiraki işletmeyle başlamak |
+| Maliyet belirsizliği | Operasyonel | Parça fiyatları perakende, montaj varsayım; pilot öncesi toplu alım teklifi |
 
 ## Kaynaklar
 
-- Usluer vd., müsilajın gemi soğutma sistemine etkisi: https://dergipark.org.tr/en/download/article-file/2389795
-- NTV, müsilaj 20–30 m'de yoğunlaşıyor: https://www.ntv.com.tr/turkiye/galeri-marmarada-endiselendiren-goruntu-2021-yilina-benzer-bir-kriz-yasanabilir,bjhPOQo_HUGmmQTUQFdr3Q
-- Bianet, müsilajın üç tetikleyicisi: https://bianet.org/haber/musilaj-ile-mucadele-icin-organik-atiklar-kompost-edilmeli-305214
-- Sözcü, 3.447 balıkçı ve 8,2 milyon TL destek: https://www.sozcu.com.tr/bakan-pakdemirli-denizi-midyeler-temizleyecek-wp6747029
-- Forbes Türkiye, gelir kaybı %55, gider artışı %276, 500 milyon TL: https://www.forbes.com.tr/surdurulebilirlik/marmara-yi-musilaj-yeniden-sardi-balikcilar-sezon-sonu-500-milyon-lira-kayip-bekliyor
-- Cumhuriyet, tür çeşitliliği %25 azaldı: https://www.cumhuriyet.com.tr/ekonomi/hamsi-istavrit-kolyoz-musilaj-sonrasi-balik-cesitliligi-yuzde-25-2214871
-- Bianet / The Atlantic, balık satışı %70 düştü: https://bianet.org/haber/iklim-degisikligi-mide-bulandirici-olacak-256162
-- Sentinel-2 ile müsilaj tespiti: https://dx.doi.org/10.30897/ijegeo.957284
-- IBM Granite Time Series (TSPulse, TTM): https://www.ibm.com/granite/docs/models/time-series
-- Atek BCT22-P basınç transmitteri (EMOS): https://www.emosmarketing.com/kategori/basinc-transmitterleri
-- SIM7600G-H 4G DTU (SAMM Market): https://market.samm.com/en/sim7600g-h-4g-dtu-en
-- ESP32 WROOM 32D (Robotistan): https://www.robotistan.com/esp32-wroom-32d-gelistirme-karti
-- Turkcell M2M paketleri: https://www.turkcell.com.tr/kurumsal/paket-ve-tarifeler/m2m-paketleri
-- Belimo 22WDP sıvı fark basınç sensörü (Kontrolyum): https://www.kontrolyum.com/liquid-for-analog-output-signal-differential-pressure-sensors-transmitters?pg=1
+**Araçlar ve modeller**
+
+- Tarayıcı simülasyonu: HTML, CSS, JavaScript, SVG; Web Speech API (Türkçe ses)
+- Kıyı çizgisi işleme: Python ve mapshaper: https://mapshaper.org
+- Yayın: GitHub Actions ve GitHub Pages: https://sayko89.github.io/kodluyoruz/
+- Pilot için modeller: IBM Granite Time Series (TSPulse, TTM) [15]
+
+**Veri setleri**
+
+- Natural Earth 10 m kıyı çizgisi [16]
+- Pilot: gemi ölçümleri, AIS, balıkçı bildirimleri, Sentinel-2 [18], Bakanlık izleme istasyonları [10]
+
+**Donanım (gemi başına)**
+
+- 2 × basınç transmitteri [19], 4G modem [20], ESP32 [21], su geçirmez kutu, M2M veri hattı [22]
+
+**İnsan kaynağı**
+
+- Hackathon: 3 kişilik Periapsis takımı (simülasyon, yapay zekâ katmanı, arayüz, iş modeli ve araştırma)
+- Pilot: gemi makine danışmanı, işletmenin teknik ekibi, balıkçı kooperatifi temsilcisi, numune analizi için üniversite laboratuvarı
+
+**Dış kaynaklar ve bağlantılar**
+
+1. NTV, 17 Kasım 2026, müsilaj Marmara'ya geri döndü: https://www.ntv.com.tr/turkiye/denizin-altinda-sessiz-tehlike-musilaj-marmaraya-geri-dondu-1751235
+2. NTV, 18 Kasım 2026, balıkçılar balık yerine müsilaj çekiyor: https://www.ntv.com.tr/gundem/denizdeki-tehlike-buyuyor-balikcilar-balik-yerine-musilaj-cekiyor-1751414 · Politikam, 16 Kasım 2026: https://www.politikam.com/gemlik-korfezinde-musilaj-30-metre-derinlige-ulasti-narli-ve-kapakli-arasinda-dalgiclar-yogun-tabakayi-goruntuledi
+3. Sözcü, 3.447 balıkçı ve 8,2 milyon TL destek: https://www.sozcu.com.tr/bakan-pakdemirli-denizi-midyeler-temizleyecek-wp6747029
+4. Forbes Türkiye, gelir kaybı %55, gider artışı %276, 500 milyon TL: https://www.forbes.com.tr/surdurulebilirlik/marmara-yi-musilaj-yeniden-sardi-balikcilar-sezon-sonu-500-milyon-lira-kayip-bekliyor
+5. Bianet / The Atlantic, balık satışı %70 düştü: https://bianet.org/haber/iklim-degisikligi-mide-bulandirici-olacak-256162
+6. Cumhuriyet, tür çeşitliliği %25 azaldı: https://www.cumhuriyet.com.tr/ekonomi/hamsi-istavrit-kolyoz-musilaj-sonrasi-balik-cesitliligi-yuzde-25-2214871
+7. Usluer vd., müsilajın gemi soğutma sistemine etkisi: https://dergipark.org.tr/en/download/article-file/2389795
+8. İTÜ, TÜBİTAK 1001 "Müsilajın Gemi Makine Sistemleri Üzerindeki Etkileri ve Risk Analizi": https://ituboa.itu.edu.tr/proje-yayin/i-t%C3%BC-ica-i-%C5%9Fbirli%C4%9Fi/tubitak-1001
+9. Haber Denizde, müsilaj gemilere zarar veriyor: https://www.haberdenizde.com/denizde-gundem/marmarada-musilaj-gemilere-zarar-veriyor/
+10. Aksiyon ve 7deniz, ileri arıtma ve izleme istasyonları: https://www.aksiyon.com.tr/marmara-denizi-nde-musilajla-mucadelede-ileri-biyolojik-aritma-tesisi-suresi-sona-erdi-156455 · https://www.7deniz.net/marmarada-musilaja-karsi-siki-takip-55-tesis-kapatildi
+11. AA, Prof. Dr. Mustafa Sarı, müsilaj erken uyarı sistemi: https://www.aa.com.tr/tr/turkiye/prof-dr-sari-marmara-denizi-icin-musilaj-erken-uyari-sistemi-kurmamiz-lazim/2263882
+12. Bianet, müsilajın üç tetikleyicisi: https://bianet.org/haber/musilaj-ile-mucadele-icin-organik-atiklar-kompost-edilmeli-305214
+13. Filo bilgileri: Dünya (İDO) https://www.dunya.com/sirketler/tam-yol-ileri-diyen-idoda-filo-buyuyor-haberi-773269 · Şehir Hatları https://www.feribotseferleri.com.tr/sirketler/sehir-hatlari · BUDO https://www.feribotseferleri.com.tr/sirketler/budo
+14. Aquatic Research, İstanbul su ürünleri kooperatifleri: https://dergipark.org.tr/en/pub/aquatres/issue/36543/413754
+15. IBM Granite Time Series (TSPulse, TTM): https://www.ibm.com/granite/docs/models/time-series
+16. Natural Earth: https://www.naturalearthdata.com/
+17. NTV, müsilaj 20–30 m'de yoğunlaşıyor: https://www.ntv.com.tr/turkiye/galeri-marmarada-endiselendiren-goruntu-2021-yilina-benzer-bir-kriz-yasanabilir,bjhPOQo_HUGmmQTUQFdr3Q
+18. Sentinel-2 ile müsilaj tespiti: https://dx.doi.org/10.30897/ijegeo.957284
+19. Atek BCT22-P basınç transmitteri (EMOS): https://www.emosmarketing.com/kategori/basinc-transmitterleri
+20. SIM7600G-H 4G DTU (SAMM Market): https://market.samm.com/en/sim7600g-h-4g-dtu-en
+21. ESP32 WROOM 32D (Robotistan): https://www.robotistan.com/esp32-wroom-32d-gelistirme-karti
+22. Turkcell M2M paketleri: https://www.turkcell.com.tr/kurumsal/paket-ve-tarifeler/m2m-paketleri
+23. Belimo 22WDP sıvı fark basınç sensörü (Kontrolyum): https://www.kontrolyum.com/liquid-for-analog-output-signal-differential-pressure-sensors-transmitters?pg=1
 
 ## Görsel / Prototip / Demo
 
-**Canlı demo:** https://sayko89.github.io/kodluyoruz/
+**Canlı demo:** https://sayko89.github.io/kodluyoruz/ · **Kod:** https://github.com/sayko89/kodluyoruz
 
-**Kullanıcı akışı:** "10 günü izle" → Vapurlar ölçer → Su altında müsilaj başlar (uydu göremez) → Yapay zekâ uyarı verir → "Neden?" ile gerekçe → Uydu bulut yüzünden göremez, günler sonra görür → Rol seç (belediye / kaptan / balıkçı) → 10 günün özeti → Etki ve maliyet.
+![Vapurgöz demosu: Gün 3'te Adalar açığında müsilaj uyarısı](demo.png)
 
-**Çalışan özellikler:** Anlatımlı 10 günlük simülasyon, üç harita görünümü (gemiler / uydu / gerçek durum), yapay zekâ ile müsilaj uyarısı ve yanlış alarm ayıklama, "Neden?" ekranı, rol bazlı öneriler, gemi detay kartı (basınç farkı, doluluk, 24 saatlik grafik), 10 günün özeti, sürdürülebilirlik paneli, maliyet hesaplayıcı.
-**Henüz yalnız simülasyonda olanlar:** Gerçek gemi ölçümü, IBM Granite TSPulse/TTM entegrasyonu, risk tahmini.
+**Temel kullanıcı akışı:** "10 günü izle" → Vapurlar ölçer → Su altında müsilaj başlar (uydu göremez) → Balıkçı "ağıma müsilaj geldi" der → Yapay zekâ uyarı verir → "Neden?" ile gerekçe → Rol seç (belediye / kaptan / balıkçı) ve tek düğmeli öneri → Uydu günler sonra görür → 10 günün özeti → Etki ve maliyet.
+
+**Çalışan özellikler:** Anlatımlı ve sesli 10 günlük simülasyon; üç harita görünümü (gemiler / uydu / gerçek durum); yapay zekâ ile müsilaj uyarısı ve poşet ayıklama; balıkçı bildirimleri ve güven artışı; "Neden?" ekranı; rol bazlı öneriler; gemi detay kartı (basınç farkı, doluluk, 24 saatlik grafik); zaman çizelgesinde tıklanabilir olaylar; 10 günün özeti; etki paneli; maliyet hesaplayıcı; iş modeli sekmesi.
+
+**Henüz yalnız simülasyonda olanlar (tamamlanmamış):** Gerçek gemi ölçümü ve sensör donanımı, gerçek balıkçı uygulaması, AIS entegrasyonu, IBM Granite TSPulse/TTM entegrasyonu ve risk tahmini. Demodaki bütün gemi, müsilaj ve bildirim verileri senaryo verisidir ve ekranda "Senaryo simülasyonu" olarak etiketlidir.
