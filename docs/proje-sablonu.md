@@ -215,7 +215,7 @@ Müsilaj miktarında ya da kirlilik yükünde azalma gibi sonuçlar uygulama ver
 
 ## Görsel / Prototip / Demo
 
-**Canlı demo:** https://sayko89.github.io/kodluyoruz/ · **Kod:** https://github.com/sayko89/kodluyoruz
+**Canlı demo:** https://sayko89.github.io/kodluyoruz/ · **Sunum:** https://sayko89.github.io/kodluyoruz/sunum/ · **Kod:** https://github.com/sayko89/kodluyoruz
 
 ![Vapurgöz demosu: Gün 3'te Adalar açığında müsilaj uyarısı](demo.png)
 

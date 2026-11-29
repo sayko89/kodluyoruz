@@ -5,6 +5,8 @@
 **Vapurlar müsilajı uydudan önce görür.** Vapurların motor soğutma suyu filtresine takılan küçük bir basınç sensörü, Marmara'da her gün seyreden gemileri müsilaj ölçüm noktasına çeviriyor. Balıkçılar da ağlarına müsilaj geldiğinde tek tuşla bildiriyor. Yapay zekâ bu iki kaynağı birleştirip müsilajı daha yüzeye çıkmadan haritada gösteriyor.
 
 **Canlı demo:** https://sayko89.github.io/kodluyoruz/
+
+**Sunum:** https://sayko89.github.io/kodluyoruz/sunum/ (11 sayfa, animasyonlu; ok tuşlarıyla ilerler, F tam ekran, N konuşma notları)
 **Etkinlik:** IBM x Kodluyoruz Sürdürülebilirlik Hackathonu · Konu 8: Deniz ve Okyanusların Korunması, Deniz Kirliliğiyle Mücadele
 
 > Bu repo bir **proje fikri ve tarayıcı simülasyonudur**. Gemi ölçümleri, balıkçı bildirimleri ve müsilaj bölgeleri senaryodan gelir, gerçek ölçüm değildir.
@@ -95,6 +97,9 @@ tools/template.html             Demo kaynağı: simülasyon, yapay zekâ, arayü
 tools/build.py                  Şablona kıyı yolunu ekleyip site/index.html'i üretir
 tools/build_coast.py            Natural Earth verisinden Marmara kıyı yolunu üretir
 tools/coast.txt                 Üretilmiş kıyı yolu
+sunum/                          Sunum kaynağı: slaytlar, ortak stil, görseller
+tools/build_sunum.py            Sunumu site/sunum/index.html olarak üretir
+site/sunum/                     Yayındaki sunum (üretilir, elle düzenlenmez)
 docs/proje-sablonu.md           IBM x Kodluyoruz proje şablonu, doldurulmuş
 docs/is-modeli.md               İş modeli, müşteriler, görüşme soruları, SWOT
 docs/demo.png                   Ekran görüntüsü
@@ -106,6 +111,8 @@ Demoyu değiştirmek için `tools/template.html` dosyasını düzenleyip şunu �
 ```
 python tools/build.py tools/coast.txt
 ```
+
+Sunumu güncellemek için `sunum/slides/` altındaki slaytları düzenleyip `python tools/build_sunum.py` çalıştırın.
 
 Kurulum gerekmez; `site/index.html` herhangi bir tarayıcıda açılır. Sesli anlatım için Chrome, Edge ya da Safari önerilir.
 

@@ -1,0 +1,434 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vapurgöz · IBM x Kodluyoruz Sürdürülebilirlik Hackathonu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#050d14;overflow:hidden;font-family:'Inter',Arial,sans-serif}
+*{box-sizing:border-box}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+#stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;margin:0}
+#stage aside{display:none}
+h1,h2,h3,p{margin:0}
+:root {
+  --navy: #0B1F2E;
+  --navy2: #13324A;
+  --sand: #F3F0E8;
+  --sand2: #E6E1D5;
+  --ink: #0E2433;
+  --teal: #3CC6B4;
+  --teal-dk: #1A7468;
+  --amber: #E8A33D;
+  --amber-dk: #8F4A0C;
+  --soft-dk: #B7CCD3;
+  --soft-lt: #4A5866;
+}
+
+section {
+  padding: 128px;
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section.foot { padding: 128px 128px 160px; }
+
+section.dark { background: var(--navy); color: var(--sand); }
+section.light { background: var(--sand); color: var(--ink); }
+section.accent { background: var(--amber); color: var(--ink); }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.0; letter-spacing: -0.02em; }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.08; letter-spacing: -0.01em; }
+h3 { font-size: 32px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; font-size: 32px; line-height: 1.4; }
+li { font-size: 32px; line-height: 1.4; }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); }
+.light .eyebrow { color: var(--teal-dk); }
+.accent .eyebrow { color: var(--ink); }
+
+.dark .soft { color: var(--soft-dk); }
+.light .soft { color: var(--soft-lt); }
+.small { font-size: 24px; line-height: 1.4; }
+.lead { font-size: 44px; line-height: 1.3; font-weight: 400; }
+.hl { color: var(--amber); }
+.light .hl { color: var(--amber-dk); }
+.tl { color: var(--teal); }
+.light .tl { color: var(--teal-dk); }
+
+.source {
+  position: absolute; left: 128px; bottom: 64px; width: 1664px;
+  font-size: 24px; line-height: 1.3;
+}
+.dark .source { color: var(--soft-dk); }
+.light .source { color: var(--soft-lt); }
+.accent .source { color: var(--ink); }
+
+.row { display: flex; gap: 32px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+.card { border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.dark .card { background: var(--navy2); }
+.light .card { background: var(--sand2); }
+.card p { font-size: 28px; }
+.card .small { font-size: 24px; }
+.card.hot { border-top: 6px solid var(--amber); }
+.card.cool { border-top: 6px solid var(--teal); }
+
+.num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 120px; font-weight: 700; line-height: 1; color: var(--amber); }
+.light .num { color: var(--amber-dk); }
+.num.t { color: var(--teal); }
+.light .num.t { color: var(--teal-dk); }
+.num.m { font-size: 72px; }
+
+.step { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: var(--teal); }
+.light .step { color: var(--teal-dk); }
+
+.pill { display: inline-block; font-size: 24px; font-weight: 600; padding: 8px 20px; border-radius: 999px; }
+.dark .pill { background: var(--teal); color: var(--ink); }
+.light .pill { background: var(--ink); color: var(--sand); }
+
+.quote { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 600; line-height: 1.15; }
+
+table.t { border-collapse: collapse; width: 1664px; }
+table.t th { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; text-align: left; padding: 18px 20px; }
+table.t td { font-size: 26px; padding: 18px 20px; vertical-align: top; }
+.light table.t th { background: var(--ink); color: var(--sand); }
+.light table.t td { border-bottom: 2px solid #D3CCBC; }
+.light table.t td.us { background: #DCEFEA; font-weight: 600; }
+
+.spacer { flex: 1; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes fadein { from { opacity: 0; } }
+.anim { animation: rise 0.6s ease-out both; }
+.d1 { animation-delay: 0.1s; }
+.d2 { animation-delay: 0.25s; }
+.d3 { animation-delay: 0.4s; }
+.d4 { animation-delay: 0.55s; }
+.d5 { animation-delay: 0.7s; }
+.fade { animation: fadein 0.8s ease-out both; }
+
+.dark table.t th { background: var(--teal); color: var(--ink); }
+.dark table.t td { border-bottom: 2px solid #1E4A66; }
+.dark table.t td.us { color: var(--teal); font-weight: 600; }
+.shot { border-radius: 14px; box-shadow: 0 12px 40px rgba(5,15,25,0.35); }
+.light .shot { box-shadow: 0 10px 30px rgba(14,36,51,0.18); }
+.tag { font-size: 24px; font-weight: 600; letter-spacing: 0.04em; }
+.light .tag { color: var(--teal-dk); }
+.dark .tag { color: var(--teal); }
+.who { font-size: 24px; font-weight: 600; color: var(--amber-dk); }
+.dark .who { color: var(--amber); }
+.news { padding: 32px; gap: 12px; }
+.news p.h { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 30px; font-weight: 600; line-height: 1.25; }
+
+.tight .card { padding: 28px; gap: 10px; }
+.dark table.t td { color: var(--sand); }
+.pill { white-space: nowrap; }
+
+/* v2: kısa sunum */
+.top { display: flex; justify-content: space-between; align-items: center; }
+.crits { display: flex; gap: 12px; }
+.crit { font-size: 24px; font-weight: 600; letter-spacing: 0.06em; padding: 6px 16px; border-radius: 999px; white-space: nowrap; }
+.dark .crit { border: 2px solid #3CC6B4; color: #3CC6B4; }
+.light .crit { border: 2px solid #1A7468; color: #1A7468; }
+.accent .crit { border: 2px solid #0E2433; color: #0E2433; }
+.pre { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 56px; font-weight: 700; color: var(--amber); }
+.light .pre { color: var(--amber-dk); }
+.nrow { display: flex; align-items: baseline; gap: 6px; }
+@property --n { syntax: '<integer>'; inherits: false; initial-value: 0 }
+@keyframes count { from { --n: 0 } }
+.n { animation: count 1.4s ease-out both; }
+@keyframes xf1 { 0%, 30% { opacity: 1; } 36%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes xf2 { 0%, 30% { opacity: 0; } 36%, 63% { opacity: 1; } 69%, 100% { opacity: 0; } }
+@keyframes xf3 { 0%, 63% { opacity: 0; } 69%, 94% { opacity: 1; } 100% { opacity: 0; } }
+.x1 { animation: xf1 12s linear infinite; }
+.x2 { opacity: 0; animation: xf2 12s linear infinite; }
+.x3 { opacity: 0; animation: xf3 12s linear infinite; }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 rgba(232,163,61,0); } 50% { box-shadow: 0 0 40px rgba(232,163,61,0.55); } }
+.glow { animation: rise 0.6s ease-out both, glow 3s ease-in-out 1s infinite; }
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.flow .card { padding: 28px; gap: 10px; }
+.arrowline { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #3CC6B4, #E8A33D); transform-origin: left center; animation: grow 1.6s ease-out 0.2s both; }
+@keyframes grow { from { transform: scaleX(0); } }
+.nrow p.num { font-size: 104px; line-height: 1; }
+.nrow p.pre { font-size: 52px; line-height: 1; }
+.flow .card p.small { font-size: 26px; }
+
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 16px;color:#B7CCD3;font-size:14px;
+ background:linear-gradient(0deg,rgba(5,13,20,.9),rgba(5,13,20,0));opacity:0;transition:opacity .3s}
+body:hover #bar,#bar.on{opacity:1}
+#bar button,#bar a{background:#13324A;color:#F3F0E8;border:0;border-radius:8px;padding:8px 12px;font:600 14px Inter,Arial;cursor:pointer;text-decoration:none}
+#bar .sp{flex:1}
+#prog{position:fixed;left:0;top:0;height:4px;background:#3CC6B4;transition:width .3s}
+#notes{position:fixed;left:16px;right:16px;bottom:60px;max-height:35vh;overflow:auto;background:rgba(5,13,20,.92);color:#F3F0E8;
+ font-size:18px;line-height:1.5;padding:16px 20px;border-radius:12px;display:none}
+#notes.on{display:block}
+</style></head><body>
+<div id="prog"></div><div id="stage"></div>
+<div id="notes"></div>
+<div id="bar"><button id="prev" aria-label="Önceki">◀</button><span id="cnt"></span><button id="next" aria-label="Sonraki">▶</button>
+<span class="sp"></span><button id="nb">Notlar (N)</button><button id="fs">Tam ekran (F)</button>
+<a href="../" target="_blank" rel="noopener">Canlı demo ↗</a></div>
+<template id="T"><section id="kapak" class="dark" data-transition="fade" style="gap:28px">
+<iframe class="emb" title="Canlı simülasyon" style="border:0;position:absolute;left:0;top:470px;width:1920px;height:610px" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:-apple-system,&quot;Segoe UI&quot;,Roboto,Arial,sans-serif}
+svg{width:100%;height:100%;display:block}
+.l text{fill:#8FB3C0;font-size:15px;font-weight:600}
+.rt{fill:none;stroke:#2E6A86;stroke-width:1.4;stroke-dasharray:3 4}
+.b{fill:#E8A33D;transform-box:fill-box;transform-origin:center;animation:g 12s ease-in-out infinite}
+.b2{animation-delay:-5s}
+@keyframes g{0%{transform:scale(.25);opacity:.05}35%{opacity:.35}70%{transform:scale(1);opacity:.6}100%{transform:scale(1);opacity:.05}}
+.ring{fill:none;stroke:#E8A33D;stroke-width:3;stroke-dasharray:8 6;transform-box:fill-box;transform-origin:center;animation:r 12s ease-out infinite}
+@keyframes r{0%,40%{opacity:0;transform:scale(.6)}48%{opacity:1;transform:scale(1)}92%{opacity:1}100%{opacity:0}}
+.tag{animation:r2 12s ease-out infinite}
+@keyframes r2{0%,44%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
+.sat{animation:sw 12s linear infinite}
+@keyframes sw{0%,72%{transform:translateX(-120px);opacity:0}76%{opacity:.9}96%{transform:translateX(1050px);opacity:.9}100%{opacity:0}}
+.satl{animation:r3 12s linear infinite}
+@keyframes r3{0%,76%{opacity:0}80%,96%{opacity:1}100%{opacity:0}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;svg viewBox=&quot;20 20 960 380&quot; preserveAspectRatio=&quot;xMidYMid slice&quot;&gt;
+&lt;defs&gt;&lt;radialGradient id=&quot;bg&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;#E8A33D&quot; stop-opacity=&quot;.9&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#E8A33D&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/radialGradient&gt;&lt;/defs&gt;
+&lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;1000&quot; height=&quot;420&quot; fill=&quot;#123A58&quot;/&gt;
+&lt;path d=&quot;M-73,467L-73,473L1073,473L1073,22L1067,26L1063,28L1055,29L980,27L902,15L844,2L788,-8L784,-7L781,-3L779,-3L770,-5L758,3L747,15L740,26L747,30L746,35L742,40L739,55L734,63L728,70L722,73L724,78L726,83L727,87L730,89L730,91L730,91L730,91L728,92L745,101L751,106L757,113L763,118L779,126L785,132L791,130L795,133L798,135L804,143L807,147L806,148L805,148L805,149L805,150L804,149L801,147L801,151L800,154L798,156L795,156L795,158L803,156L806,155L809,153L812,156L813,153L816,155L818,157L820,159L821,163L820,164L819,165L818,165L817,166L820,167L821,170L823,174L825,177L831,179L836,177L841,174L846,172L916,169L922,170L932,173L937,174L939,175L945,181L948,182L951,182L954,181L956,180L958,180L982,177L993,179L996,188L992,195L986,195L975,190L942,192L885,205L882,205L880,198L875,193L870,191L867,190L864,191L861,192L858,194L857,197L856,200L853,201L849,203L846,205L843,206L840,204L837,200L835,198L833,199L827,204L815,210L803,214L716,223L711,225L699,238L690,243L669,252L659,258L654,270L670,274L696,290L711,294L714,293L721,287L723,286L739,286L746,288L753,292L759,298L765,304L760,307L755,309L750,309L747,307L744,312L742,322L739,327L735,330L730,331L707,332L702,331L697,329L690,325L686,323L678,321L669,321L659,317L653,317L649,319L644,323L628,326L625,327L622,330L620,331L617,331L616,329L615,329L614,331L600,325L586,321L573,321L561,326L562,322L564,320L566,318L569,318L544,319L528,316L459,319L434,329L410,331L399,328L398,318L405,311L431,298L436,289L430,282L417,278L369,270L366,271L365,272L364,273L361,273L361,272L355,265L352,269L350,269L347,267L344,269L340,274L337,276L333,278L333,280L336,284L345,294L348,295L350,295L352,295L353,298L354,303L354,305L356,307L358,310L359,311L361,312L363,313L364,317L365,320L367,320L372,318L386,323L392,323L387,330L371,338L364,349L356,350L347,350L341,347L334,351L327,350L320,346L312,344L307,345L297,352L294,353L286,353L265,348L247,340L231,329L219,315L221,314L221,313L221,314L222,315L225,315L229,312L224,301L221,295L216,291L212,291L202,297L195,299L184,299L174,297L160,297L151,305L144,314L136,321L129,322L113,321L105,316L102,315L92,318L66,316L54,316L48,321L16,360L13,363L9,365L6,366L4,368L-9,386L-14,390L-24,393L-31,397L-36,397L-39,397L-41,398L-43,400L-45,406L-43,412L-43,419L-44,426L-46,431L-47,432L-48,433L-52,432L-53,433L-53,434L-52,436L-53,438L-54,440L-54,445L-55,448L-57,453L-70,465L-73,467L-73,467ZM582,-69L-73,-69L-73,240L-72,240L-57,235L-52,234L-44,239L-39,237L-35,234L-31,233L-26,233L-21,235L-13,241L9,227L17,225L37,225L41,224L48,220L67,217L70,217L73,220L82,239L78,247L70,254L60,258L53,254L49,259L43,269L39,273L35,275L21,273L13,275L4,279L-4,284L-17,296L-34,302L-48,314L-62,323L-67,331L-73,331L-73,331L-73,432L-69,430L-65,427L-51,413L-55,410L-59,402L-60,395L-56,392L-50,391L-43,388L-36,383L-31,379L-23,370L-21,368L-21,367L-15,360L-11,357L-3,355L-1,354L15,339L19,333L21,327L22,321L24,318L33,312L36,308L39,296L42,294L46,292L56,284L61,280L79,278L84,274L89,270L106,259L117,256L121,255L129,254L132,252L141,239L146,235L152,234L166,235L174,229L181,228L184,227L186,226L189,221L190,220L217,200L229,178L257,150L263,139L271,107L277,94L286,89L349,80L360,81L372,84L376,87L381,90L385,93L409,96L414,94L414,91L416,86L422,76L425,72L430,69L435,66L439,65L456,59L458,59L461,57L475,52L477,53L479,55L485,54L496,52L498,53L501,57L504,57L514,57L524,59L544,66L554,68L561,72L577,88L585,89L589,85L591,80L592,75L591,71L589,64L583,58L581,52L588,54L594,59L597,67L595,76L598,76L600,78L604,81L601,93L610,97L645,93L652,93L656,96L657,98L661,99L668,100L671,99L673,98L674,96L676,94L679,93L691,91L696,87L699,86L700,86L703,82L704,81L706,82L709,84L715,84L716,84L718,82L718,80L717,78L717,77L717,75L717,73L719,69L722,68L727,66L729,64L732,59L735,53L737,46L739,39L739,39L740,37L741,34L739,33L739,33L737,30L735,27L733,24L732,21L736,20L741,17L746,10L750,3L752,-6L748,-10L740,-13L733,-14L731,-13L730,-9L727,-8L725,-9L725,-10L724,-10L722,-11L693,-18L603,-61L582,-69ZM325,220L318,215L310,215L302,218L295,222L294,218L292,217L290,218L288,221L287,225L288,228L290,231L290,239L294,244L300,246L303,246L310,249L316,247L325,238L331,236L342,234L347,230L346,224L339,220L330,218L325,220ZM322,294L319,292L319,287L321,284L320,281L311,277L308,280L306,285L302,288L303,292L307,295L313,296L318,297L322,299L325,298L325,295L324,294L322,294ZM584,254L579,255L580,261L578,272L579,275L582,273L585,259L587,257L587,255L585,254L584,254ZM753,137L753,139L752,140L751,141L751,144L751,147L755,150L756,144L756,142L757,141L758,140L758,135L754,136L753,137ZM584,254L579,255L580,261L578,272L579,275L582,273L585,259L587,257L587,255L585,254L584,254ZM753,137L753,139L752,140L751,141L751,144L751,147L755,150L756,144L756,142L757,141L758,140L758,135L754,136L753,137Z&quot; fill=&quot;#0A1C2A&quot; stroke=&quot;#2E6A86&quot; stroke-width=&quot;1.2&quot; fill-rule=&quot;evenodd&quot;/&gt;
+&lt;g id=&quot;rts&quot;&gt;&lt;/g&gt;
+&lt;circle class=&quot;b&quot; cx=&quot;750&quot; cy=&quot;163&quot; r=&quot;46&quot; fill=&quot;url(#bg)&quot;/&gt;
+&lt;circle class=&quot;b b2&quot; cx=&quot;674&quot; cy=&quot;291&quot; r=&quot;38&quot; fill=&quot;url(#bg)&quot;/&gt;
+&lt;circle class=&quot;ring&quot; cx=&quot;750&quot; cy=&quot;163&quot; r=&quot;58&quot;/&gt;
+&lt;g class=&quot;l&quot;&gt;&lt;text x=&quot;712&quot; y=&quot;62&quot;&gt;İstanbul&lt;/text&gt;&lt;text x=&quot;765&quot; y=&quot;124&quot;&gt;Adalar&lt;/text&gt;&lt;text x=&quot;803&quot; y=&quot;233&quot;&gt;Yalova&lt;/text&gt;&lt;text x=&quot;685&quot; y=&quot;345&quot;&gt;Mudanya&lt;/text&gt;&lt;text x=&quot;418&quot; y=&quot;353&quot;&gt;Bandırma&lt;/text&gt;&lt;text x=&quot;285&quot; y=&quot;74&quot;&gt;Tekirdağ&lt;/text&gt;&lt;text x=&quot;756&quot; y=&quot;318&quot;&gt;Gemlik&lt;/text&gt;&lt;/g&gt;
+&lt;g class=&quot;tag&quot;&gt;&lt;rect x=&quot;540&quot; y=&quot;227&quot; width=&quot;200&quot; height=&quot;34&quot; rx=&quot;8&quot; fill=&quot;#E8A33D&quot;/&gt;&lt;text x=&quot;640&quot; y=&quot;250&quot; text-anchor=&quot;middle&quot; fill=&quot;#0B1F2E&quot; font-size=&quot;17&quot; font-weight=&quot;700&quot;&gt;Müsilaj uyarısı · %85&lt;/text&gt;&lt;/g&gt;
+&lt;g id=&quot;sh&quot;&gt;&lt;/g&gt;
+&lt;g class=&quot;sat&quot;&gt;&lt;rect x=&quot;0&quot; y=&quot;20&quot; width=&quot;60&quot; height=&quot;400&quot; fill=&quot;#B7CCD3&quot; opacity=&quot;.10&quot;/&gt;&lt;rect x=&quot;28&quot; y=&quot;20&quot; width=&quot;4&quot; height=&quot;400&quot; fill=&quot;#B7CCD3&quot; opacity=&quot;.5&quot;/&gt;&lt;/g&gt;
+&lt;g class=&quot;satl&quot;&gt;&lt;rect x=&quot;40&quot; y=&quot;350&quot; width=&quot;300&quot; height=&quot;34&quot; rx=&quot;8&quot; fill=&quot;#0B1F2E&quot; opacity=&quot;.85&quot;/&gt;&lt;text x=&quot;190&quot; y=&quot;373&quot; text-anchor=&quot;middle&quot; fill=&quot;#B7CCD3&quot; font-size=&quot;17&quot; font-weight=&quot;600&quot;&gt;Uydu geçti: “yüzey temiz”&lt;/text&gt;&lt;/g&gt;
+&lt;/svg&gt;
+&lt;script&gt;
+const R=[[[707, 85], [718, 113], [732, 151], [802, 216]], [[707, 85], [647, 140], [485, 272], [420, 334]], [[726, 89], [735, 109], [757, 135]], [[844, 175], [837, 196]], [[686, 327], [650, 303], [650, 256], [679, 171], [707, 85]], [[284, 95], [297, 163], [296, 235]], [[15, 326], [74, 291], [191, 225], [397, 163], [603, 116], [715, 85]]],N=[2,2,3,2,2,1,5],S=[28,28,12,10,28,14,14],B=[[750,163],[674,291]];
+const ns=&quot;http://www.w3.org/2000/svg&quot;,rts=document.getElementById(&#x27;rts&#x27;),sh=document.getElementById(&#x27;sh&#x27;),sv=[];
+R.forEach((p,i)=&gt;{const l=document.createElementNS(ns,&#x27;polyline&#x27;);l.setAttribute(&#x27;points&#x27;,p.join(&#x27; &#x27;));l.setAttribute(&#x27;class&#x27;,&#x27;rt&#x27;);rts.appendChild(l);
+let L=0,sg=[];for(let k=1;k&lt;p.length;k++){const d=Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]);sg.push(d);L+=d}
+for(let k=0;k&lt;N[i];k++){const g=document.createElementNS(ns,&#x27;g&#x27;),r=document.createElementNS(ns,&#x27;rect&#x27;);r.setAttribute(&quot;x&quot;,-7);r.setAttribute(&quot;y&quot;,-3);r.setAttribute(&quot;width&quot;,14);r.setAttribute(&quot;height&quot;,6);r.setAttribute(&quot;rx&quot;,3);g.appendChild(r);sh.appendChild(g);sv.push({p,sg,L,ph:k/N[i],sp:S[i],r,g})}});
+function pos(s,d){for(let i=0;i&lt;s.sg.length;i++){if(d&lt;=s.sg[i]||i==s.sg.length-1){const f=Math.min(1,d/s.sg[i]),a=s.p[i],b=s.p[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])]}d-=s.sg[i]}}
+function f(t){const c=(t/1000)%12,amp=Math.max(0,Math.min(1,(c-1)/7));sv.forEach(s=&gt;{let u=((t/1000)*s.sp/s.L+s.ph)%2;const d=(u&lt;1?u:2-u)*s.L,q=pos(s,d);
+s.g.setAttribute(&#x27;transform&#x27;,`translate(${q[0].toFixed(1)},${q[1].toFixed(1)}) rotate(${(q[2]*57.3+(u&lt;1?0:180)).toFixed(0)})`);
+let hot=0;B.forEach((b,j)=&gt;{const a=j?Math.max(0,Math.min(1,((c+5)%12-1)/7)):amp;if(Math.hypot(q[0]-b[0],q[1]-b[1])&lt;52*a)hot=1});
+s.r.setAttribute(&#x27;fill&#x27;,hot?&#x27;#A78BFA&#x27;:&#x27;#3CC6B4&#x27;);s.r.setAttribute(&#x27;stroke&#x27;,hot?&#x27;#F3F0E8&#x27;:&#x27;none&#x27;)});requestAnimationFrame(f)}
+requestAnimationFrame(f);
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+<div style="position:absolute;left:0;top:470px;width:1920px;height:140px;background:linear-gradient(180deg,#0B1F2E,rgba(11,31,46,0))"></div>
+<p class="eyebrow anim d1">IBM x Kodluyoruz Sürdürülebilirlik Hackathonu · Konu 8 · TAKIM Periapsis</p>
+<h1 class="anim d2">Vapur<span class="tl">göz</span></h1>
+<p class="lead soft anim d3" style="width:1600px"><b style="color:#F3F0E8">Her vapur, Marmara’nın gözü.</b> Soğutma filtresi müsilaj sensörü olur.</p>
+<p class="small soft anim d4"></p>
+<aside>Merhaba, biz Periapsis takımıyız: Safiye Özkan, Emir Metin ve Uğur Furkan Yeşil. Arkada gördüğünüz canlı bir simülasyon: Marmara’nın gerçek kıyısı, gerçek vapur hatları. Turuncu leke su altında büyüyen müsilaj. İçinden geçen vapurlar mora dönüyor, çünkü filtreleri tıkanmaya başladı. Uyarı çıkıyor. Birkaç saniye sonra uydu geçiyor ve “yüzey temiz” diyor. Bütün projemiz bu on saniyede: gemiler görüyor, uydu görmüyor. Adımız da buradan geliyor: Vapurgöz, her vapur Marmara’nın gözü.</aside>
+</section>
+<section id="sorun" class="dark" style="gap:28px">
+<div class="top"><p class="eyebrow">Sorun · NTV ve Politikam, 16–18 Kasım 2026</p><div class="crits"><p class="crit">SÜRDÜRÜLEBİLİR ETKİ</p></div></div>
+<h2 style="width:1660px">Gemlik’te müsilaj geri döndü: yüzeyde değil, <span class="hl">5–30 metre</span> altında. Onu dalgıçlar buldu.</h2>
+<div style="position:relative;width:1664px;height:330px" class="fade"><svg aria-label="Deniz kesiti: uydu yalnızca yüzeyi görür; müsilaj 5–30 metre arasında, 10 metrenin altında yoğun; balıkçı ağı bu tabakada" viewBox="0 0 1664 330" width="1664" height="330" style="width:1664px;height:330px">
+<rect x="0" y="70" width="1664" height="260" fill="#13324A"/>
+<path d="M0 70 Q 60 58 120 70 T 240 70 T 360 70 T 480 70 T 600 70 T 720 70 T 840 70 T 960 70 T 1080 70 T 1200 70 T 1320 70 T 1440 70 T 1560 70 T 1680 70" fill="none" stroke="#3CC6B4" stroke-width="3"/>
+<g fill="#E8A33D"><ellipse cx="560" cy="185" rx="300" ry="36" opacity="0.35"><animate attributeName="rx" values="220;320;220" dur="6s" begin="0s" repeatCount="indefinite"/></ellipse><ellipse cx="660" cy="225" rx="380" ry="48" opacity="0.55"><animate attributeName="rx" values="300;400;300" dur="7s" begin="0s" repeatCount="indefinite"/></ellipse><ellipse cx="1000" cy="205" rx="240" ry="40" opacity="0.45"/><ellipse cx="760" cy="268" rx="320" ry="30" opacity="0.4"/></g>
+<g stroke="#F3F0E8" stroke-width="2" fill="none" opacity="0.85"><path d="M1260 70 L1260 210 L1440 210 L1440 70"/><path d="M1260 115 L1440 115 M1260 162 L1440 162 M1305 70 L1305 210 M1350 70 L1350 210 M1395 70 L1395 210"/></g>
+<line x1="0" x2="1664" y1="175" y2="175" stroke="#2E6A86" stroke-dasharray="6 8"/>
+<g><rect x="-26" y="6" width="52" height="24" rx="4" fill="#B7CCD3"/><rect x="-70" y="12" width="38" height="12" fill="#3CC6B4"/><rect x="32" y="12" width="38" height="12" fill="#3CC6B4"/><path d="M0 34 L-70 70 L70 70 Z" fill="#B7CCD3" opacity="0.3"/><animateTransform attributeName="transform" type="translate" values="120 0;1540 0;120 0" dur="14s" begin="0s" repeatCount="indefinite"/></g>
+</svg>
+<p class="small" style="position:absolute;left:1000px;top:4px;width:640px;text-align:right;color:#B7CCD3">Uydu: yalnızca yüzey → “temiz”</p>
+<p class="small" style="position:absolute;left:12px;top:100px;width:120px;color:#B7CCD3">5 m</p>
+<p class="small" style="position:absolute;left:12px;top:180px;width:120px;color:#B7CCD3">10 m</p>
+<p class="small" style="position:absolute;left:12px;top:290px;width:120px;color:#B7CCD3">30 m</p>
+<p style="position:absolute;left:420px;top:204px;width:520px;font-size:28px;font-weight:600;color:#0B1F2E;text-align:center">müsilaj · 10 m altı yoğun</p>
+<p class="small" style="position:absolute;left:1260px;top:220px;width:180px;text-align:center;color:#F3F0E8">balıkçı ağı</p>
+</div>
+<div class="grid3">
+<p class="anim d2"><b class="hl">Sonbaharda</b> 8–18 m’de doğar, aylarca görünmez büyür.</p>
+<p class="anim d3"><b class="hl">Uydu</b> ancak yüzeye çıkınca görür; bulutlu günde kördür.</p>
+<p class="anim d4"><b class="hl">150 sabit istasyon</b> seyrek numune alır; erken uyarı yok.</p>
+</div>
+<aside>On gün önce çıkan haber: Gemlik’te müsilaj geri döndü, ama bu kez 5 ile 30 metre arasında, su altında. Ve onu bir sistem değil, dalgıçlar buldu. Müsilaj sonbaharda derinde doğuyor, aylarca görünmeden büyüyor. Uydu ancak yüzeye çıkınca görüyor, bulutlu günde hiç görmüyor. 150 sabit istasyon ise seyrek ölçüyor. Prof. Dr. Mustafa Sarı’nın dediği gibi, Marmara’nın bir erken uyarı sistemine ihtiyacı var.</aside>
+</section>
+<section id="bedel" class="light foot" style="gap:32px">
+<div class="top"><p class="eyebrow">Haberlerdeki acı noktalar</p><div class="crits"><p class="crit">TOPLUMSAL ETKİ</p></div></div>
+<h2>Geç fark etmenin faturasını herkes ödüyor.</h2>
+<div class="grid4">
+<div class="card hot anim d1"><p class="tag">Forbes Türkiye</p><div class="nrow"><p class="pre">%</p><p class="num n ">55</p></div><h3>Balıkçının geliri</h3><p class="small soft">düştü; sezon sonu 500 mn TL kayıp bekleniyor</p></div>
+<div class="card hot anim d2"><p class="tag">DergiPark · Usluer vd.</p><div class="nrow"><p class="pre">%</p><p class="num n ">60</p></div><h3>Filtre tıkanınca</h3><p class="small soft">gemi makinesi yavaşlıyor; İTÜ projesi tıkanmayı doğruladı</p></div>
+<div class="card hot anim d3"><p class="tag">Cumhuriyet</p><div class="nrow"><p class="pre">%</p><p class="num n ">25</p></div><h3>Tür çeşitliliği</h3><p class="small soft">müsilaj sonrası Marmara’da azaldı</p></div>
+<div class="card hot anim d4"><p class="tag">Sözcü</p><div class="nrow"><p class="num ">8,2</p><p class="pre">mn TL</p></div><h3>Tek seferlik destek</h3><p class="small soft">2021’de 3.447 balıkçıya; kalıcı çözüm değil</p></div>
+</div>
+<div class="card anim d5" style="flex-direction:row;align-items:center;gap:28px;padding:28px 40px">
+<p class="crit" style="border-color:#8F4A0C;color:#8F4A0C">Kök neden</p>
+<p class="soft">Müsilajın üç tetikleyicisi var: sıcaklık, durgun su, kirlilik. <b style="color:#0E2433">Değiştirebileceğimiz tek şey kirlilik</b> ve ileri arıtma planlarının yalnızca 42/169’u bitti.</p>
+</div>
+<p class="source">Kaynaklar: Forbes Türkiye; Usluer vd. (DergiPark); İTÜ TÜBİTAK 1001; Cumhuriyet; Sözcü; Bianet; ÇŞİDB eylem planı ilerleme raporu</p>
+<aside>Haberlere baktığımızda bedel çok net. Balıkçının geliri yüzde 55 düştü, sezon sonu 500 milyon liralık kayıp bekleniyor. Akademik çalışmalar soğutma filtresi yüzde 60 tıkanınca gemi makinesinin yavaşladığını gösteriyor. Tür çeşitliliği yüzde 25 azaldı. Devlet 2021’de balıkçılara 8,2 milyon lira tek seferlik destek ödedi, ama bu kalıcı bir çözüm değil. Kök neden kirlilik; arıtma planlarının ise sadece 42’si bitti. Biz sorunu erken görmeyi ve kaynağına iz sürmeyi öneriyoruz.</aside>
+</section>
+<section id="cozum" class="accent" style="gap:44px">
+<div class="top"><p class="eyebrow">Çözüm</p><div class="crits"><p class="crit">YENİLİK</p></div></div>
+<div class="spacer"></div>
+<p class="quote anim d1" style="width:1640px">Vapur her gün aynı rotadan geçer. Filtresi tıkandıkça, nerede müsilaj olduğunu söyler.</p>
+<div class="arrowline" style="width:1664px"></div>
+<div class="flow">
+<div class="card anim d1" style="background:#F3F0E8"><p class="step" style="color:#1A7468">1 · Ölç</p><p class="small">Filtre basınç farkı + GPS, 10 dakikada bir</p></div>
+<div class="card anim d2" style="background:#F3F0E8"><p class="step" style="color:#1A7468">2 · Gönder</p><p class="small">Gemideki kutu, mobil ağla buluta</p></div>
+<div class="card anim d3" style="background:#F3F0E8"><p class="step" style="color:#1A7468">3 · Ayıkla</p><p class="small">Yapay zekâ: geminin normali, poşet filtresi</p></div>
+<div class="card anim d4" style="background:#F3F0E8"><p class="step" style="color:#1A7468">4 · Doğrula</p><p class="small">Balıkçının tek tuşlu “ağıma müsilaj geldi” bildirimi</p></div>
+<div class="card anim d5" style="background:#0E2433;color:#F3F0E8"><p class="step" style="color:#E8A33D">5 · Uyar</p><p class="small">Kaptana, belediyeye, balıkçıya ayrı tek düğme</p></div>
+</div>
+<div class="spacer"></div>
+<p class="small anim d5"><b>Yeni gemi yok, yeni rota yok, yeni alışkanlık yok:</b> filtre zaten var, zaten temizleniyor. Biz onu ölçüme çeviriyoruz.</p>
+<aside>Çözümümüz tek cümle: vapurun filtresi müsilaj sensörü olur. Müsilaj suya karışınca vapurun soğutma filtresinde birikiyor ve basınç farkı yükseliyor. Biz bu farkı konumla birlikte 10 dakikada bir ölçüyoruz. Yapay zekâ her geminin normalini biliyor ve poşet gibi ani tıkanmaları ayıklıyor. Balıkçının tek tuşlu bildirimi doğruluyor. Son adımda herkes kendi işine yarayan uyarıyı alıyor. Yeni gemi, yeni rota, yeni alışkanlık gerekmiyor.</aside>
+</section>
+<section id="sim" class="dark" style="gap:28px">
+<div class="top"><p class="eyebrow">Canlı demo · sayko89.github.io/kodluyoruz</p><div class="crits"><p class="crit">YENİLİK</p><p class="crit">UYGULANABİLİRLİK</p></div></div>
+<h2>Aynı an, Gün 3 · 11:00: gemiler görüyor, uydu görmüyor.</h2>
+<div class="row" style="gap:40px;align-items:flex-start">
+<div style="position:relative;width:1110px;height:452px">
+<img class="shot x1" src="img/ships.png" alt="Gemilerin gördüğü: Adalar açığında müsilaj uyarısı" style="position:absolute;left:0;top:0;width:1110px;height:452px;object-fit:cover">
+<img class="shot x2" src="img/sat.png" alt="Uydunun gördüğü: aynı anda yüzey temiz" style="position:absolute;left:0;top:0;width:1110px;height:452px;object-fit:cover">
+<img class="shot x3" src="img/truth.png" alt="Gerçek durum: su altında müsilaj kütlesi" style="position:absolute;left:0;top:0;width:1110px;height:452px;object-fit:cover">
+</div>
+<div class="col" style="width:514px;gap:22px">
+<div style="position:relative;width:514px;height:56px">
+<div class="row x1" style="position:absolute;left:0;top:0;width:514px;gap:12px;align-items:center"><p class="pill">Gemilerin gördüğü</p><p class="small">uyarı, %85</p></div>
+<div class="row x2" style="position:absolute;left:0;top:0;width:514px;gap:12px;align-items:center"><p class="pill" style="background:#B7CCD3">Uydunun gördüğü</p><p class="small">“temiz”</p></div>
+<div class="row x3" style="position:absolute;left:0;top:0;width:514px;gap:12px;align-items:center"><p class="pill" style="background:#E8A33D">Gerçek durum</p><p class="small">su altında</p></div>
+</div>
+<p class="small soft">17 gemi · 7 gerçek rota · 10 gün · 1.440 adım · 6 balıkçı teknesi · sesli Türkçe anlatım</p>
+<p><b class="hl">Uydu bu kütleyi Gün 7’de görüyor.</b> Gemiler 4 gün önce haber verdi.</p>
+</div>
+</div>
+<aside>Bu demodan aynı anın üç görüntüsü, sırayla değişiyor. Gün 3 saat 11:00. Gemilerin gördüğü: Vapur 1 ve Vapur 2 Adalar açığında filtreden müsilajı hissetti, uyarı yüzde 85 güvenle çıktı. Aynı anda geçen uydu: yüzey temiz. Senaryonun gerçeği: müsilaj su altında büyüyor. Uydu bu kütleyi ancak Gün 7’de görüyor. Demo canlı, 17 gemi, 7 gerçek rota, sesli Türkçe anlatımla. İsterseniz şimdi açalım.</aside>
+</section>
+<section id="yz" class="dark" style="gap:28px">
+<div class="top"><p class="eyebrow">Yapay zekâ · simülasyonun gerçek çıktısı</p><div class="crits"><p class="crit">YENİLİK</p></div></div>
+<h2>Filtre konuşur, yapay zekâ dinler ve gerekçesini söyler.</h2>
+<div class="row" style="gap:44px;align-items:flex-start">
+<div style="position:relative;width:1100px;height:440px"><svg aria-label="Vapur 2 ve Vapur 3 filtre basınç farkı, Gün 1–4" viewBox="0 0 1100 440" width="1100" height="440" style="width:1100px;height:440px"><defs><clipPath id="rv"><rect x="0" y="0" width="1100" height="440"><animate attributeName="width" from="0" to="1100" dur="3s" begin="0.3s"/></rect></clipPath></defs><line x1="60" x2="1090" y1="372" y2="372" stroke="#1E4A66" stroke-width="1"/><line x1="60" x2="1090" y1="284" y2="284" stroke="#1E4A66" stroke-width="1"/><line x1="60" x2="1090" y1="196" y2="196" stroke="#1E4A66" stroke-width="1"/><line x1="60" x2="1090" y1="108" y2="108" stroke="#1E4A66" stroke-width="1"/><line x1="60" x2="60" y1="20" y2="390" stroke="#1E4A66" stroke-dasharray="4 6"/><line x1="318" x2="318" y1="20" y2="390" stroke="#1E4A66" stroke-dasharray="4 6"/><line x1="575" x2="575" y1="20" y2="390" stroke="#1E4A66" stroke-dasharray="4 6"/><line x1="832" x2="832" y1="20" y2="390" stroke="#1E4A66" stroke-dasharray="4 6"/><line x1="1090" x2="1090" y1="20" y2="390" stroke="#1E4A66" stroke-dasharray="4 6"/><g clip-path="url(#rv)"><polyline points="135,310 137,295 139,312 140,309 142,300 144,304 146,301 148,294 149,296 151,304 153,294 155,305 157,311 158,294" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="164,296 166,295 167,300 169,293 171,303 173,295 174,289 176,293 178,287 180,294 182,296 183,287 185,290 187,284" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="192,282 194,292 196,284 198,286 199,289 201,284 203,280 205,280 207,285 208,280 210,277 212,283 214,277 216,283" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="221,273 223,272 225,270 226,274 228,274 230,272 232,270 233,272 235,273 237,267 239,261 241,267 242,263 244,273" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="250,259 251,268 253,273 255,263 257,260 258,268 260,267 262,263 264,261 266,264 267,259 269,262 271,258 273,254" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="278,262 280,260 282,263 284,257 285,256 287,255 289,251 291,251 292,249 294,250 296,241 298,250 300,245 301,247" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="393,248 394,251 396,243 398,248 400,236 402,244 403,240 405,245 407,248 409,235 410,239 412,233 414,238 416,244" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="421,240 423,248 425,236 427,240 428,240 430,243 432,234 434,224 436,238 437,235 439,235 441,229 443,226 444,221" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="450,233 452,228 453,220 455,231 457,223 459,213 461,229 462,228 464,216 466,216 468,215 469,215 471,80 473,76" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="478,73 480,72 482,73 484,76 486,72 487,74 489,73 491,71 493,78 495,76 496,74 498,72 500,67 502,68" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="507,324 509,312 511,314 512,310 514,314 516,307 518,314 520,312 521,305 523,310 525,315 527,308 529,309 530,306" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="536,312 537,307 539,306 541,298 543,297 545,308 546,298 548,300 550,296 552,297 554,298 555,295 557,300 559,298" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="650,292 652,293 654,295 655,286 657,295 659,299 661,291 663,290 664,294 666,290 668,290 670,292 672,286 673,288" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="679,287 681,277 682,281 684,282 686,276 688,272 689,278 691,281 693,278 695,276 697,277 698,278 700,281 702,271" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="707,270 709,268 711,269 713,276 714,275 716,264 718,273 720,270 722,263 723,271 725,266 727,262 729,271 731,269" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="736,265 738,262 740,262 741,264 743,258 745,261 747,259 748,257 750,260 752,260 754,256 756,262 757,259 759,259" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="765,256 766,253 768,258 770,250 772,261 773,252 775,239 777,248 779,252 781,250 782,248 784,244 786,252 788,244" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="793,244 795,245 797,245 799,241 800,244 802,242 804,241 806,249 807,238 809,226 811,242 813,236 815,233 816,226" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="908,235 909,232 911,234 913,241 915,231 917,230 918,232 920,230 922,228 924,232 925,222 927,230 929,229 931,230" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="936,228 938,221 940,230 942,215 943,228 945,228 947,225 949,219 951,226 952,212 954,222 956,218 958,222 959,213" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="965,212 967,212 968,217 970,203 972,216 974,213 976,210 977,209 979,207 981,209 983,203 984,207 986,210 988,209" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="993,215 995,198 997,202 999,202 1001,206 1002,199 1004,206 1006,197 1008,196 1010,199 1011,197 1013,198 1015,192 1017,192" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="1022,200 1024,197 1026,192 1027,184 1029,196 1031,194 1033,186 1035,188 1036,191 1038,182 1040,192 1042,185 1044,183 1045,175" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="1051,182 1052,184 1054,187 1056,185 1058,184 1060,183 1061,176 1063,176 1065,177 1067,175 1069,178 1070,170 1072,174 1074,183" fill="none" stroke="#7F98A6" stroke-width="2.5"/><polyline points="135,278 137,296 139,288 140,289 142,299 144,286" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="149,296 151,288 153,291 155,281 157,293 158,285" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="164,284 166,287 167,287 169,275 171,277 173,279" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="178,287 180,279 182,276 183,278 185,277 187,275" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="192,282 194,272 196,270 198,274 199,272 201,269" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="207,264 208,277 210,266 212,264 214,266 216,268" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="221,275 223,276 225,261 226,264 228,263 230,261" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="235,265 237,266 239,256 241,248 242,259 244,250" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="250,258 251,257 253,261 255,255 257,256 258,258" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="264,258 266,253 267,247 269,259 271,252 273,253" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="278,252 280,253 282,248 284,256 285,252 287,248" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="292,252 294,242 296,240 298,241 300,245 301,240" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="393,234 394,235 396,236 398,246 400,238 402,237" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="407,234 409,244 410,244 412,234 414,234 416,228" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="421,234 423,234 425,232 427,231 428,229 430,232" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="436,224 437,222 439,228 441,225 443,232 444,220" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="450,216 452,222 453,215 455,211 457,223 459,219" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="464,222 466,222 468,221 469,215 471,209 473,218" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="478,215 480,211 482,216 484,207 486,210 487,212" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="493,208 495,206 496,215 498,205 500,206 502,205" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="507,199 509,205 511,202 512,197 514,197 516,199" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="521,204 523,201 525,199 527,200 529,190 530,194" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="536,192 537,200 539,191 541,190 543,192 545,183" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="550,186 552,186 554,182 555,185 557,185 559,174" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="650,175 652,181 654,175 655,160 657,158 659,160" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="664,162 666,158 668,159 670,141 672,141 673,141" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="679,139 681,144 682,136 684,114 686,114 688,116" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="693,119 695,117 697,107 698,94 700,94 702,94" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="707,81 709,89 711,81 713,65 714,55 716,58" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="722,317 723,318 725,311 727,295 729,286 731,284" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="736,291 738,289 740,278 741,254 743,262 745,256" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="750,257 752,251 754,237 756,229 757,223 759,220" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="765,215 766,215 768,208 770,190 772,184 773,181" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="779,176 781,178 782,159 784,149 786,148 788,144" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="793,147 795,139 797,128 799,112 800,107 802,109" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="807,110 809,103 811,91 813,70 815,55 816,64" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="908,341 909,326 911,315 913,299 915,293 917,292" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="922,290 924,281 925,270 927,260 929,248 931,241" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="936,233 938,238 940,224 942,214 943,194 945,191" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="951,196 952,190 954,181 956,153 958,138 959,145" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="965,148 967,130 968,127 970,110 972,94 974,97" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="979,89 981,84 983,74 984,62 986,51 988,45" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="993,305 995,310 997,295 999,279 1001,268 1002,259" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="1008,258 1010,255 1011,233 1013,225 1015,216 1017,212" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="1022,210 1024,207 1026,191 1027,167 1029,153 1031,156" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="1036,159 1038,146 1040,143 1042,126 1044,107 1045,104" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="1051,108 1052,107 1054,84 1056,66 1058,64 1060,57" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><polyline points="1065,310 1067,313 1069,291 1070,276 1072,264 1074,257" fill="none" stroke="#3CC6B4" stroke-width="3.5"/><circle cx="670" cy="141" r="5" fill="#E8A33D"/><circle cx="672" cy="141" r="5" fill="#E8A33D"/><circle cx="679" cy="139" r="5" fill="#E8A33D"/><circle cx="684" cy="114" r="5" fill="#E8A33D"/><circle cx="686" cy="114" r="5" fill="#E8A33D"/><circle cx="688" cy="116" r="5" fill="#E8A33D"/><circle cx="693" cy="119" r="5" fill="#E8A33D"/><circle cx="695" cy="117" r="5" fill="#E8A33D"/><circle cx="697" cy="107" r="5" fill="#E8A33D"/><circle cx="698" cy="94" r="5" fill="#E8A33D"/><circle cx="700" cy="94" r="5" fill="#E8A33D"/><circle cx="702" cy="94" r="5" fill="#E8A33D"/><circle cx="707" cy="81" r="5" fill="#E8A33D"/><circle cx="709" cy="89" r="5" fill="#E8A33D"/><circle cx="711" cy="81" r="5" fill="#E8A33D"/><circle cx="713" cy="65" r="5" fill="#E8A33D"/><circle cx="714" cy="55" r="5" fill="#E8A33D"/><circle cx="716" cy="58" r="5" fill="#E8A33D"/><circle cx="740" cy="278" r="5" fill="#E8A33D"/><circle cx="741" cy="254" r="5" fill="#E8A33D"/><circle cx="743" cy="262" r="5" fill="#E8A33D"/><circle cx="745" cy="256" r="5" fill="#E8A33D"/><circle cx="750" cy="257" r="5" fill="#E8A33D"/><circle cx="752" cy="251" r="5" fill="#E8A33D"/><circle cx="754" cy="237" r="5" fill="#E8A33D"/><circle cx="756" cy="229" r="5" fill="#E8A33D"/><circle cx="757" cy="223" r="5" fill="#E8A33D"/><circle cx="759" cy="220" r="5" fill="#E8A33D"/><circle cx="765" cy="215" r="5" fill="#E8A33D"/><circle cx="766" cy="215" r="5" fill="#E8A33D"/><circle cx="768" cy="208" r="5" fill="#E8A33D"/><circle cx="770" cy="190" r="5" fill="#E8A33D"/><circle cx="772" cy="184" r="5" fill="#E8A33D"/><circle cx="773" cy="181" r="5" fill="#E8A33D"/><circle cx="779" cy="176" r="5" fill="#E8A33D"/><circle cx="781" cy="178" r="5" fill="#E8A33D"/><circle cx="782" cy="159" r="5" fill="#E8A33D"/><circle cx="784" cy="149" r="5" fill="#E8A33D"/><circle cx="786" cy="148" r="5" fill="#E8A33D"/><circle cx="788" cy="144" r="5" fill="#E8A33D"/><circle cx="793" cy="147" r="5" fill="#E8A33D"/><circle cx="795" cy="139" r="5" fill="#E8A33D"/><circle cx="797" cy="128" r="5" fill="#E8A33D"/><circle cx="799" cy="112" r="5" fill="#E8A33D"/><circle cx="800" cy="107" r="5" fill="#E8A33D"/><circle cx="802" cy="109" r="5" fill="#E8A33D"/><circle cx="807" cy="110" r="5" fill="#E8A33D"/><circle cx="809" cy="103" r="5" fill="#E8A33D"/><circle cx="811" cy="91" r="5" fill="#E8A33D"/><circle cx="813" cy="70" r="5" fill="#E8A33D"/><circle cx="815" cy="55" r="5" fill="#E8A33D"/><circle cx="816" cy="64" r="5" fill="#E8A33D"/><circle cx="925" cy="270" r="5" fill="#E8A33D"/><circle cx="927" cy="260" r="5" fill="#E8A33D"/><circle cx="929" cy="248" r="5" fill="#E8A33D"/><circle cx="931" cy="241" r="5" fill="#E8A33D"/><circle cx="936" cy="233" r="5" fill="#E8A33D"/><circle cx="938" cy="238" r="5" fill="#E8A33D"/><circle cx="940" cy="224" r="5" fill="#E8A33D"/><circle cx="942" cy="214" r="5" fill="#E8A33D"/><circle cx="943" cy="194" r="5" fill="#E8A33D"/><circle cx="945" cy="191" r="5" fill="#E8A33D"/><circle cx="951" cy="196" r="5" fill="#E8A33D"/><circle cx="952" cy="190" r="5" fill="#E8A33D"/><circle cx="954" cy="181" r="5" fill="#E8A33D"/><circle cx="956" cy="153" r="5" fill="#E8A33D"/><circle cx="958" cy="138" r="5" fill="#E8A33D"/><circle cx="959" cy="145" r="5" fill="#E8A33D"/><circle cx="965" cy="148" r="5" fill="#E8A33D"/><circle cx="967" cy="130" r="5" fill="#E8A33D"/><circle cx="968" cy="127" r="5" fill="#E8A33D"/><circle cx="970" cy="110" r="5" fill="#E8A33D"/><circle cx="972" cy="94" r="5" fill="#E8A33D"/><circle cx="974" cy="97" r="5" fill="#E8A33D"/><circle cx="979" cy="89" r="5" fill="#E8A33D"/><circle cx="981" cy="84" r="5" fill="#E8A33D"/><circle cx="983" cy="74" r="5" fill="#E8A33D"/><circle cx="984" cy="62" r="5" fill="#E8A33D"/><circle cx="986" cy="51" r="5" fill="#E8A33D"/><circle cx="988" cy="45" r="5" fill="#E8A33D"/><circle cx="1011" cy="233" r="5" fill="#E8A33D"/><circle cx="1013" cy="225" r="5" fill="#E8A33D"/><circle cx="1015" cy="216" r="5" fill="#E8A33D"/><circle cx="1017" cy="212" r="5" fill="#E8A33D"/><circle cx="1022" cy="210" r="5" fill="#E8A33D"/><circle cx="1024" cy="207" r="5" fill="#E8A33D"/><circle cx="1026" cy="191" r="5" fill="#E8A33D"/><circle cx="1027" cy="167" r="5" fill="#E8A33D"/><circle cx="1029" cy="153" r="5" fill="#E8A33D"/><circle cx="1031" cy="156" r="5" fill="#E8A33D"/><circle cx="1036" cy="159" r="5" fill="#E8A33D"/><circle cx="1038" cy="146" r="5" fill="#E8A33D"/><circle cx="1040" cy="143" r="5" fill="#E8A33D"/><circle cx="1042" cy="126" r="5" fill="#E8A33D"/><circle cx="1044" cy="107" r="5" fill="#E8A33D"/><circle cx="1045" cy="104" r="5" fill="#E8A33D"/><circle cx="1051" cy="108" r="5" fill="#E8A33D"/><circle cx="1052" cy="107" r="5" fill="#E8A33D"/><circle cx="1054" cy="84" r="5" fill="#E8A33D"/><circle cx="1056" cy="66" r="5" fill="#E8A33D"/><circle cx="1058" cy="64" r="5" fill="#E8A33D"/><circle cx="1060" cy="57" r="5" fill="#E8A33D"/></g><line x1="688" x2="688" y1="20" y2="390" stroke="#E8A33D" stroke-width="3"/><circle cx="471" cy="80" r="14" fill="none" stroke="#F3F0E8" stroke-width="3"/></svg><p class="small" style="position:absolute;left:0;top:356px;width:50px;text-align:right;color:#B7CCD3">50</p><p class="small" style="position:absolute;left:0;top:268px;width:50px;text-align:right;color:#B7CCD3">100</p><p class="small" style="position:absolute;left:0;top:180px;width:50px;text-align:right;color:#B7CCD3">150</p><p class="small" style="position:absolute;left:0;top:92px;width:50px;text-align:right;color:#B7CCD3">200</p><p class="small" style="position:absolute;left:129px;top:400px;width:120px;text-align:center;color:#B7CCD3">Gün 1</p><p class="small" style="position:absolute;left:386px;top:400px;width:120px;text-align:center;color:#B7CCD3">Gün 2</p><p class="small" style="position:absolute;left:644px;top:400px;width:120px;text-align:center;color:#B7CCD3">Gün 3</p><p class="small" style="position:absolute;left:901px;top:400px;width:120px;text-align:center;color:#B7CCD3">Gün 4</p><p class="small" style="position:absolute;left:268px;top:0px;width:405px;text-align:right;color:#E8A33D"><b>Uyarı · Gün 3, 10:30</b></p><p class="small" style="position:absolute;left:141px;top:96px;width:300px;text-align:right;color:#F3F0E8">Vapur 3: poşet, alarm yok</p></div>
+<div class="col" style="width:520px;gap:18px">
+<div class="card cool anim d1" style="padding:24px"><h3>Bu gemi için normal mi?</h3><p class="small soft">Her geminin 5 günlük normali, z-skoru</p></div>
+<div class="card cool anim d2" style="padding:24px"><h3>Tek gemi mi, bölge mi?</h3><p class="small soft">10 km hücre; en az 2 gemi + 8 ölçüm</p></div>
+<div class="card cool anim d3" style="padding:24px"><h3>Müsilaj mı, poşet mi?</h3><p class="small soft">Ani +40 mbar sıçrama = çöp, alarm yok</p></div>
+</div>
+</div>
+<p class="small soft"><span class="tl">━━</span> Vapur 2 &nbsp; <span class="hl">●</span> normalinden hızlı tıkanma &nbsp; <span style="color:#7F98A6">━━</span> Vapur 3 &nbsp;·&nbsp; Demoda açıklanabilir istatistik; pilotta <b style="color:#F3F0E8">IBM Granite TSPulse</b> (anomali) ve <b style="color:#F3F0E8">TTM</b> (risk tahmini).</p>
+<aside>Bu grafik simülasyonun kendi verisi. Turkuaz çizgi Vapur 2’nin filtre basınç farkı. İlk iki gün yavaş artış, normal kirlenme. Gün 3’te Adalar açığında eğim dikleşiyor; turuncu noktalar yapay zekânın normalinden hızlı dediği ölçümler. Uyarı 10:30’da çıkıyor ve kaptan filtreyi temizliyor, basınç düşüyor. Gri çizgi Vapur 3: basınç bir anda sıçrıyor ama tek gemi, tek an. Sistem bunu poşet sayıyor, alarm vermiyor. Yapay zekâ üç soruyu cevaplıyor ve her kararın bir Neden penceresi var. Demoda açıklanabilir istatistik çalışıyor; pilotta IBM Granite TSPulse ve TTM modelleriyle güçlendireceğiz.</aside>
+</section>
+<section id="sonuc" class="light foot" style="gap:30px">
+<div class="top"><p class="eyebrow">Senaryo sonuçları · 10 gün</p><div class="crits"><p class="crit">UYGULANABİLİRLİK</p><p class="crit">TOPLUMSAL ETKİ</p></div></div>
+<h2>Uydudan günler önce, yanlış alarm vermeden.</h2>
+<div class="grid4">
+<div class="card hot anim d1" style="padding:28px"><div class="nrow"><p class="num n ">4</p><p class="pre">gün</p></div><p class="small soft">uydudan önce (Adalar); Mudanya’da 2,9 gün</p></div>
+<div class="card cool anim d2" style="padding:28px"><div class="nrow"><p class="pre">%</p><p class="num n t">85</p></div><p class="small soft">güven: 2 vapur + balıkçı bildirimi</p></div>
+<div class="card cool anim d3" style="padding:28px"><div class="nrow"><p class="num n t">0</p></div><p class="small soft">yanlış alarm; Vapur 3’teki poşet elendi</p></div>
+<div class="card hot anim d4" style="padding:28px"><div class="nrow"><p class="num n ">91</p><p class="pre">saat</p></div><p class="small soft">motor yavaşlaması önlendi</p></div>
+</div>
+<div class="grid3" style="align-items:start">
+<div class="col anim d3" style="gap:10px"><p class="small"><b class="tl">Kaptan</b> filtreyi %45’te temizler</p><img class="shot" src="img/shipcard.png" alt="Kaptan ekranı: Vapur 2 filtre göstergesi, normalinden hızlı tıkanıyor" style="width:533px;height:270px;object-fit:contain;background:#FBFBF8"></div>
+<div class="col anim d4" style="gap:10px"><p class="small"><b class="tl">Balıkçı</b> “bugün buraya ağ atma”</p><img class="shot" src="img/fisherrole.png" alt="Balıkçı ekranı: Adalar ve Mudanya–Gemlik açıklarında ağ atma uyarısı" style="width:533px;height:270px;object-fit:contain;background:#FDF3EA"></div>
+<div class="col anim d5" style="gap:10px"><p class="small"><b class="tl">Belediye</b> ekibi doğru yere yollar</p><img class="shot" src="img/g6.png" alt="Belediye görünümü: iki müsilaj bölgesi işaretli harita" style="width:533px;height:270px;object-fit:cover"></div>
+</div>
+<p class="source">10 günlük simülasyon; varsayımlar README’de açıkça yazılı. Gerçek değerler pilotta ölçülecek.</p>
+<aside>Senaryonun sonuçları: Adalar’daki müsilajı uydudan 4 gün, Mudanya’dakini 2,9 gün önce yakaladık. Balıkçı teyidiyle güven yüzde 85. Sıfır yanlış alarm: poşet elendi. Kaptanlar filtreyi zamanında temizlediği için 91 saatlik yavaşlama önlendi. Aynı veri üç ekranda üç farklı karara dönüşüyor: kaptan temizlik zamanını, balıkçı nereye ağ atmayacağını, belediye ekibi nereye göndereceğini görüyor. Bunlar simülasyon sonuçları; gerçek değerleri pilotta ölçeceğiz.</aside>
+</section>
+<section id="etki" class="dark" style="gap:32px">
+<div class="top"><p class="eyebrow">Sürdürülebilirlik ve kapsayıcılık</p><div class="crits"><p class="crit">SÜRDÜRÜLEBİLİR ETKİ</p><p class="crit">TOPLUMSAL ETKİ</p></div></div>
+<h2>Sıcaklığı değiştiremeyiz. Kirliliği değiştirebiliriz.</h2>
+<div class="row anim d1" style="gap:14px;align-items:center">
+<p class="pill">Ölç</p><p class="tl">→</p><p class="pill">Erken uyar</p><p class="tl">→</p><p class="pill">Doğru yere müdahale</p><p class="tl">→</p><p class="pill">Kaynağı bul</p><p class="tl">→</p><p class="pill glow" style="background:#E8A33D">Azot ve fosforu azalt</p>
+</div>
+<div class="row" style="gap:32px;align-items:stretch">
+<div class="grid3" style="width:1100px;gap:24px">
+<div class="card cool anim d2"><p class="step">SKA 14</p><h3>Sudaki yaşam</h3><p class="small soft">Tekrar eden noktalar atık su kaynağına götürür</p></div>
+<div class="card cool anim d3"><p class="step">SKA 8</p><h3>İnsana yakışır iş</h3><p class="small soft">Ağ boşa atılmaz, sefer iptal olmaz</p></div>
+<div class="card cool anim d4"><p class="step">SKA 11</p><h3>Sürdürülebilir şehir</h3><p class="small soft">Belediye basından önce bilir</p></div>
+</div>
+<div class="card hot anim d5" style="width:532px"><p class="small soft">Kapsayıcılık · İstanbul</p><div class="row" style="gap:24px;align-items:baseline"><p class="num m">3.716</p><p class="small">balıkçı, 48 kooperatif</p></div><p class="small soft">Uygulama balıkçıya <b style="color:#F3F0E8">ücretsiz</b>; tek tuşlu bildirimi sistemin en değerli verisi. Küçük balıkçı kullanıcı değil, ortak.</p></div>
+</div>
+<p class="soft anim d5">Her ölçüm kalıcı bir veri seti olur: Marmara’nın su altı geçmişi, yıllar boyunca.</p>
+<aside>Sürdürülebilirlik nerede? Müsilajın üç tetikleyicisi var: sıcaklık, durgun su, kirlilik. İlk ikisini değiştiremeyiz, kirliliği değiştirebiliriz. Haritamız müsilajın tekrar tekrar başladığı yerleri gösteriyor ve bu bizi azot ve fosfor taşıyan atık su kaynaklarına götürüyor. Sudaki yaşam, insana yakışır iş ve sürdürülebilir şehirler hedeflerine katkı veriyoruz. En çok kaybeden küçük balıkçı; sadece İstanbul’da 3.716 balıkçı ve 48 kooperatif var. Uygulama onlara ücretsiz, çünkü onların tek tuşlu bildirimi sistemin en değerli verisi.</aside>
+</section>
+<section id="riskler" class="light foot" style="gap:30px">
+<div class="top"><p class="eyebrow">Riskler, önlemler ve ölçeceklerimiz</p><div class="crits"><p class="crit">UYGULANABİLİRLİK</p><p class="crit">SÜRDÜRÜLEBİLİR ETKİ</p></div></div>
+<h2>Riskleri biliyoruz, ölçümü planladık.</h2>
+<div class="row" style="gap:40px;align-items:flex-start">
+<table class="t anim d1" style="width:1000px;font-size:24px">
+<tr><th style="width:44%">Risk</th><th>Önlem</th></tr>
+<tr><td>Müsilajı çöp veya yosundan ayıramamak</td><td>Gemiler arası kümeleme, poşet filtresi, su numunesiyle etiketli veri</td></tr>
+<tr><td>Gemi suyu birkaç metreden alır; müsilaj daha derinde</td><td>Derin katmanı balıkçı bildirimiyle tamamlamak; süreyi pilotta ölçmek</td></tr>
+<tr><td>Balıkçı bildirim yapmaz</td><td>Ücretsiz, tek tuş; karşılığında günlük “ağ atma” uyarısı</td></tr>
+<tr><td>Yanlış alarm güveni yıkar</td><td>Güven skoru ve “Neden?” gerekçesi her uyarıda</td></tr>
+<tr><td>Armatör ve klas onayı</td><td>Soğutma devresine dokunmayan dış bağlantı; belediye iştirakiyle pilot</td></tr>
+</table>
+<div class="col" style="width:624px;gap:16px">
+<p class="tag">Pilotta izlenecek göstergeler</p>
+<div class="card cool anim d2" style="padding:16px 24px;gap:4px"><h3>Erken uyarı süresi</h3><p class="small soft">uyarı tarihi − uydu / Bakanlık gözlem tarihi</p></div>
+<div class="card cool anim d3" style="padding:16px 24px;gap:4px"><h3>Yanlış alarm oranı</h3><p class="small soft">her uyarı bölgesinden su numunesi</p></div>
+<div class="card cool anim d4" style="padding:16px 24px;gap:4px"><h3>Önlenen duruş ve iptal</h3><p class="small soft">işletmenin bakım ve sefer kayıtları, önce / sonra</p></div>
+<div class="card cool anim d5" style="padding:16px 24px;gap:4px"><h3>Balıkçı katılımı</h3><p class="small soft">aktif tekne, haftalık bildirim sayısı</p></div>
+</div>
+</div>
+<p class="source">Tüm riskler, göstergeler ve 23 kaynağın bağlantıları: github.com/sayko89/kodluyoruz → docs/proje-sablonu.md</p>
+<aside>Jüri “ne ters gidebilir” diye soracak, biz de önceden düşündük. En büyük teknik risk müsilajı çöpten ayırmak; bunu birden çok geminin birlikte sapmasını arayarak ve pilotta su numunesiyle çözüyoruz. Gemiler suyu birkaç metreden alıyor, müsilaj daha derinde olabilir; bu boşluğu balıkçı bildirimleri dolduruyor ve uyarı süresini pilotta ölçmeden kesin bir rakam iddia etmiyoruz. Pilotta dört göstergeyi izleyeceğiz: erken uyarı süresi, yanlış alarm oranı, önlenen duruş ve sefer iptali, balıkçı katılımı. Her birinin nasıl ölçüleceği belli.</aside>
+</section>
+
+<section id="is" class="light foot" style="gap:30px">
+<div class="top"><p class="eyebrow">Uygulanabilirlik ve iş modeli</p><div class="crits"><p class="crit">UYGULANABİLİRLİK</p></div></div>
+<h2>Bir filoya takmak, bir yıllık destekten ucuz.</h2>
+<div class="grid3">
+<div class="card hot anim d1" style="padding:30px"><div class="nrow"><p class="pre">≈</p><p class="num ">17.500</p><p class="pre">TL</p></div><h3>Gemi başına kurulum</h3><p class="small soft">sensör, GPS, modem, kutu, montaj · yıllık ≈3.100 TL</p></div>
+<div class="card cool anim d2" style="padding:30px"><div class="nrow"><p class="pre">%</p><p class="num n t">18</p></div><h3>83 gemilik filonun tamamı</h3><p class="small soft">≈1,45 mn TL = 2021’deki 8,2 mn TL desteğin %18’i</p></div>
+<div class="card hot anim d3" style="padding:30px"><div class="nrow"><p class="pre">≈</p><p class="num ">2,39</p><p class="pre">mn TL</p></div><h3>Yıllık tekrar eden gelir</h3><p class="small soft">83 gemi + 3 belediye senaryosu · brüt kâr ≈%83</p></div>
+</div>
+<table class="t anim d4" style="font-size:26px">
+<tr><th style="width:30%">Kim öder</th><th style="width:38%">“Tam buna ihtiyacım var”</th><th>Ürün · fiyat (hipotez)</th></tr>
+<tr><td>Feribot işletmeleri: İDO ~50, Şehir Hatları 28, BUDO 5</td><td>“Makineyi denizin ortasında durdurmak istemiyorum.”</td><td>Filtre Bekçisi · 25.000 TL + 1.500 TL/ay</td></tr>
+<tr><td>Belediyeler, ÇŞİDB</td><td>“Müsilajı basından önce bilmek istiyorum.”</td><td>Harita + uyarı API · 25.000 TL/ay</td></tr>
+<tr><td>Balıkçı kooperatifleri</td><td>“Ağımı boşa atmayayım.”</td><td>Ücretsiz uygulama · karşılığında veri</td></tr>
+</table>
+<p class="source">Fiyatlar hipotez; müşteri görüşmeleriyle doğrulanacak. Uydu, İHA ve sabit istasyonları tamamlıyoruz: onlar yüzeyi ya da tek noktayı görür, biz su altını her gün.</p>
+<aside>Uygulanabilirlik: gemi başına kurulum yaklaşık 17.500 lira, yıllık işletme 3.100 lira. İDO, Şehir Hatları ve BUDO’nun 83 gemisine kurmak 1,45 milyon lira; bu, 2021’de tek seferde ödenen desteğin yüzde 18’i. Üç müşterimiz var: feribot işletmeleri makine duruşu istemiyor, belediyeler müsilajı erken bilmek istiyor, balıkçılar ağını boşa atmak istemiyor. 83 gemi ve 3 belediyeyle yıllık yaklaşık 2,4 milyon lira tekrar eden gelir. Fiyatlar hipotez; görüşme sorularımız hazır. Uyduyla rakip değiliz, onu tamamlıyoruz.</aside>
+</section>
+<section id="cagri" class="accent" style="gap:34px">
+<div class="top"><p class="eyebrow">Yol haritası ve çağrımız</p><div class="crits"><p class="crit">UYGULANABİLİRLİK</p></div></div>
+<div class="row" style="gap:0;align-items:stretch">
+<div class="col anim d1" style="flex:1;gap:8px;border-top:6px solid #0E2433;padding-top:18px"><p class="step" style="color:#0E2433">Şimdi</p><p class="small">Çalışan simülasyon, yapay zekâ, iş modeli</p></div>
+<div class="col anim d2" style="flex:1;gap:8px;border-top:6px solid #0E2433;padding-top:18px;padding-left:24px"><p class="step" style="color:#0E2433">0–3 ay</p><p class="small">5 müşteri görüşmesi, sensör test düzeneği</p></div>
+<div class="col anim d3" style="flex:1;gap:8px;border-top:6px solid #F3F0E8;padding-top:18px;padding-left:24px"><p class="step" style="color:#F3F0E8">3–6 ay · Pilot</p><p class="small">5 gemi + 10 balıkçı teknesi, Gemlik/Mudanya; Granite TSPulse</p></div>
+<div class="col anim d4" style="flex:1;gap:8px;border-top:6px solid #0E2433;padding-top:18px;padding-left:24px"><p class="step" style="color:#0E2433">6–12 ay</p><p class="small">Kaynağa iz sürme, Granite TTM ile risk tahmini</p></div>
+</div>
+<div class="spacer"></div>
+<p class="quote anim d4" style="width:1640px">Bize bir vapur hattı verin; Marmara’nın su altını ilk kez her gün ölçelim.</p>
+<p class="lead anim d5" style="width:1600px">Pilot teklifi: 3 ay, 5 gemi, <b>kurulum bizden</b>. Tek bir sefer iptalini önlersek işletme aboneliğe geçer.</p>
+<div class="spacer"></div>
+<p class="small anim d5"><b>Vapurgöz · Periapsis</b> · Safiye Özkan · Emir Metin · Uğur Furkan Yeşil · sayko89.github.io/kodluyoruz · github.com/sayko89/kodluyoruz</p>
+<aside>Yol haritamız yerelden başlıyor. Şu an çalışan bir simülasyonumuz ve iş modelimiz var. Üç ay içinde beş müşteri görüşmesi ve sensör testi. Sonra Gemlik ve Mudanya’da beş gemi ve on balıkçı teknesiyle pilot. Sonrasında kaynağa iz sürme ve IBM Granite TTM ile risk tahmini. Çağrımız net: bize bir vapur hattı verin, Marmara’nın su altını ilk kez her gün ölçelim. Kurulum bizden; tek bir sefer iptalini önlersek işletme aboneliğe geçsin. Teşekkür ederiz.</aside>
+</section></template>
+<script>
+const T=document.getElementById('T').content,N=T.querySelectorAll('section').length,st=document.getElementById('stage');
+let i=Math.max(0,Math.min(N-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`}
+function count(el){const t=el.textContent.trim();if(!/^\d+$/.test(t))return;const n=+t,t0=performance.now();
+ (function f(now){const p=Math.min(1,(now-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(f)})(t0)}
+function show(){const s=T.querySelectorAll('section')[i].cloneNode(true);st.replaceChildren(s);
+ s.querySelectorAll('.n').forEach(count);
+ const a=s.querySelector('aside');document.getElementById('notes').textContent=a?a.textContent:'';
+ document.getElementById('cnt').textContent=(i+1)+' / '+N;document.getElementById('prog').style.width=((i+1)/N*100)+'%';
+ history.replaceState(null,'','#'+(i+1))}
+function go(d){const j=Math.max(0,Math.min(N-1,i+d));if(j!==i){i=j;show()}}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1)}
+ else if(e.key==='Home'){i=0;show()}else if(e.key==='End'){i=N-1;show()}
+ else if(e.key==='f'||e.key==='F')fsT();else if(e.key==='n'||e.key==='N')document.getElementById('notes').classList.toggle('on')});
+function fsT(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+st.addEventListener('click',e=>{if(e.target.closest('a'))return;go(e.clientX>innerWidth/3?1:-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null});
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+document.getElementById('nb').onclick=()=>document.getElementById('notes').classList.toggle('on');
+document.getElementById('fs').onclick=fsT;
+addEventListener('resize',fit);fit();show();
+</script></body></html>
