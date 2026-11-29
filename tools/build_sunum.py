@@ -8,7 +8,7 @@ OUT = os.path.join(R, 'site', 'sunum')
 BLOB = {
     'c6acaf28a0eaba86175aa1a03cadeba0': 'ships', 'dab95ad1aeb02db09a479cd432f164fc': 'sat',
     '10f32a5dc293307de1a8dca2afd2d65b': 'truth', 'e26eac69ee74d8c810118f6cae5dac00': 'g6',
-    'be28f794f444615a291f3772f423a060': 'shipcard', '2f9539788924b3f16ca0356571373c7c': 'fisherrole',
+    'be28f794f444615a291f3772f423a060': 'shipcard', '2f9539788924b3f16ca0356571373c7c': 'fisherrole', '4e9390c1bcec38988111dc84747478c6': 'qr-demo',
 }
 deck = json.load(open(os.path.join(S, 'deck.json'), encoding='utf-8'))
 css = open(os.path.join(S, 'deck.css'), encoding='utf-8').read()
