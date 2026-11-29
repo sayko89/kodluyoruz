@@ -250,7 +250,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-of
 
       <section class="pane" id="p-ai">
         <div class="card"><b>Model şu an ne yapıyor?</b><div id="pipe" style="display:grid;gap:8px;margin-top:10px"></div></div>
-        <div class="card"><b>Neden sabit eşik değil?</b><div class="small" style="margin-top:4px">Her geminin filtresi, rotası ve bakımı farklı. Model her geminin <b>kendi normalini</b> son 48 saatten öğrenir. Tek gemi saparsa çöp, aynı bölgede birden çok gemi birlikte saparsa müsilaj.</div></div>
+        <div class="card"><b>Neden sabit eşik değil?</b><div class="small" style="margin-top:4px">Her geminin filtresi, rotası ve bakımı farklı. Model her geminin <b>kendi normalini</b> son 5 günden öğrenir. Tek gemi saparsa çöp, aynı bölgede birden çok gemi birlikte saparsa müsilaj.</div></div>
         <div class="card"><b>Demodan ürüne</b>
           <div class="row2"><span>Gemi başına anomali</span><span class="small">demo: medyan/MAD · pilot: IBM Granite TSPulse</span></div>
           <div class="row2"><span>Gemiler arası kümeleme</span><span class="small">20 km, 12 saat, 2+ gemi</span></div>
@@ -423,7 +423,7 @@ for(let t=0;t<T;t++){const hod=(t%144)/6;
 
 /* ============================================================
    5. YAPAY ZEKÂ
-   5a. gemi başına: tıkanma hızı (30 dk eğim) → kendi 48 saatlik normaline göre z
+   5a. gemi başına: tıkanma hızı (son 9 seyir ölçümünün eğimi) → kendi 5 günlük normaline göre z
    ============================================================ */
 const med=a=>{const s=[...a].sort((p,q)=>p-q),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):0};
 SHIPS.forEach((sh,i)=>{const A=S[i];let sailH=0;const buf=[];
