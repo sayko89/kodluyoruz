@@ -10,7 +10,7 @@
 
 **Konu:** 8 — Deniz ve Okyanusların Korunması, Deniz Kirliliğiyle Mücadele
 
-**Proje Adı:** Filtre Haritası — Vapurlardan Yapay Zekâ Destekli Müsilaj Erken Uyarı Ağı
+**Proje Adı:** Vapurgöz — Vapurlardan Yapay Zekâ Destekli Müsilaj Erken Uyarı Ağı
 
 ## Problem / Fırsat
 
@@ -31,7 +31,7 @@
 
 ## Proje Özeti
 
-Filtre Haritası, vapurların motor soğutma suyu filtresine takılan ucuz bir basınç farkı sensörüyle Marmara'daki her vapuru bir müsilaj ölçüm noktasına çevirir. Yapay zekâ her geminin kendi normal tıkanma davranışını öğrenir. Aynı bölgede birden çok gemi birlikte normalinden saparsa müsilaj uyarısı verir, tek gemideki ani sıçramayı çöp sayıp alarm vermez. Sonuçlar saat saat güncellenen bir haritada ve her kullanıcıya tek bir öneri olarak sunulur.
+Vapurgöz, vapurların motor soğutma suyu filtresine takılan ucuz bir basınç farkı sensörüyle Marmara'daki her vapuru bir müsilaj ölçüm noktasına çevirir. Yapay zekâ her geminin kendi normal tıkanma davranışını öğrenir. Aynı bölgede birden çok gemi birlikte normalinden saparsa müsilaj uyarısı verir, tek gemideki ani sıçramayı çöp sayıp alarm vermez. Sonuçlar saat saat güncellenen bir haritada ve her kullanıcıya tek bir öneri olarak sunulur.
 
 **Hedef kitle ve ihtiyaçları:**
 

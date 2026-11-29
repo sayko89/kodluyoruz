@@ -1,4 +1,4 @@
-# Filtre Haritası · İş Modeli ve Müşteriler
+# Vapurgöz · İş Modeli ve Müşteriler
 
 > Bu belgedeki müşteri cümleleri ve fiyatlar **hipotezdir**; müşteri görüşmeleriyle doğrulanacaktır. Kaynaklı rakamlar en altta listelenmiştir.
 
@@ -77,7 +77,7 @@ Her görüşme 20 dakika; sonunda mentörümüzün önerdiği soruyla kapanır.
 
 ## 8. Alternatifler ve farkımız
 
-| Bugünkü yöntem | Sınırı | Filtre Haritası |
+| Bugünkü yöntem | Sınırı | Vapurgöz |
 |---|---|---|
 | Uydu görüntüsü (Sentinel/Landsat, Google Earth Engine kodu) | Yalnız yüzey; bulutta kör | Su altı ve her hava |
 | İHA ile kıyı ölçümü | Kıyıyla sınırlı, periyodik | Açık deniz, her gün |

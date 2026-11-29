@@ -1,4 +1,6 @@
-# Filtre Haritası
+# Vapurgöz
+
+*Her vapur, Marmara’nın gözü.*
 
 **Vapurlar müsilajı uydudan önce görür.** Vapurların motor soğutma suyu filtresine takılan küçük bir basınç sensörü, Marmara'da her gün seyreden gemileri müsilaj ölçüm noktasına çeviriyor. Balıkçılar da ağlarına müsilaj geldiğinde tek tuşla bildiriyor. Yapay zekâ bu iki kaynağı birleştirip müsilajı daha yüzeye çıkmadan haritada gösteriyor.
 
